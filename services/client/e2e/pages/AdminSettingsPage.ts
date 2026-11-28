@@ -83,7 +83,7 @@ export class AdminSettingsPage extends BasePage {
 
   settingRow(name: string): Locator {
     return this.page
-      .locator('div.flex-col', { has: this.switchByName(name) })
+      .locator('[data-slot="setting-item"]', { has: this.switchByName(name) })
       .last();
   }
 
