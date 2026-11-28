@@ -11,7 +11,7 @@ export const activeFilterToggleButtonVariants = cva(
       },
       disabled: {
         true: 'opacity-50 cursor-not-allowed',
-        false: 'cursor-pointer hover:bg-primary-solid/12',
+        false: 'cursor-pointer hover:bg-accent-soft',
       },
     },
     defaultVariants: {
@@ -26,8 +26,8 @@ export const activeFilterTooltipIconWrapperVariants = cva(
   {
     variants: {
       matchMode: {
-        all: 'bg-decor-violet/12',
-        any: 'bg-primary-solid/12',
+        all: 'bg-accent-soft text-accent-soft-foreground',
+        any: 'bg-accent-soft text-accent-soft-foreground',
       },
     },
     defaultVariants: {

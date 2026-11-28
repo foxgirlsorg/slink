@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { chipVariants } from '@heroui/styles/components/chip';
+
   import { goto } from '$app/navigation';
   import Icon from '@iconify/svelte';
 
@@ -17,6 +19,7 @@
   let { count, type, tag }: Props = $props();
 
   const isClickable = $derived(type === 'images' && count > 0 && tag);
+  const chip = chipVariants({ color: 'accent', variant: 'soft', size: 'sm' });
 
   const handleClick = () => {
     if (!isClickable || !tag) {
@@ -44,7 +47,7 @@
     <button
       onclick={handleClick}
       onkeydown={handleKeydown}
-      class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-sm font-medium text-info bg-primary-solid/8 hover:bg-primary-solid/15 border border-info-border/50 dark:border-info-border/15 hover:border-info-border dark:hover:border-info-border/30 transition-all duration-200"
+      class="{chip.base()} group cursor-pointer whitespace-nowrap transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none"
     >
       {count}
       <Icon

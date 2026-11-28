@@ -21,7 +21,7 @@ export const tagTreeNodeVariants = tv({
     name: 'truncate text-sm text-foreground-soft',
     path: 'truncate text-xs text-foreground-subtle',
     count:
-      'inline-flex shrink-0 items-center rounded-md bg-muted px-1.5 py-0.5 tabular-nums text-xs font-medium text-foreground-muted transition-colors hover:bg-primary-solid/8 hover:text-info',
+      'inline-flex shrink-0 items-center rounded-md bg-muted px-1.5 py-0.5 tabular-nums text-xs font-medium text-foreground-muted transition-colors hover:bg-accent-soft hover:text-info',
     countEmpty:
       'inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 tabular-nums text-xs text-border-strong',
     actions: 'shrink-0',

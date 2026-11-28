@@ -60,7 +60,7 @@
           {/if}
         </span>
         <Icon icon="lucide:tag" class={styles.icon()} />
-        <span class={styles.name()}>{label}</span>
+        <span class={styles.name()} title={label}>{label}</span>
       </CollapsibleTrigger>
       {@render meta()}
     </div>
@@ -77,7 +77,7 @@
       <div class={styles.toggle()}>
         <span class={styles.spacer()}></span>
         <Icon icon="lucide:tag" class={styles.icon()} />
-        <span class={styles.name()}>{label}</span>
+        <span class={styles.name()} title={label}>{label}</span>
       </div>
       {@render meta()}
     </div>

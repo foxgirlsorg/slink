@@ -3,10 +3,13 @@ import {
   type DataTableFeatures,
   SortableHeader,
   renderComponent,
+  stickyActionsColumnClass,
 } from '@slink/ui/components/data-table';
 import type { ColumnDef } from '@tanstack/table-core';
 
 import type { Tag } from '@slink/api/Resources/TagResource';
+
+import { cn } from '@slink/utils/ui';
 
 export function createTagColumns(options: {
   onDelete: (tag: Tag) => Promise<void>;
@@ -64,7 +67,7 @@ export function createTagColumns(options: {
       id: 'actions',
       header: 'Actions',
       meta: {
-        className: 'text-right',
+        className: cn(stickyActionsColumnClass, 'text-right'),
       },
       enableHiding: false,
       cell: ({ row }) => {

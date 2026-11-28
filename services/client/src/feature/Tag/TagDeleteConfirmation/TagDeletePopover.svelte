@@ -33,7 +33,7 @@
 <div class="w-xs max-w-screen p-2 space-y-4">
   <div class="flex items-center gap-3">
     <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger/12 border border-danger-border/40 dark:border-danger-border/12 shadow-sm shrink-0"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-danger-soft"
     >
       <Icon icon="ph:tag" class="h-5 w-5 text-danger" />
     </div>
@@ -46,7 +46,7 @@
   </div>
 
   {#if hasCascade}
-    <div class="bg-warning/6 border border-warning/30 rounded-lg p-3">
+    <div class="rounded-lg border border-border bg-warning-soft p-3">
       <h4 class="text-xs font-medium text-warning-text-strong mb-1">
         This will cascade:
       </h4>
@@ -63,7 +63,7 @@
 
   <div class="flex gap-3 pt-2">
     <Button
-      variant="glass"
+      variant="outline"
       rounded="full"
       size="sm"
       onclick={onCancel}
@@ -78,7 +78,7 @@
       size="sm"
       onclick={onConfirm}
       justify="center"
-      class="flex-1 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+      class="flex-1 font-medium"
       {loading}
     >
       {#snippet leftIcon()}
