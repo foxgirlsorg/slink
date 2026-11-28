@@ -6,8 +6,10 @@
 
   import Icon from '@iconify/svelte';
 
+  import { cn } from '@slink/utils/ui/index.js';
+
   const refreshIconVariants = cva(
-    'transition-transform duration-500 group-hover:rotate-180',
+    'shrink-0 transition-transform duration-500 group-hover:rotate-180',
     {
       variants: {
         size: {
@@ -38,7 +40,13 @@
   <div>
     <Tooltip variant="subtle" size="xs" side="left" withArrow={false}>
       {#snippet trigger()}
-        <Button variant="default" size="md" class="group" {loading} {...props}>
+        <Button
+          variant="default"
+          size="md"
+          {loading}
+          {...props}
+          class={cn('group max-w-full whitespace-nowrap', props.class)}
+        >
           {#snippet rightIcon()}
             <Icon
               icon="teenyicons:refresh-solid"

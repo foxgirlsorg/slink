@@ -42,7 +42,7 @@
     class="flex items-center gap-2 px-1"
     transition:slide={{ duration: 150 }}
   >
-    <div class="flex-1 flex gap-1">
+    <div class="flex min-w-0 flex-1 gap-1">
       {#each Array(5) as _, i}
         <div
           class={passwordStrengthBarVariants({

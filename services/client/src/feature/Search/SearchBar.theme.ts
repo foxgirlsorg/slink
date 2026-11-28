@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 export const searchBarField = cva('flex-1 min-w-0', {
   variants: {
     focused: {
-      true: 'ring-2 ring-info/20 border-info-border/60 dark:border-info-border/18 shadow-md',
+      true: 'ring-2 ring-focus/20 border-focus/60 shadow-surface',
     },
   },
   defaultVariants: {
