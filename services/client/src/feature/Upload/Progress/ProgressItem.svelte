@@ -20,11 +20,11 @@
 
 <div
   class={cn(
-    'flex items-center gap-3 p-3 rounded-lg bg-muted/50 border border-border/50 backdrop-blur-sm',
+    'flex min-w-0 items-center gap-3 p-3 rounded-xl border border-border bg-surface-secondary',
     className,
   )}
 >
-  <div class="flex-shrink-0">
+  <div class="shrink-0">
     {#if item.status === 'uploading'}
       <Loader variant="minimal" size="xs" />
     {:else if item.status === 'completed'}
@@ -51,11 +51,14 @@
   </div>
 
   <div class="flex-1 min-w-0">
-    <div class="flex items-center justify-between">
-      <p class="text-sm font-medium text-foreground truncate">
+    <div class="flex min-w-0 items-center justify-between gap-2">
+      <p
+        class="min-w-0 flex-1 truncate text-sm font-medium text-foreground"
+        title={item.file.name}
+      >
         {item.file.name}
       </p>
-      <span class="text-xs text-foreground-muted ml-2">
+      <span class="shrink-0 whitespace-nowrap text-xs text-foreground-muted">
         {bytesToSize(item.file.size)}
       </span>
     </div>

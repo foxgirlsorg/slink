@@ -8,7 +8,7 @@ export const UploadProgressNumberTheme = cva('font-light tracking-tight', {
       lg: 'text-5xl sm:text-6xl',
     },
     shimmer: {
-      true: 'bg-gradient-to-r from-foreground-soft via-ring to-foreground-soft bg-[length:200%_100%] animate-shimmer bg-clip-text text-transparent',
+      true: 'text-foreground-soft animate-pulse motion-reduce:animate-none',
       false: 'text-foreground',
     },
     animated: {

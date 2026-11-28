@@ -12,7 +12,7 @@
 <div class="relative z-10 flex flex-col items-center">
   <div class="mb-5">
     <div
-      class="relative w-16 h-16 rounded-2xl bg-linear-to-br from-accent/20 to-accent/5 dark:from-decor-violet-strong/35 dark:to-decor-violet-strong/10 flex items-center justify-center transition-transform duration-150 ease-out"
+      class="relative w-16 h-16 shrink-0 rounded-2xl bg-accent-soft flex items-center justify-center transition-transform duration-150 ease-out"
       class:scale-105={dropzone.isDragOver}
     >
       <Icon
@@ -32,7 +32,7 @@
       {#if allowMultiple}Drop your images here{:else}Drop your image here{/if}
     </h2>
     <p
-      class="text-foreground-muted text-base sm:text-lg font-light max-w-xs sm:max-w-md mx-auto"
+      class="text-foreground-muted text-base sm:text-lg font-light max-w-xs sm:max-w-md mx-auto [overflow-wrap:anywhere]"
     >
       or click to browse from your device
     </p>

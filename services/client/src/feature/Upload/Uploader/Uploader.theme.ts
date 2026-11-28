@@ -41,7 +41,7 @@ export const UploaderHeroTheme = cva(
 );
 
 export const UploaderDragOverlayTheme = cva(
-  'absolute inset-0 bg-gradient-to-br z-20 from-accent/20 to-accent-strong/20 rounded-xl transition-opacity duration-200 flex items-center justify-center backdrop-blur-md pointer-events-none',
+  'absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-accent-soft/80 text-accent-soft-foreground transition-opacity duration-200 pointer-events-none',
 );
 
 export const UploaderConstraintsTheme = tv({
