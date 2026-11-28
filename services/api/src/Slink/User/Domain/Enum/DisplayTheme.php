@@ -17,4 +17,5 @@ enum DisplayTheme: string {
   case TokyoNight = 'tokyo-night';
   case Everforest = 'everforest';
   case Monochrome = 'monochrome';
+  case DevDark = 'devdark';
 }
