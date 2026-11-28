@@ -8,7 +8,7 @@ export const shareableCell = tv({
       'shrink-0 overflow-hidden rounded-md bg-muted flex items-center justify-center',
     thumbIcon: 'text-foreground-subtle',
     corner:
-      'absolute -bottom-1 -right-1 h-4 w-4 rounded-md bg-card border border-border/60 flex items-center justify-center text-foreground-soft',
+      'absolute -bottom-1 -right-1 h-4 w-4 rounded-md bg-card border border-border flex items-center justify-center text-foreground-soft',
     cornerIcon: 'h-2.5 w-2.5',
     text: 'flex flex-col min-w-0 leading-tight gap-0.5',
     name: 'font-medium text-foreground truncate text-sm group-hover/shareable:text-info hover:text-info transition-colors',

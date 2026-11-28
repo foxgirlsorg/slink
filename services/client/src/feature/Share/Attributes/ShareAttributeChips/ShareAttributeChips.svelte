@@ -50,7 +50,7 @@
         </span>
       </span>
     </HoverCard.Trigger>
-    <HoverCard.Content side="bottom" align="start" variant="glass" size="sm">
+    <HoverCard.Content side="bottom" align="start" size="sm">
       <p class={theme.label()}>{@render label()}</p>
       {#if value !== null}
         <p class={theme.value({ mono })}>{value}</p>

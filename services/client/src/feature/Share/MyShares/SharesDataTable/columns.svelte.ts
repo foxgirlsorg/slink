@@ -3,10 +3,13 @@ import { FormattedDate } from '@slink/feature/Text';
 import {
   type DataTableFeatures,
   renderComponent,
+  stickyActionsColumnClass,
 } from '@slink/ui/components/data-table';
 import type { ColumnDef } from '@tanstack/table-core';
 
 import type { ShareListItemResponse } from '@slink/api/Response/Share/ShareListItemResponse';
+
+import { cn } from '@slink/utils/ui';
 
 import ActionsCell from './cells/ActionsCell.svelte';
 import AttributesCell from './cells/AttributesCell.svelte';
@@ -56,7 +59,9 @@ export function createShareColumns(): ColumnDef<
     {
       id: 'actions',
       header: 'Actions',
-      meta: { className: 'text-right w-[64px]' },
+      meta: {
+        className: cn(stickyActionsColumnClass, 'text-right w-[64px]'),
+      },
       enableHiding: false,
       cell: ({ row }) => renderComponent(ActionsCell, { share: row.original }),
     },

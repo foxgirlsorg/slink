@@ -21,7 +21,7 @@
     <HoverCard.Trigger>
       <span class={theme.label({ tone: expiry.tone })}>{expiry.narrow}</span>
     </HoverCard.Trigger>
-    <HoverCard.Content side="bottom" align="start" variant="glass" size="sm">
+    <HoverCard.Content side="bottom" align="start" size="sm">
       <div class={theme.card()}>
         {#if expiry.expired}
           <span class={theme.cardLabel()}>Expired on {expiry.longDate}</span>
