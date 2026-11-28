@@ -1,7 +1,8 @@
 name: CI
 
 on:
-  # Branch pushes run CI through deploy.yml, which also builds the image.
+  # Pushes to main run CI through deploy.yml, which then builds the image.
+  # Pull requests run the tests only; no image is built or published.
   workflow_call:
 
   pull_request:
