@@ -12,12 +12,9 @@ This is the foxgirls.org fork of [Slink](https://github.com/andrii-kryvoviaz/sli
 | | Original Slink | This fork |
 |---|---|---|
 | **Web UI** | Custom Slink components | Rebuilt on [HeroUI](https://heroui.com) styles: consistent components, a new settings layout with section navigation, short pages (empty states, login, errors) centred on screen |
-| **Themes** | Built-in themes | Adds **Dev Dark**, based on the [devdark](https://github.com/devdarktheme) palette |
 | **Short links** (`/i/{code}`) | Always redirect to the image file | Opening a link in a browser tab shows a **post page** with the image, details and comments. Embeds (`<img src>`, CSS) still get the image file, and `?raw` always returns the file |
 | **Shared images** | Only the owner can load an image's details by ID; comments work on public images and shared collections | Anyone who can open a public or shared image can load its details, and comments also work on images shared on their own |
-| **Sidebar** | Includes Help & FAQ and GitHub links | Those links are hidden |
 | **Container image** | `anirdev/slink` on Docker Hub | `ghcr.io/foxgirlsorg/slink` on GitHub Container Registry |
-| **CI** | GitHub-hosted runners | [Blacksmith](https://blacksmith.sh) runners |
 
 ## Features
 
