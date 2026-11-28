@@ -1,9 +1,10 @@
 <script lang="ts">
   import { SettingItem, SettingsPane } from '@slink/feature/Settings';
-  import { Notice } from '@slink/feature/Text';
   import { Select } from '@slink/ui/components';
   import { Input } from '@slink/ui/components/input';
   import { Switch } from '@slink/ui/components/switch';
+
+  import Icon from '@iconify/svelte';
 
   import type { SettingCategory } from '@slink/lib/settings/Type/GlobalSettings';
   import type { StorageSettings as StorageSettingsType } from '@slink/lib/settings/Type/StorageSettings';
@@ -192,15 +193,24 @@
       </SettingItem>
 
       {#if !settings.adapter.s3.useCustomProvider}
-        <Notice variant="warning" appearance="subtle" size="sm" class="px-4">
-          Amazon S3 usage may incur charges.
-          <a
-            href="https://aws.amazon.com/s3/pricing/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline hover:text-warning-text">Review pricing</a
-          >
-        </Notice>
+        <p
+          class="flex items-start gap-1.5 px-5 py-4 text-xs text-foreground-muted"
+        >
+          <Icon
+            icon="lucide:triangle-alert"
+            class="mt-0.5 size-3.5 shrink-0 text-warning"
+            aria-hidden="true"
+          />
+          <span class="min-w-0 [overflow-wrap:anywhere]">
+            Amazon S3 usage may incur charges.
+            <a
+              href="https://aws.amazon.com/s3/pricing/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline hover:text-warning-text">Review pricing</a
+            >
+          </span>
+        </p>
       {/if}
 
       {#if settings.adapter.s3.useCustomProvider}

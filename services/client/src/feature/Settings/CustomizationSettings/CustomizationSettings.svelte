@@ -76,7 +76,6 @@
         bind:value={settings.siteName}
         placeholder="Slink"
         maxlength={64}
-        variant="modern"
         size="md"
         rounded="lg"
         error={errors['customization.siteName']}
@@ -102,7 +101,6 @@
         bind:value={settings.siteDescription}
         placeholder="Fast and secure image sharing service"
         maxlength={255}
-        variant="modern"
         size="md"
         rounded="lg"
         error={errors['customization.siteDescription']}
@@ -124,13 +122,12 @@
         Link to your own logo image. Leave empty to use the default.
       {/snippet}
       <div class="flex items-start gap-3">
-        <div class="flex-1">
+        <div class="min-w-0 flex-1">
           <Input
             name="customizationLogoUrl"
             inputmode="url"
             bind:value={settings.logoUrl}
             placeholder="https://example.com/logo.png"
-            variant="modern"
             size="md"
             rounded="lg"
             class="pr-24"

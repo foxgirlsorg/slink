@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SettingItem } from '@slink/feature/Settings';
   import { Select } from '@slink/ui/components';
   import { untrack } from 'svelte';
 
@@ -51,16 +52,14 @@
 </script>
 
 {#if enabledProviders.length > 0}
-  <div
-    class="flex items-center justify-between gap-4 sm:gap-6 px-4 py-3.5 bg-muted-soft"
-  >
-    <div class="min-w-0 flex-1">
-      <h3 class="text-sm font-medium text-foreground">Auto-redirect</h3>
-      <p class="text-xs text-foreground-muted mt-0.5">
-        Skip the login page and send visitors to this provider
-      </p>
-    </div>
-    <div class="shrink-0">
+  <SettingItem>
+    {#snippet label()}
+      Auto-redirect
+    {/snippet}
+    {#snippet hint()}
+      Skip the login page and send visitors to this provider
+    {/snippet}
+    <div class="min-w-0 max-w-full">
       <Select
         items={[
           { value: NONE, label: 'None' },
@@ -75,5 +74,5 @@
         busy={saving}
       />
     </div>
-  </div>
+  </SettingItem>
 {/if}

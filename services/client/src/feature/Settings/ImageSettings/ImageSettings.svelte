@@ -1,10 +1,11 @@
 <script lang="ts">
   import { SettingItem, SettingsPane } from '@slink/feature/Settings';
-  import { Notice } from '@slink/feature/Text';
   import { FileSizeInput, NumberInput } from '@slink/ui/components/input';
   import { Select } from '@slink/ui/components/select';
   import { Switch } from '@slink/ui/components/switch';
   import { TogglePills } from '@slink/ui/components/toggle-pills';
+
+  import Icon from '@iconify/svelte';
 
   import type { SettingCategory } from '@slink/lib/settings/Type/GlobalSettings';
   import type { ImageSettings as ImageSettingsType } from '@slink/lib/settings/Type/ImageSettings';
@@ -157,9 +158,16 @@
 
       {#snippet footer()}
         {#if settings.enableDeduplication}
-          <Notice variant="info" appearance="subtle" size="sm" class="px-4">
-            Only applies to new uploads. Existing images are not affected.
-          </Notice>
+          <p class="flex items-start gap-1.5 text-xs text-foreground-muted">
+            <Icon
+              icon="lucide:info"
+              class="mt-0.5 size-3.5 shrink-0"
+              aria-hidden="true"
+            />
+            <span class="min-w-0 [overflow-wrap:anywhere]">
+              Only applies to new uploads. Existing images are not affected.
+            </span>
+          </p>
         {/if}
       {/snippet}
     </SettingItem>
@@ -274,21 +282,30 @@
         />
 
         {#snippet footer()}
-          <Notice variant="warning" appearance="subtle" size="sm" class="px-4">
-            Processing animated images is CPU-intensive and may slow down
-            uploads.
-          </Notice>
+          <p class="flex items-start gap-1.5 text-xs text-foreground-muted">
+            <Icon
+              icon="lucide:triangle-alert"
+              class="mt-0.5 size-3.5 shrink-0 text-warning"
+              aria-hidden="true"
+            />
+            <span class="min-w-0 [overflow-wrap:anywhere]">
+              Processing animated images is CPU-intensive and may slow down
+              uploads.
+            </span>
+          </p>
           {#if settings.convertAnimatedImages}
             {#if settings.targetFormat !== 'webp'}
-              <Notice
-                variant="warning"
-                appearance="subtle"
-                size="sm"
-                class="px-4"
-              >
-                Converting to {settings.targetFormat?.toUpperCase()} will result in
-                loss of animation.
-              </Notice>
+              <p class="flex items-start gap-1.5 text-xs text-foreground-muted">
+                <Icon
+                  icon="lucide:triangle-alert"
+                  class="mt-0.5 size-3.5 shrink-0 text-warning"
+                  aria-hidden="true"
+                />
+                <span class="min-w-0 [overflow-wrap:anywhere]">
+                  Converting to {settings.targetFormat?.toUpperCase()} will result
+                  in loss of animation.
+                </span>
+              </p>
             {/if}
           {/if}
         {/snippet}

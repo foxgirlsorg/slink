@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ProviderIcon } from '@slink/feature/Auth';
   import { Loader } from '@slink/feature/Layout';
-  import { SettingItem } from '@slink/feature/Settings';
+  import { SettingItem, SettingsSection } from '@slink/feature/Settings';
   import { ToggleGroup } from '@slink/ui/components';
   import type { ToggleGroupOption } from '@slink/ui/components';
   import { Button } from '@slink/ui/components/button';
@@ -58,253 +58,240 @@
   });
 </script>
 
-<section class="space-y-1">
-  <div class="flex items-center justify-between gap-4 pb-3">
-    <h2
-      class="text-sm font-medium text-foreground-muted uppercase tracking-wider"
-    >
+{#snippet approvalNote()}
+  Has no effect while registration is blocked for this provider.
+{/snippet}
+
+<form
+  class="space-y-6"
+  onsubmit={async (e) => {
+    e.preventDefault();
+    const ok = await formState.submit();
+    if (ok) onSuccess?.();
+  }}
+>
+  <SettingsSection>
+    {#snippet title()}
       Configuration
-    </h2>
-  </div>
+    {/snippet}
 
-  <div class="space-y-2 pb-4">
-    <p class="text-xs text-foreground-muted">
-      Add this callback URL to your identity provider's allowed redirect URIs
-    </p>
-    <CallbackUrlChip />
-  </div>
-
-  <form
-    onsubmit={async (e) => {
-      e.preventDefault();
-      const ok = await formState.submit();
-      if (ok) onSuccess?.();
-    }}
-  >
-    <div
-      class="divide-y divide-muted rounded-xl bg-muted-soft/50 dark:bg-muted-soft/30 border border-muted overflow-hidden"
-    >
-      {#if formState.provider.slug}
-        <SettingItem>
-          {#snippet label()}Provider{/snippet}
-          {#snippet hint()}Selected authentication provider{/snippet}
-          <div class="flex items-center gap-2 text-sm">
-            <ProviderIcon provider={formState.provider} class="w-4 h-4" />
-            <span class="text-foreground-soft">{formState.provider.name}</span>
-            {#if onChangeProvider}
-              <button
-                type="button"
-                class="text-info hover:text-info-text"
-                onclick={onChangeProvider}
-              >
-                Change
-              </button>
-            {/if}
-          </div>
-        </SettingItem>
-      {/if}
-
-      {#if formState.provider.isCustom}
-        <SettingItem>
-          {#snippet label()}Provider Name{/snippet}
-          {#snippet hint()}Display name for the provider{/snippet}
-          <div class="w-48 sm:w-64">
-            <Input
-              placeholder="e.g. My SSO Provider"
-              bind:value={formState.fields.name}
-              error={formState.errors.name}
-            />
-          </div>
-        </SettingItem>
-
-        <SettingItem>
-          {#snippet label()}Slug{/snippet}
-          {#snippet hint()}Unique identifier for the provider{/snippet}
-          <div class="w-48 sm:w-64">
-            <Input
-              placeholder="e.g. my-provider"
-              bind:value={formState.fields.slug}
-              error={formState.errors.slug}
-            />
-          </div>
-        </SettingItem>
-      {/if}
-
-      {#if formState.showDiscoveryUrl}
-        <SettingItem>
-          {#snippet label()}Issuer URL{/snippet}
-          {#snippet hint()}OpenID Connect discovery endpoint{/snippet}
-          <div class="w-48 sm:w-64">
-            <Input
-              placeholder={formState.provider.discoveryPlaceholder}
-              bind:value={formState.fields.discoveryUrl}
-              error={formState.errors.discoveryUrl}
-            />
-          </div>
-        </SettingItem>
-      {/if}
-
-      <SettingItem>
-        {#snippet label()}Client ID{/snippet}
-        {#snippet hint()}OAuth application client identifier{/snippet}
-        <div class="w-48 sm:w-64">
-          <Input
-            placeholder="OAuth Client ID"
-            bind:value={formState.fields.clientId}
-            error={formState.errors.clientId}
-          />
-        </div>
-      </SettingItem>
-
-      <SettingItem>
-        {#snippet label()}Client Secret{/snippet}
-        {#snippet hint()}OAuth application client secret{/snippet}
-        <div class="w-48 sm:w-64">
-          <Input
-            type="password"
-            placeholder="OAuth Client Secret"
-            bind:value={formState.fields.clientSecret}
-            error={formState.errors.clientSecret}
-          />
-        </div>
-      </SettingItem>
-
-      <SettingItem>
-        {#snippet label()}Enabled{/snippet}
-        {#snippet hint()}Allow users to authenticate with this provider{/snippet}
-        <Switch bind:checked={formState.fields.enabled} />
-      </SettingItem>
+    <div class="min-w-0 space-y-2 px-5 py-4">
+      <p class="text-xs text-foreground-muted">
+        Add this callback URL to your identity provider's allowed redirect URIs
+      </p>
+      <CallbackUrlChip />
     </div>
 
-    <div class="flex items-center justify-between gap-4 pb-3 pt-6">
-      <h2
-        class="text-sm font-medium text-foreground-muted uppercase tracking-wider"
-      >
-        Registration
-      </h2>
-    </div>
-
-    <div
-      class="divide-y divide-muted rounded-xl bg-muted-soft/50 dark:bg-muted-soft/30 border border-muted overflow-hidden"
-    >
+    {#if formState.provider.slug}
       <SettingItem>
-        {#snippet label()}
-          <span class="inline-flex items-center gap-1.5">
-            <span>New User Registration</span>
-            <PolicyInfo
-              title="New User Registration"
-              value={formState.fields.registrationPolicy}
+        {#snippet label()}Provider{/snippet}
+        {#snippet hint()}Selected authentication provider{/snippet}
+        <div class="flex min-w-0 flex-wrap items-center gap-2 text-sm">
+          <ProviderIcon provider={formState.provider} class="w-4 h-4" />
+          <span class="min-w-0 truncate text-foreground-soft"
+            >{formState.provider.name}</span
+          >
+          {#if onChangeProvider}
+            <button
+              type="button"
+              class="text-info hover:text-info-text"
+              onclick={onChangeProvider}
             >
-              <PolicyInfoOption value="inherit">
-                {#snippet icon()}
-                  <Icon
-                    icon="lucide:globe"
-                    class="w-4 h-4 text-foreground-muted"
-                  />
-                {/snippet}
-                {#snippet label()}Inherit{/snippet}
-                Inherits the global registration setting.
-              </PolicyInfoOption>
-              <PolicyInfoOption value="allowed">
-                {#snippet icon()}
-                  <Icon
-                    icon="lucide:user-plus"
-                    class="w-4 h-4 text-foreground-muted"
-                  />
-                {/snippet}
-                {#snippet label()}Allowed{/snippet}
-                New users signing in with this provider get an account automatically.
-              </PolicyInfoOption>
-              <PolicyInfoOption value="blocked">
-                {#snippet icon()}
-                  <Icon
-                    icon="lucide:user-x"
-                    class="w-4 h-4 text-foreground-muted"
-                  />
-                {/snippet}
-                {#snippet label()}Blocked{/snippet}
-                Only existing users can sign in with this provider.
-              </PolicyInfoOption>
-            </PolicyInfo>
-          </span>
-        {/snippet}
-        {#snippet hint()}
-          Whether new users can sign up through this provider.
-        {/snippet}
-        <ToggleGroup
-          value={formState.fields.registrationPolicy}
-          options={registrationOptions}
-          onValueChange={(value) =>
-            (formState.fields.registrationPolicy = value)}
-          size="sm"
-          aria-label="New user registration policy"
-        />
+              Change
+            </button>
+          {/if}
+        </div>
+      </SettingItem>
+    {/if}
+
+    {#if formState.provider.isCustom}
+      <SettingItem>
+        {#snippet label()}Provider Name{/snippet}
+        {#snippet hint()}Display name for the provider{/snippet}
+        <div class="w-48 max-w-full sm:w-64">
+          <Input
+            placeholder="e.g. My SSO Provider"
+            bind:value={formState.fields.name}
+            error={formState.errors.name}
+          />
+        </div>
       </SettingItem>
 
-      {#snippet approvalNote()}
-        Has no effect while registration is blocked for this provider.
+      <SettingItem>
+        {#snippet label()}Slug{/snippet}
+        {#snippet hint()}Unique identifier for the provider{/snippet}
+        <div class="w-48 max-w-full sm:w-64">
+          <Input
+            placeholder="e.g. my-provider"
+            bind:value={formState.fields.slug}
+            error={formState.errors.slug}
+          />
+        </div>
+      </SettingItem>
+    {/if}
+
+    {#if formState.showDiscoveryUrl}
+      <SettingItem>
+        {#snippet label()}Issuer URL{/snippet}
+        {#snippet hint()}OpenID Connect discovery endpoint{/snippet}
+        <div class="w-48 max-w-full sm:w-64">
+          <Input
+            placeholder={formState.provider.discoveryPlaceholder}
+            bind:value={formState.fields.discoveryUrl}
+            error={formState.errors.discoveryUrl}
+          />
+        </div>
+      </SettingItem>
+    {/if}
+
+    <SettingItem>
+      {#snippet label()}Client ID{/snippet}
+      {#snippet hint()}OAuth application client identifier{/snippet}
+      <div class="w-48 max-w-full sm:w-64">
+        <Input
+          placeholder="OAuth Client ID"
+          bind:value={formState.fields.clientId}
+          error={formState.errors.clientId}
+        />
+      </div>
+    </SettingItem>
+
+    <SettingItem>
+      {#snippet label()}Client Secret{/snippet}
+      {#snippet hint()}OAuth application client secret{/snippet}
+      <div class="w-48 max-w-full sm:w-64">
+        <Input
+          type="password"
+          placeholder="OAuth Client Secret"
+          bind:value={formState.fields.clientSecret}
+          error={formState.errors.clientSecret}
+        />
+      </div>
+    </SettingItem>
+
+    <SettingItem>
+      {#snippet label()}Enabled{/snippet}
+      {#snippet hint()}Allow users to authenticate with this provider{/snippet}
+      <Switch bind:checked={formState.fields.enabled} />
+    </SettingItem>
+  </SettingsSection>
+
+  <SettingsSection>
+    {#snippet title()}
+      Registration
+    {/snippet}
+
+    <SettingItem>
+      {#snippet label()}
+        <span class="inline-flex items-center gap-1.5">
+          <span>New User Registration</span>
+          <PolicyInfo
+            title="New User Registration"
+            value={formState.fields.registrationPolicy}
+          >
+            <PolicyInfoOption value="inherit">
+              {#snippet icon()}
+                <Icon
+                  icon="lucide:globe"
+                  class="w-4 h-4 text-foreground-muted"
+                />
+              {/snippet}
+              {#snippet label()}Inherit{/snippet}
+              Inherits the global registration setting.
+            </PolicyInfoOption>
+            <PolicyInfoOption value="allowed">
+              {#snippet icon()}
+                <Icon
+                  icon="lucide:user-plus"
+                  class="w-4 h-4 text-foreground-muted"
+                />
+              {/snippet}
+              {#snippet label()}Allowed{/snippet}
+              New users signing in with this provider get an account automatically.
+            </PolicyInfoOption>
+            <PolicyInfoOption value="blocked">
+              {#snippet icon()}
+                <Icon
+                  icon="lucide:user-x"
+                  class="w-4 h-4 text-foreground-muted"
+                />
+              {/snippet}
+              {#snippet label()}Blocked{/snippet}
+              Only existing users can sign in with this provider.
+            </PolicyInfoOption>
+          </PolicyInfo>
+        </span>
       {/snippet}
+      {#snippet hint()}
+        Whether new users can sign up through this provider.
+      {/snippet}
+      <ToggleGroup
+        value={formState.fields.registrationPolicy}
+        options={registrationOptions}
+        onValueChange={(value) => (formState.fields.registrationPolicy = value)}
+        size="sm"
+        aria-label="New user registration policy"
+      />
+    </SettingItem>
 
-      <SettingItem>
-        {#snippet label()}
-          <span class="inline-flex items-center gap-1.5">
-            <span class:opacity-50={!effectiveRegistration}>Admin Approval</span
-            >
-            <PolicyInfo
-              title="Admin Approval"
-              value={formState.fields.approvalPolicy}
-              note={!effectiveRegistration ? approvalNote : undefined}
-            >
-              <PolicyInfoOption value="inherit">
-                {#snippet icon()}
-                  <Icon
-                    icon="lucide:globe"
-                    class="w-4 h-4 text-foreground-muted"
-                  />
-                {/snippet}
-                {#snippet label()}Inherit{/snippet}
-                Inherits the global approval setting.
-              </PolicyInfoOption>
-              <PolicyInfoOption value="required">
-                {#snippet icon()}
-                  <Icon
-                    icon="lucide:clock"
-                    class="w-4 h-4 text-foreground-muted"
-                  />
-                {/snippet}
-                {#snippet label()}Required{/snippet}
-                New accounts wait for admin approval.
-              </PolicyInfoOption>
-              <PolicyInfoOption value="none">
-                {#snippet icon()}
-                  <Icon
-                    icon="lucide:user-check"
-                    class="w-4 h-4 text-foreground-muted"
-                  />
-                {/snippet}
-                {#snippet label()}Auto-approve{/snippet}
-                New accounts are activated immediately.
-              </PolicyInfoOption>
-            </PolicyInfo>
-          </span>
-        {/snippet}
-        {#snippet hint()}
-          <span class:opacity-50={!effectiveRegistration}>
-            Whether new accounts need admin approval before activation.
-          </span>
-        {/snippet}
-        <ToggleGroup
-          value={formState.fields.approvalPolicy}
-          options={approvalOptions}
-          onValueChange={(value) => (formState.fields.approvalPolicy = value)}
-          size="sm"
-          aria-label="Admin approval policy"
-          disabled={!effectiveRegistration}
-        />
-      </SettingItem>
-    </div>
+    <SettingItem>
+      {#snippet label()}
+        <span class="inline-flex items-center gap-1.5">
+          <span class:opacity-50={!effectiveRegistration}>Admin Approval</span>
+          <PolicyInfo
+            title="Admin Approval"
+            value={formState.fields.approvalPolicy}
+            note={!effectiveRegistration ? approvalNote : undefined}
+          >
+            <PolicyInfoOption value="inherit">
+              {#snippet icon()}
+                <Icon
+                  icon="lucide:globe"
+                  class="w-4 h-4 text-foreground-muted"
+                />
+              {/snippet}
+              {#snippet label()}Inherit{/snippet}
+              Inherits the global approval setting.
+            </PolicyInfoOption>
+            <PolicyInfoOption value="required">
+              {#snippet icon()}
+                <Icon
+                  icon="lucide:clock"
+                  class="w-4 h-4 text-foreground-muted"
+                />
+              {/snippet}
+              {#snippet label()}Required{/snippet}
+              New accounts wait for admin approval.
+            </PolicyInfoOption>
+            <PolicyInfoOption value="none">
+              {#snippet icon()}
+                <Icon
+                  icon="lucide:user-check"
+                  class="w-4 h-4 text-foreground-muted"
+                />
+              {/snippet}
+              {#snippet label()}Auto-approve{/snippet}
+              New accounts are activated immediately.
+            </PolicyInfoOption>
+          </PolicyInfo>
+        </span>
+      {/snippet}
+      {#snippet hint()}
+        <span class:opacity-50={!effectiveRegistration}>
+          Whether new accounts need admin approval before activation.
+        </span>
+      {/snippet}
+      <ToggleGroup
+        value={formState.fields.approvalPolicy}
+        options={approvalOptions}
+        onValueChange={(value) => (formState.fields.approvalPolicy = value)}
+        size="sm"
+        aria-label="Admin approval policy"
+        disabled={!effectiveRegistration}
+      />
+    </SettingItem>
 
-    <div class="flex items-center justify-end gap-3 pt-4">
+    {#snippet footer()}
       {#if formState.isSubmitting}
         <div class="flex items-center gap-2 text-sm text-foreground-muted">
           <Loader variant="minimal" size="xs" />
@@ -312,14 +299,13 @@
         </div>
       {/if}
 
-      <Button variant="glass" rounded="full" size="sm" onclick={onCancel}
-        >Cancel</Button
-      >
+      <Button type="button" variant="secondary" size="md" onclick={onCancel}>
+        Cancel
+      </Button>
       <Button
         type="submit"
-        variant="soft-blue"
-        rounded="full"
-        size="sm"
+        variant="primary"
+        size="md"
         disabled={formState.isSubmitting}
       >
         {#if formState.isEditMode}
@@ -328,6 +314,6 @@
           Add Provider
         {/if}
       </Button>
-    </div>
-  </form>
-</section>
+    {/snippet}
+  </SettingsSection>
+</form>

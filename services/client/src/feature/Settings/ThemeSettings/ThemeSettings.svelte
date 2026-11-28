@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { alertVariants } from '@heroui/styles/components/alert';
   import { ThemePicker, ThemePreview } from '@slink/feature/Layout';
   import { SettingItem } from '@slink/feature/Settings';
-  import { Badge, Notice } from '@slink/feature/Text';
+  import { Badge } from '@slink/feature/Text';
   import { Select } from '@slink/ui/components';
   import { Button } from '@slink/ui/components/button';
   import { Switch } from '@slink/ui/components/switch';
@@ -102,10 +103,16 @@
   />
   {#snippet footer()}
     {#if errors['customization.colorMode']}
-      <div class="px-4 pb-4">
-        <Notice variant="error" appearance="subtle" size="sm">
+      <div
+        role="alert"
+        class="{alertVariants({
+          status: 'danger',
+        }).base()} flex items-start gap-2 rounded-xl text-xs shadow-none"
+      >
+        <Icon icon="lucide:circle-alert" class="mt-0.5 size-4 shrink-0" />
+        <span class="min-w-0 [overflow-wrap:anywhere]">
           {errors['customization.colorMode']}
-        </Notice>
+        </span>
       </div>
     {/if}
   {/snippet}
@@ -140,18 +147,21 @@
   />
 </SettingItem>
 
-<SettingItem layout="stacked">
-  {#snippet label()}
-    Themes
-  {/snippet}
-  {#snippet hint()}
-    Add your own themes, or edit and hide the built-in ones.
-  {/snippet}
+<div class="min-w-0" data-slot="theme-section">
+  <div class="min-w-0 px-5 pt-4 pb-3">
+    <h3 class="text-sm font-medium text-foreground">Themes</h3>
+    <p class="mt-0.5 text-xs/5 text-foreground-muted [overflow-wrap:anywhere]">
+      Add your own themes, or edit and hide the built-in ones.
+    </p>
+  </div>
 
-  <ul class="space-y-2" data-slot="theme-list">
+  <ul
+    class="divide-y divide-separator border-t border-separator"
+    data-slot="theme-list"
+  >
     {#each manager.rows as row (row.id)}
       <li
-        class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-background px-3 py-2"
+        class="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4"
         data-slot="theme-row"
         data-theme-id={row.id}
         data-hidden={row.hidden || undefined}
@@ -252,7 +262,9 @@
     {/each}
   </ul>
 
-  <div class="mt-3 flex items-center justify-between gap-4">
+  <div
+    class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-separator px-5 py-4"
+  >
     <Button
       type="button"
       variant="outline"
@@ -272,11 +284,19 @@
   </div>
 
   {#if error}
-    <Notice variant="error" appearance="subtle" size="sm" class="mt-3">
-      {error}
-    </Notice>
+    <div class="px-5 pb-4">
+      <div
+        role="alert"
+        class="{alertVariants({
+          status: 'danger',
+        }).base()} flex items-start gap-2 rounded-xl text-xs shadow-none"
+      >
+        <Icon icon="lucide:circle-alert" class="mt-0.5 size-4 shrink-0" />
+        <span class="min-w-0 [overflow-wrap:anywhere]">{error}</span>
+      </div>
+    </div>
   {/if}
-</SettingItem>
+</div>
 
 {#if editing}
   <ThemeEditor

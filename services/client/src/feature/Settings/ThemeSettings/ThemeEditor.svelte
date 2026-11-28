@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { inputVariants } from '@heroui/styles/components/input';
+  import { textAreaVariants } from '@heroui/styles/components/textarea';
   import { Select } from '@slink/ui/components';
   import { Dialog, Modal } from '@slink/ui/components/dialog';
   import { Input } from '@slink/ui/components/input';
@@ -200,7 +202,7 @@
                 aria-invalid={isHexColor(draft[scheme][color])
                   ? undefined
                   : true}
-                class="h-9 w-full min-w-0 rounded-md border border-border bg-background px-2 font-mono text-xs text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-danger dark:bg-input/30"
+                class={`${inputVariants({ variant: 'primary' })} h-9 w-full min-w-0 px-2 font-mono text-xs`}
               />
             </div>
           {/each}
@@ -217,9 +219,9 @@
           maxlength={65536}
           rows={8}
           spellcheck="false"
-          class="border-border bg-background dark:bg-input/30 placeholder:text-foreground-muted shadow-xs flex w-full min-w-0 resize-y rounded-lg border px-4 py-2.5 font-mono text-sm outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+          class={`${textAreaVariants({ variant: 'primary' })} w-full min-w-0 resize-y px-4 py-2.5 font-mono text-sm`}
         ></textarea>
-        <p class="text-xs text-foreground-muted">
+        <p class="text-xs text-foreground-muted [overflow-wrap:anywhere]">
           Applied only while this theme is active. If it breaks a page, add
           <code class="font-mono">?custom-css=off</code> to the address to load it
           without custom CSS.

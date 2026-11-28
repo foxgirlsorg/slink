@@ -1,15 +1,14 @@
 <script lang="ts">
   import { Loader } from '@slink/feature/Layout';
-  import { SettingItem } from '@slink/feature/Settings';
+  import { SettingItem, SettingsSection } from '@slink/feature/Settings';
   import { Notice, Subtitle, Title } from '@slink/feature/Text';
   import { UserAvatar } from '@slink/feature/User';
   import { Button } from '@slink/ui/components/button';
   import { Input } from '@slink/ui/components/input';
 
   import { enhance } from '$app/forms';
-  import { fade } from 'svelte/transition';
-
   import { page } from '$app/state';
+  import { fade } from 'svelte/transition';
 
   import { messages } from '@slink/lib/utils/i18n/messages/toast.language';
 
@@ -69,45 +68,27 @@
 </svelte:head>
 
 <div
-  class="flex flex-col w-full max-w-2xl px-6 py-8"
+  class="mx-auto flex w-full min-w-0 max-w-3xl flex-col px-4 py-8 sm:px-6"
   in:fade={{ duration: 150 }}
 >
-  <header class="mb-8">
+  <header class="mb-6">
     <Title size="sm">Profile Settings</Title>
     <Subtitle>Manage your account information and security settings</Subtitle>
   </header>
 
-  <div class="space-y-8">
-    <section class="space-y-1">
-      <div class="flex items-center justify-between gap-4 pb-3">
-        <h2
-          class="text-sm font-medium text-foreground-muted uppercase tracking-wider"
-        >
-          Profile Information
-        </h2>
-      </div>
+  <div class="space-y-6">
+    {#if profileError}
+      <Notice variant="error">
+        {profileError}
+      </Notice>
+    {/if}
 
-      {#if profileError}
-        <Notice variant="error" class="mb-3">
-          {profileError}
-        </Notice>
-      {/if}
+    <SettingsSection>
+      {#snippet title()}
+        Profile Information
+      {/snippet}
 
-      <div
-        class="divide-y divide-muted rounded-xl bg-muted-soft/50 dark:bg-muted-soft/30 border border-muted overflow-hidden"
-      >
-        <div class="flex items-center gap-4 px-4 py-4">
-          <UserAvatar size="lg" {user} />
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium text-foreground truncate">
-              {user.username ?? user.displayName}
-            </p>
-            <p class="text-xs text-foreground-muted truncate">
-              {user.email}
-            </p>
-          </div>
-        </div>
-
+      {#snippet body(content)}
         <form
           id="profile-form"
           action="?/updateProfile"
@@ -121,24 +102,11 @@
             },
           })}
         >
-          <SettingItem>
-            {#snippet label()}
-              Display Name
-            {/snippet}
-            {#snippet hint()}
-              This is how your name will appear across the platform
-            {/snippet}
-            <Input
-              name="display_name"
-              error={form?.errors?.display_name}
-              value={form?.displayName ?? user.displayName}
-              class="w-full max-w-md"
-            />
-          </SettingItem>
+          {@render content()}
         </form>
-      </div>
+      {/snippet}
 
-      <div class="flex items-center justify-end gap-3 pt-4">
+      {#snippet footer()}
         {#if $isProfileFormLoading}
           <div class="flex items-center gap-2 text-sm text-foreground-muted">
             <Loader variant="minimal" size="xs" />
@@ -148,36 +116,55 @@
 
         <Button
           type="submit"
-          form="profile-form"
-          variant="soft-blue"
-          rounded="full"
-          size="sm"
+          variant="primary"
+          size="md"
           disabled={$isProfileFormLoading}
         >
           Save Changes
         </Button>
+      {/snippet}
+
+      <div class="flex min-w-0 items-center gap-4 px-5 py-4">
+        <UserAvatar size="lg" {user} />
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-medium text-foreground">
+            {user.username ?? user.displayName}
+          </p>
+          <p class="truncate text-xs text-foreground-muted">
+            {user.email}
+          </p>
+        </div>
       </div>
-    </section>
+
+      <SettingItem>
+        {#snippet label()}
+          Display Name
+        {/snippet}
+        {#snippet hint()}
+          This is how your name will appear across the platform
+        {/snippet}
+        <Input
+          name="display_name"
+          error={form?.errors?.display_name}
+          value={form?.displayName ?? user.displayName}
+          class="w-full max-w-md"
+        />
+      </SettingItem>
+    </SettingsSection>
 
     {#if localAuthEnabled}
-      <section class="space-y-1">
-        <div class="flex items-center justify-between gap-4 pb-3">
-          <h2
-            class="text-sm font-medium text-foreground-muted uppercase tracking-wider"
-          >
-            Security
-          </h2>
-        </div>
+      {#if passwordError}
+        <Notice variant="error">
+          {passwordError}
+        </Notice>
+      {/if}
 
-        {#if passwordError}
-          <Notice variant="error" class="mb-3">
-            {passwordError}
-          </Notice>
-        {/if}
+      <SettingsSection>
+        {#snippet title()}
+          Security
+        {/snippet}
 
-        <div
-          class="divide-y divide-muted rounded-xl bg-muted-soft/50 dark:bg-muted-soft/30 border border-muted overflow-hidden"
-        >
+        {#snippet body(content)}
           <form
             id="password-form"
             action="?/changePassword"
@@ -191,57 +178,11 @@
               },
             })}
           >
-            <SettingItem>
-              {#snippet label()}
-                Current Password
-              {/snippet}
-              {#snippet hint()}
-                Enter your current password to verify your identity
-              {/snippet}
-              <Input
-                name="old_password"
-                type="password"
-                placeholder="Current password"
-                error={form?.errors?.old_password}
-                class="w-full max-w-md"
-              />
-            </SettingItem>
-
-            <SettingItem>
-              {#snippet label()}
-                New Password
-              {/snippet}
-              {#snippet hint()}
-                Choose a new password
-              {/snippet}
-              <Input
-                name="password"
-                type="password"
-                placeholder="New password"
-                error={form?.errors?.password}
-                class="w-full max-w-md"
-              />
-            </SettingItem>
-
-            <SettingItem>
-              {#snippet label()}
-                Confirm Password
-              {/snippet}
-              {#snippet hint()}
-                Re-enter your new password
-              {/snippet}
-              <Input
-                name="confirm"
-                type="password"
-                placeholder="Confirm password"
-                error={form?.errors?.confirm}
-                class="w-full max-w-md"
-              />
-            </SettingItem>
+            {@render content()}
           </form>
-        </div>
+        {/snippet}
 
-        <div class="flex items-center justify-end gap-3 pt-4">
+        {#snippet footer()}
           {#if $isPasswordFormLoading}
             <div class="flex items-center gap-2 text-sm text-foreground-muted">
               <Loader variant="minimal" size="xs" />
@@ -251,16 +192,62 @@
 
           <Button
             type="submit"
-            form="password-form"
-            variant="soft-blue"
-            rounded="full"
-            size="sm"
+            variant="primary"
+            size="md"
             disabled={$isPasswordFormLoading}
           >
             Update Password
           </Button>
-        </div>
-      </section>
+        {/snippet}
+
+        <SettingItem>
+          {#snippet label()}
+            Current Password
+          {/snippet}
+          {#snippet hint()}
+            Enter your current password to verify your identity
+          {/snippet}
+          <Input
+            name="old_password"
+            type="password"
+            placeholder="Current password"
+            error={form?.errors?.old_password}
+            class="w-full max-w-md"
+          />
+        </SettingItem>
+
+        <SettingItem>
+          {#snippet label()}
+            New Password
+          {/snippet}
+          {#snippet hint()}
+            Choose a new password
+          {/snippet}
+          <Input
+            name="password"
+            type="password"
+            placeholder="New password"
+            error={form?.errors?.password}
+            class="w-full max-w-md"
+          />
+        </SettingItem>
+
+        <SettingItem>
+          {#snippet label()}
+            Confirm Password
+          {/snippet}
+          {#snippet hint()}
+            Re-enter your new password
+          {/snippet}
+          <Input
+            name="confirm"
+            type="password"
+            placeholder="Confirm password"
+            error={form?.errors?.confirm}
+            class="w-full max-w-md"
+          />
+        </SettingItem>
+      </SettingsSection>
     {/if}
   </div>
 </div>

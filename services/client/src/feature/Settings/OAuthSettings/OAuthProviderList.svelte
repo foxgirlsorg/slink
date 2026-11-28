@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { emptyStateVariants } from '@heroui/styles/components/empty-state';
   import { ProviderIcon } from '@slink/feature/Auth';
   import { Badge } from '@slink/feature/Text';
   import {
@@ -16,6 +17,12 @@
 
   import { OAuthProviderConfig } from '@slink/lib/auth/oauth';
 
+  import { cn } from '@slink/utils/ui/index.js';
+
+  import {
+    settingsCardTheme,
+    settingsListTheme,
+  } from '../SettingsSection/settings-list.theme';
   import OAuthProviderDeleteConfirmation from './OAuthProviderDeleteConfirmation.svelte';
   import { OAuthProviderListState } from './OAuthProviderListState.svelte';
 
@@ -31,32 +38,38 @@
 </script>
 
 {#if listState.providers.length === 0}
-  <div
-    class="flex flex-col items-center justify-center py-12 text-center rounded-xl border border-dashed border-border"
-  >
+  <div class={settingsCardTheme()}>
     <div
-      class="w-12 h-12 rounded-xl bg-muted flex items-center justify-center mb-4"
+      data-slot="empty-state"
+      class={cn(
+        emptyStateVariants(),
+        'flex flex-col items-center justify-center px-5 py-10 text-center',
+      )}
     >
-      <Icon icon="ph:key" class="w-6 h-6 text-foreground-subtle" />
+      <div
+        class="mb-4 flex size-12 items-center justify-center rounded-xl bg-default"
+      >
+        <Icon icon="ph:key" class="size-6 text-foreground-subtle" />
+      </div>
+      <p class="text-sm text-foreground-muted">
+        No SSO providers configured yet
+      </p>
     </div>
-    <p class="text-sm text-foreground-muted">No SSO providers configured yet</p>
   </div>
 {:else}
-  <div
-    class="rounded-xl bg-muted-soft/50 dark:bg-muted-soft/30 border border-muted overflow-hidden divide-y divide-muted"
-  >
+  <div class={settingsListTheme()}>
     <SortableList
       items={listState.providers}
       key={(provider) => provider.id}
       onReorder={(id, index) => listState.reorder(id, index)}
-      class="divide-y divide-muted"
+      class="divide-y divide-separator"
     >
       {#snippet row({ item: provider, handle })}
         {@const preset = OAuthProviderConfig.resolve(provider.slug)}
         <div
-          class="flex items-center justify-between gap-4 px-4 py-3.5 hover:bg-muted/50 dark:hover:bg-muted/30 transition-colors duration-150"
+          class="flex items-center justify-between gap-3 px-5 py-4 transition-colors duration-150 hover:bg-default/50 sm:gap-4"
         >
-          <div class="flex items-center gap-3 min-w-0">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
             {#if listState.providers.length > 1}
               <button
                 type="button"
@@ -74,11 +87,14 @@
             </div>
 
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-medium text-foreground truncate">
+              <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                <span
+                  class="min-w-0 truncate text-sm font-medium text-foreground"
+                  title={provider.name}
+                >
                   {provider.name}
                 </span>
-                <span class="text-xs text-foreground-subtle font-mono">
+                <span class="shrink-0 text-xs text-foreground-subtle font-mono">
                   {provider.slug}
                 </span>
                 {#if provider.registrationPolicy === 'allowed'}
@@ -91,13 +107,16 @@
                   </Badge>
                 {/if}
               </div>
-              <p class="text-xs text-foreground-subtle truncate max-w-xs">
+              <p
+                class="mt-0.5 max-w-full truncate text-xs text-foreground-subtle"
+                title={provider.discoveryUrl}
+              >
                 {provider.discoveryUrl}
               </p>
             </div>
           </div>
 
-          <div class="flex items-center gap-3 shrink-0">
+          <div class="flex shrink-0 items-center gap-3">
             <Switch
               checked={provider.enabled}
               onCheckedChange={(checked) => listState.toggle(provider, checked)}

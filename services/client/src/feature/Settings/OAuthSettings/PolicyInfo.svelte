@@ -38,7 +38,7 @@
     {/snippet}
   </HoverCard.Trigger>
 
-  <HoverCard.Content variant="glass" width="md" rounded="xl" size="sm">
+  <HoverCard.Content variant="default" width="md" rounded="xl" size="sm">
     <div class="space-y-3">
       <h4 class="text-sm font-semibold text-foreground">
         {title}

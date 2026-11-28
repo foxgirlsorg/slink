@@ -22,7 +22,7 @@
 <div class="w-full max-w-sm p-2 space-y-4">
   <div class="flex items-center gap-3">
     <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger-wash dark:bg-danger-wash/20 border border-danger-border/40 dark:border-danger-border/12 shadow-sm flex-shrink-0"
+      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger-wash dark:bg-danger-wash/20 border border-danger-border/40 dark:border-danger-border/12 flex-shrink-0"
     >
       <Icon icon="ph:shield-check" class="h-5 w-5 text-danger" />
     </div>
@@ -34,7 +34,7 @@
     </div>
   </div>
 
-  <div class="bg-muted-soft/80 rounded-xl p-4 border border-border/50">
+  <div class="rounded-xl border border-border bg-muted-soft p-4">
     <div class="flex items-center gap-3">
       <ProviderIcon provider={preset} class="h-5 w-5 flex-shrink-0" />
       <div class="min-w-0 flex-1">
@@ -51,7 +51,7 @@
 
   <div class="flex gap-3 pt-2">
     <Button
-      variant="glass"
+      variant="outline"
       rounded="full"
       size="sm"
       onclick={onCancel}
@@ -66,7 +66,7 @@
       size="sm"
       onclick={onConfirm}
       justify="center"
-      class="flex-1 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+      class="flex-1 font-medium transition-colors duration-200"
       {loading}
     >
       {#snippet leftIcon()}
