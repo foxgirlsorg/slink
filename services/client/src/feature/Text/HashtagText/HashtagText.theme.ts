@@ -66,10 +66,10 @@ export const hashtagVariants = cva(
           'focus:ring-border-bold/50',
         ],
         glass: [
-          'border border-transparent bg-on-surface-inverse/10 text-info',
-          'hover:bg-on-surface-inverse/20',
-          'active:bg-on-surface-inverse/30',
-          'focus:ring-on-surface-inverse/30',
+          'border border-transparent bg-transparent text-accent-soft-foreground',
+          'hover:bg-accent-soft hover:text-accent-soft-foreground',
+          'active:bg-accent-soft-hover',
+          'focus:ring-focus/50',
         ],
       },
       size: {

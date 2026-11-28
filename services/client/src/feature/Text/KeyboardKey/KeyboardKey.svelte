@@ -7,8 +7,8 @@
   @example
   ```svelte
   <KeyboardKey>Ctrl</KeyboardKey>
-  <KeyboardKey variant="modern" size="lg">⌘</KeyboardKey>
-  <KeyboardKey variant="glass" rounded="xl" shadow="md">Space</KeyboardKey>
+  <KeyboardKey variant="subtle" size="lg">⌘</KeyboardKey>
+  <KeyboardKey variant="minimal" rounded="xl" shadow="md">Space</KeyboardKey>
   ```
   
   Features:

@@ -1,5 +1,8 @@
 <script lang="ts">
+  import { inputVariants } from '@heroui/styles/components/input';
+  import { textAreaVariants } from '@heroui/styles/components/textarea';
   import { HashtagText } from '@slink/feature/Text';
+  import { Button } from '@slink/ui/components/button';
   import type { Snippet } from 'svelte';
 
   import Icon from '@iconify/svelte';
@@ -114,8 +117,14 @@
     }
   });
 
-  const inputClasses =
-    'w-full resize-none rounded-lg bg-muted-soft text-sm text-foreground placeholder-foreground-muted border border-border focus:border-info focus:ring-1 focus:ring-info/20 focus:outline-none transition-all py-2.5 px-3';
+  const inputClasses = [
+    inputVariants({ fullWidth: true }),
+    'min-w-0 text-sm py-2.5 px-3',
+  ];
+  const textareaClasses = [
+    textAreaVariants(),
+    'w-full min-w-0 resize-none text-sm py-2.5 px-3',
+  ];
 </script>
 
 <div class={className}>
@@ -135,7 +144,7 @@
         />
       {:else}
         <textarea
-          class={inputClasses}
+          class={textareaClasses}
           bind:value={newValue}
           bind:this={inputRef}
           onkeydown={handleKeyDown}
@@ -146,20 +155,13 @@
           rows="2"></textarea>
       {/if}
       {#if showActions && hasChanges}
-        <div data-editable-actions class="flex items-center gap-3 mt-2 text-xs">
-          <button
-            onclick={save}
-            class="text-info hover:text-info-strong font-medium transition-colors"
-          >
-            Save
-          </button>
-          <button
-            onclick={cancel}
-            class="text-foreground-muted hover:text-foreground-soft transition-colors"
-          >
-            Cancel
-          </button>
-          <span class="text-foreground-muted ml-auto">
+        <div
+          data-editable-actions
+          class="flex flex-wrap items-center gap-2 mt-2 text-xs"
+        >
+          <Button variant="primary" size="sm" onclick={save}>Save</Button>
+          <Button variant="ghost" size="sm" onclick={cancel}>Cancel</Button>
+          <span class="text-foreground-muted ml-auto whitespace-nowrap">
             {type === 'input' ? 'Enter' : '⌘ + Enter'}
           </span>
         </div>
@@ -168,11 +170,11 @@
   {:else}
     <button
       onclick={startEditing}
-      class="w-full text-left rounded-lg py-2.5 px-3 -mx-3 transition-all duration-150 hover:bg-muted-soft group cursor-text flex items-center gap-2"
+      class="w-full min-w-0 text-left rounded-lg py-2.5 px-3 -mx-3 transition-all duration-150 hover:bg-surface-secondary group cursor-text flex items-center gap-2"
     >
       {#if value}
         <span
-          class="text-sm text-foreground-soft leading-relaxed group-hover:text-foreground transition-colors flex-1"
+          class="min-w-0 flex-1 text-sm text-foreground-soft leading-relaxed [overflow-wrap:anywhere] group-hover:text-foreground transition-colors"
         >
           {#if type === 'textarea'}
             <HashtagText text={value} />
