@@ -1,34 +1,37 @@
+import { cardVariants } from '@heroui/styles/components/card';
 import { cva } from 'class-variance-authority';
 
-export const CardTheme = cva(`flex flex-col border w-full`, {
+// HeroUI card surface (`card` + `card--*`). Status variants use the HeroUI
+// soft tokens; they carry meaning, so they stay tinted.
+const surface = (variant: 'default' | 'secondary' | 'tertiary') =>
+  cardVariants({ variant }).base();
+
+export const CardTheme = cva(`${surface('default')} flex w-full flex-col`, {
   variants: {
     variant: {
-      gray: 'bg-muted text-foreground-soft border-border-strong divide-border-strong',
-      red: 'bg-danger-wash dark:bg-danger-wash/20 text-danger-text border-danger-border dark:border-danger-border/30 divide-danger-border dark:divide-danger-border/30',
+      gray: `${surface('secondary')} border border-border text-foreground`,
+      red: 'bg-danger-soft text-danger-soft-foreground border border-danger/30',
       yellow:
-        'bg-decor-yellow-wash dark:bg-decor-yellow-wash/20 text-decor-yellow-text border-decor-yellow-border divide-decor-yellow-border',
+        'bg-warning-soft text-warning-soft-foreground border border-warning/30',
       green:
-        'bg-success-wash dark:bg-success-wash/20 text-success-text border-success-border dark:border-success-border/30 divide-success-border dark:divide-success-border/30',
-      indigo: 'bg-accent/10 text-accent border-accent/40 divide-accent/40',
-      purple: 'bg-accent/10 text-accent border-accent/40 divide-accent/40',
-      pink: 'bg-decor-pink-wash dark:bg-decor-pink-wash/20 text-decor-pink-text border-decor-pink-border divide-decor-pink-border',
-      blue: 'bg-info-wash dark:bg-info-wash/20 text-info-text border-info-border dark:border-info-border/30 divide-info-border dark:divide-info-border/30',
-      light:
-        'bg-surface-raised text-foreground-soft border-border-bold divide-border-bold',
-      dark: 'bg-muted text-foreground-soft border-border-bold divide-border-bold',
-      default:
-        'bg-card dark:bg-card/60 text-foreground-muted border-border divide-border',
-      enhanced:
-        'bg-card dark:bg-card/60 text-foreground-muted border-border divide-border',
-      dropdown:
-        'bg-surface-raised text-foreground-soft border-border divide-border',
-      navbar: 'bg-card text-foreground-soft border-border divide-border',
-      navbarUl: 'bg-muted text-foreground-soft border-border divide-border',
-      form: 'bg-surface-raised text-foreground border-border-strong divide-border-strong',
-      primary:
-        'bg-foreground-solid/5 text-foreground-solid border-foreground-solid/30 divide-foreground-solid/30',
+        'bg-success-soft text-success-soft-foreground border border-success/30',
+      indigo:
+        'bg-accent-soft text-accent-soft-foreground border border-primary/30',
+      purple:
+        'bg-accent-soft text-accent-soft-foreground border border-primary/30',
+      pink: 'bg-danger-soft text-danger-soft-foreground border border-danger/30',
+      blue: 'bg-accent-soft text-accent-soft-foreground border border-primary/30',
+      light: `${surface('default')} border border-border text-foreground`,
+      dark: `${surface('secondary')} border border-border text-foreground`,
+      default: `${surface('default')} border border-border text-foreground`,
+      enhanced: `${surface('default')} border border-border text-foreground`,
+      dropdown: `${surface('default')} border border-border text-foreground`,
+      navbar: `${surface('default')} border border-border text-foreground`,
+      navbarUl: `${surface('secondary')} border border-border text-foreground`,
+      form: `${surface('default')} border border-border text-foreground`,
+      primary: `${surface('default')} border border-primary/40 text-foreground`,
       orange:
-        'bg-decor-orange-wash dark:bg-decor-orange-wash/20 text-decor-orange-text border-decor-orange-border divide-decor-orange-border',
+        'bg-warning-soft text-warning-soft-foreground border border-warning/30',
       none: '',
     },
     size: {
@@ -48,9 +51,9 @@ export const CardTheme = cva(`flex flex-col border w-full`, {
       full: 'rounded-full',
     },
     shadow: {
-      none: '',
+      none: 'shadow-none',
       sm: 'shadow-xs',
-      md: 'shadow-sm',
+      md: 'shadow-surface',
       lg: 'shadow-lg',
       xl: 'shadow-xl',
       '2xl': 'shadow-2xl',

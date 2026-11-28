@@ -10,7 +10,7 @@
 
 <footer
   data-slot="app-footer"
-  class={`flex items-center justify-end px-4 py-3 bg-transparent flex-shrink-0 ${className}`}
+  class={`flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-border/60 px-4 py-3 sm:px-6 text-foreground-muted ${className}`}
 >
   <Version
     showUpdateIndicator={true}

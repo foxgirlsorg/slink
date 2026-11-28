@@ -11,12 +11,12 @@
   let { visible = true, variant = 'default' }: Props = $props();
 
   const ribbonVariants = cva(
-    'relative transform rotate-45 text-center font-medium py-1 right-3 top-3 w-32 transition-colors',
+    'relative transform rotate-45 text-center font-medium py-1 right-3 top-3 w-32 shadow-none transition-colors',
     {
       variants: {
         variant: {
           default: 'bg-foreground',
-          accent: 'bg-info-surface',
+          accent: 'bg-primary',
         },
       },
       defaultVariants: {
@@ -30,8 +30,8 @@
     {
       variants: {
         variant: {
-          default: 'text-card',
-          accent: 'text-on-info-surface',
+          default: 'text-background',
+          accent: 'text-accent-foreground',
         },
       },
       defaultVariants: {

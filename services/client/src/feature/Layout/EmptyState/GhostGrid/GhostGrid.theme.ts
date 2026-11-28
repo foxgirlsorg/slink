@@ -1,3 +1,4 @@
+import { skeletonVariants } from '@heroui/styles/components/skeleton';
 import { cva } from 'class-variance-authority';
 
 export const ghostGridVariants = cva(
@@ -5,5 +6,5 @@ export const ghostGridVariants = cva(
 );
 
 export const ghostTileVariants = cva(
-  'aspect-[4/3] rounded-xl border border-border/80 dark:border-border-strong/50 bg-muted dark:bg-muted/50',
+  `${skeletonVariants({ animationType: 'pulse' })} aspect-[4/3] rounded-2xl`,
 );

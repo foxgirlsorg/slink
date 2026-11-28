@@ -1,27 +1,36 @@
+import { spinnerVariants } from '@heroui/styles/components/spinner';
 import { cva } from 'class-variance-authority';
 
-export const LoaderTheme = cva(`rounded-full`, {
+// HeroUI spinner (`spinner` + colour modifier). Sizes are utilities on top of
+// the spinner base size (size-6). Colours come from the HeroUI accent token or
+// `currentColor`, so the loader follows the surrounding text colour when asked.
+const base = spinnerVariants({ color: 'current' });
+
+export const LoaderTheme = cva(base, {
   variants: {
     variant: {
-      default:
-        'border-accent border-2 border-r-transparent border-r-transparent',
-      simple:
-        'block w-full h-full border-2 border-transparent border-[inherit] border-t-transparent',
-      subtle: 'border-2 border-border border-t-accent',
-      minimal: 'border border-border-strong/50 border-t-foreground-soft',
-      modern: 'border-2 border-muted border-t-accent shadow-sm',
+      default: 'text-primary',
+      simple: 'text-current',
+      subtle: 'text-current opacity-80',
+      minimal: 'text-current',
+      modern: 'text-primary',
     },
     size: {
-      xs: 'h-4 w-4 border',
-      sm: 'h-5 w-5',
-      md: 'h-7 w-7',
-      lg: 'h-10 w-10',
-      xl: 'h-12 w-12',
+      xs: 'size-3.5',
+      sm: 'size-4',
+      md: 'size-6',
+      lg: 'size-8',
+      xl: 'size-10',
     },
     speed: {
       default: 'animate-spin',
       slow: 'animate-spin-slow',
       smooth: 'animate-spin duration-1000 ease-in-out',
     },
+  },
+  defaultVariants: {
+    variant: 'default',
+    size: 'sm',
+    speed: 'default',
   },
 });

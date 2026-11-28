@@ -70,15 +70,6 @@
     onkeydown={handleKeydown}
   >
     <div class={styles.track()}>
-      {#if labelMode === 'none'}
-        <div
-          class={styles.thumb()}
-          style:width="calc((100% - 0.25rem) / {stepCount})"
-          style:transform="translateX({activeIndex * 100}%)"
-          aria-hidden="true"
-        ></div>
-      {/if}
-
       {#each modes as mode, index (mode)}
         {@const isActive = index === activeIndex}
         {@const config = viewModeRegistry[mode]}
@@ -92,22 +83,15 @@
                 role="radio"
                 aria-checked={isActive}
                 aria-label={config.label}
+                data-selected={isActive ? 'true' : undefined}
                 tabindex={isActive ? 0 : -1}
                 {disabled}
                 onclick={() => select(mode)}
                 class={styles.step()}
               >
-                {#if labelMode === 'none'}
-                  {#if isActive}
-                    <Icon icon={config.icon} class={styles.icon()} />
-                  {:else}
-                    <span class={styles.dot()} aria-hidden="true"></span>
-                  {/if}
-                {:else}
-                  <Icon icon={config.icon} class={styles.icon()} />
-                  {#if isActive}
-                    <span class={styles.label()}>{config.label}</span>
-                  {/if}
+                <Icon icon={config.icon} class={styles.icon()} />
+                {#if labelMode === 'active' && isActive}
+                  <span class={styles.label()}>{config.label}</span>
                 {/if}
               </button>
             {/snippet}

@@ -40,12 +40,12 @@
 <Button
   {href}
   {onclick}
-  variant="glass"
+  variant="outline"
   size="sm"
   rounded="full"
   motion="subtle"
   class={actionClasses}
 >
   {text}
-  <Icon {icon} class="h-3 w-3 ml-1" />
+  <Icon {icon} class="ml-1 size-3 shrink-0" />
 </Button>
