@@ -1,85 +1,112 @@
-# Slink: Image Sharing Platform
+# Slink (foxgirls.org fork)
 
-![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/andrii-kryvoviaz/slink/release.yml?logo=github)
-![Docker Image Version (latest semver)](https://img.shields.io/docker/v/anirdev/slink?sort=semver&color=blue)
-![Docker Pulls](https://img.shields.io/docker/pulls/anirdev/slink?logo=docker)
-[![License](https://img.shields.io/github/license/andrii-kryvoviaz/slink?color=blue)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/foxgirlsorg/slink/deploy.yml?branch=main&logo=github&label=build)](https://github.com/foxgirlsorg/slink/actions/workflows/deploy.yml)
+[![License](https://img.shields.io/github/license/foxgirlsorg/slink?color=blue)](LICENSE)
 
-![Slink](https://docs.slinkapp.io/_astro/9e8b1f68-43f1-4488-99d1-7fdcd8642a65.BdT3PWp__XnNSV.webp)
+A self-hosted image sharing platform: upload, organise and share images without relying on third-party services. Built with [Symfony](https://symfony.com/) and [SvelteKit](https://svelte.dev/docs/kit).
 
-Welcome to **Slink**, a powerful self-hosted image sharing platform designed to give users complete control over their media sharing experience. Built with [Symfony](https://symfony.com/) and [SvelteKit](https://kit.svelte.dev/), Slink enables seamless and secure image sharing without relying on third-party services.
+This is the foxgirls.org fork of [Slink](https://github.com/andrii-kryvoviaz/slink) by Andrii Kryvoviaz. It keeps all of the original's features and adds a rebuilt web UI, post pages for short links, and its own build pipeline. See [How this fork differs](#how-this-fork-differs).
 
-**[Live Demo](https://demo.slinkapp.io)** | **[Documentation](https://docs.slinkapp.io/)**
+## How this fork differs
 
-## Why Slink?
-
-Slink solves the problem of sharing images with friends, family, and colleagues in a private, self-hosted environment. It's also ideal for:
-
-- **Artists**: Showcase artwork in a community-focused platform.
-- **Developers**: Host and share screenshots for GitHub, portfolios, blogs, and more.
-- **Anyone**: Take control of image privacy and hosting.
+| | Original Slink | This fork |
+|---|---|---|
+| **Web UI** | Custom Slink components | Rebuilt on [HeroUI](https://heroui.com) styles: consistent components, a new settings layout with section navigation, short pages (empty states, login, errors) centred on screen |
+| **Themes** | Built-in themes | Adds **Dev Dark**, based on the [devdark](https://github.com/devdarktheme) palette |
+| **Short links** (`/i/{code}`) | Always redirect to the image file | Opening a link in a browser tab shows a **post page** with the image, details and comments. Embeds (`<img src>`, CSS) still get the image file, and `?raw` always returns the file |
+| **Shared images** | Only the owner can load an image's details by ID; comments work on public images and shared collections | Anyone who can open a public or shared image can load its details, and comments also work on images shared on their own |
+| **Sidebar** | Includes Help & FAQ and GitHub links | Those links are hidden |
+| **Container image** | `anirdev/slink` on Docker Hub | `ghcr.io/foxgirlsorg/slink` on GitHub Container Registry |
+| **CI** | GitHub-hosted runners | [Blacksmith](https://blacksmith.sh) runners |
 
 ## Features
 
-### Sharing & Access Control
-- **Privacy-First Shares**: All shares are private by default; access is granted only to whoever holds the link.
-- **Password-Protected Shares**: Optionally require a password to view a shared image.
-- **Expiring Shares**: Set an expiration so a share auto-revokes after a chosen time.
-- **Share Management**: Dedicated page to list, edit, publish, or revoke your shares.
-- **URL Shortening**: Shorten image URLs for easier sharing.
-- **Collections**: Group images and share an entire collection via a single link.
-- **Explore**: Browse images other users have made publicly visible.
+### Sharing and access control
+- **Private by default**: shares are private; only people with the link can view.
+- **Password-protected and expiring shares**: require a password, or revoke a share automatically after a set time.
+- **Share management**: list, edit, publish or revoke your shares from one page.
+- **Short links**: shorter image URLs that open a post page in the browser and still work as embeds.
+- **Collections**: group images and share a whole collection with one link.
+- **Explore**: browse images other users have made public.
 
-### Uploads & Media
-- **Image Upload**: Supports _PNG_, _JPG_, _WEBP_, _SVG_, _BMP_, _ICO_, _GIF_, _AVIF_, _HEIC\*_ and _TIFF\*_.
-- **Multi-File Upload**: Parallel uploads with progress tracking and per-file error handling.
-- **Image Compression**: Compress images to reduce file size and improve performance.
-- **Deduplication on Upload**: Detects duplicate images at upload time and notifies the user.
-- **Guest Upload**: Allow unauthenticated users to upload images without creating accounts.
-- **ShareX Integration**: Seamless integration with ShareX for automatic screenshot uploads.
+### Uploads and media
+- **Formats**: _PNG_, _JPG_, _WEBP_, _SVG_, _BMP_, _ICO_, _GIF_, _AVIF_, _HEIC\*_ and _TIFF\*_.
+- **Multi-file upload**: parallel uploads with progress and per-file errors.
+- **Compression and deduplication**: smaller files, and a warning when you upload a duplicate.
+- **Guest uploads**: optionally let visitors upload without an account.
+- **ShareX integration**: upload screenshots straight from ShareX.
 
-### Organization
-- **Nested Tags**: Hierarchical tag management with search capabilities and a dedicated management page.
-- **Upload History**: Overview of all your uploads with list and grid views.
-- **Bookmarks**: Save public images for easy access later.
-- **Comments**: Leave comments on public images for discussion and feedback.
-- **Notifications**: Receive notifications for user interactions with your images.
+### Organisation and community
+- **Nested tags**, **upload history** (list and grid views) and **bookmarks**.
+- **Comments** and **notifications** on images.
 
-### Authentication & API
-- **Authentication**: Email/password sign-up and login.
-- **SSO / OIDC**: Single Sign-On with support for Google, Authentik, Keycloak, Authelia, Pocket ID, and custom OIDC providers.
-- **User Approval**: Require user approval before they can upload images.
-- **API Keys**: Generate and manage personal API keys for external integrations.
-- **Public API**: A public API to access the platform programmatically.
+### Accounts and API
+- Email/password accounts, with optional **admin approval** for new users.
+- **SSO / OIDC**: Google, Authentik, Keycloak, Authelia, Pocket ID and custom OIDC providers.
+- **API keys** and a **public API** for integrations.
 
-### Personalization
-- **Multi-Language UI**: Available in English, German, Spanish, French, Italian, Japanese, Polish, Ukrainian, and Chinese.
-- **Dark Mode**: Includes support for both _Dark_ and _Light_ modes in the application.
+### Personalisation
+- UI in English, German, Spanish, French, Italian, Japanese, Polish, Ukrainian and Chinese.
+- Light and dark mode, plus built-in themes including Dev Dark.
 
 ### Administration
-- **Admin Dashboard**: Enhanced statistics and analytics for admin users.
-- **User & Settings Management**: Manage users, storage, and other platform settings.
-- **Image Moderation**: Full administrative control over image visibility and content moderation.
-- **Storage Providers**: Support for _local_, _SMB_, and _AWS S3_ storage providers.
-- **Storage Usage Tracking**: Monitor and display storage consumption metrics.
+- Dashboard with usage statistics and storage tracking.
+- User, settings and image moderation tools.
+- Storage on the _local_ disk, _SMB_ or _AWS S3_.
 
-Don't see a feature you need? Feel free to [open an issue](https://github.com/andrii-kryvoviaz/slink/issues/new) or [contribute](#contributing) to the project.
-You may also want to check the list of [upcoming features](https://docs.slinkapp.io/getting-started/01-introduction/#upcoming-features).
+## Running it
 
-## Documentation
+Images are published to `ghcr.io/foxgirlsorg/slink`:
 
-- **[Installation](https://docs.slinkapp.io/getting-started/02-quick-start/)**
-- **[Configuration](https://docs.slinkapp.io/configuration/01-environment-variables/)**
-- **[Storage Providers Support](https://docs.slinkapp.io/reference/03-storage-provider/)**
-- **[Security Considerations](https://docs.slinkapp.io/security/)**
+- `nightly`: built from every push to `main` after the tests pass.
+- `v<version>` (for example `v1.2.3`) and `latest`: built for tagged releases. Pre-releases don't move `latest`.
 
-For more information, visit the [official documentation](https://docs.slinkapp.io/).
+A minimal `docker-compose.yaml`:
+
+```yaml
+services:
+  slink:
+    image: ghcr.io/foxgirlsorg/slink:nightly
+    container_name: slink
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - ORIGIN=https://images.example.com # the public URL people will use
+      - TZ=UTC
+    volumes:
+      - slink_data:/app/var/data
+      - slink_images:/app/slink/images
+      - slink_cache:/app/slink/cache
+
+volumes:
+  slink_data:
+  slink_images:
+  slink_cache:
+```
+
+For all configuration options, storage providers and security settings, see the original project's [documentation](https://docs.slinkapp.io/). It applies to this fork; use `ghcr.io/foxgirlsorg/slink` wherever it says `anirdev/slink`.
+
+## Development
+
+You need Docker with Buildx.
+
+- `make run` builds the production image and starts it. It expects a local `docker/docker-compose.prod.yaml` (not committed) with your ports, `ORIGIN` and volumes, like the example above.
+- `make run-dev` starts the development container. `make run-dev-host` runs the API in Docker and the web client on your machine.
+- `make test-e2e` runs the Playwright end-to-end tests against a fresh container.
+
+Pull requests run the test suite (PHPStan, PHPUnit, storage integration tests, ESLint and Playwright). Pushes to `main` run the tests and then publish the `nightly` image.
 
 ## Contributing
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-Any contributions you make are **greatly appreciated**, whether they are new features, bug fixes, or code quality improvements.
+Issues and pull requests are welcome at [foxgirlsorg/slink](https://github.com/foxgirlsorg/slink/issues). For larger changes, please open an issue first to discuss them.
+
+## Contact
+
+[contact@foxgirls.org](mailto:contact@foxgirls.org). To report a security issue, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-This project is licensed under the AGPLv3 License. See the [LICENSE](LICENSE) file for details.
+AGPLv3. See [LICENSE](LICENSE).
+
+Based on [Slink](https://github.com/andrii-kryvoviaz/slink) by Andrii Kryvoviaz, also licensed under the AGPLv3.
