@@ -9,6 +9,7 @@ on:
 permissions:
   actions: read
   contents: write
+  packages: write
 
 concurrency:
   group: release
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   validate:
     name: Validate Tag
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     outputs:
       version: ${{ steps.version.outputs.current }}
       prerelease: ${{ steps.semver.outputs.prerelease }}
@@ -78,7 +79,7 @@ jobs:
           if [[ -n "$LATEST" ]] \
             && since=$(TZ=UTC git log -1 --date=format-local:%Y-%m-%dT%H:%M:%SZ --format=%cd "v$LATEST") \
             && range=$(git rev-list "v$LATEST..$GITHUB_SHA") \
-            && runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push --created ">=$since" --limit "$limit" --json headSha,conclusion,status) \
+            && runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy.yml --branch main --event push --created ">=$since" --limit "$limit" --json headSha,conclusion,status) \
             && jq -e --arg tip "$GITHUB_SHA" --arg range "$range" --argjson limit "$limit" '
               ($range | split("\n")) as $shas
               | [.[] | select(.headSha | IN($shas[]))] as $runs
@@ -112,7 +113,7 @@ jobs:
 
   release:
     name: Create Release
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     needs: [validate, build]
     if: ${{ !cancelled() && needs.build.result == 'success' }}
     steps:

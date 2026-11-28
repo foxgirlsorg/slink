@@ -5,7 +5,9 @@ runs:
   using: 'composite'
   steps:
     - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v4
+      uses: useblacksmith/setup-docker-builder@v1
+      with:
+        cache-key: slink-ci
 
     - name: Load E2E image
       uses: docker/bake-action@v7
@@ -13,8 +15,6 @@ runs:
         source: .
         targets: e2e
         load: true
-        set: |
-          *.cache-from=type=gha,scope=e2e
 
     - name: Setup pnpm
       uses: pnpm/action-setup@v6

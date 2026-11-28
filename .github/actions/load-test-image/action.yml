@@ -5,7 +5,9 @@ runs:
   using: 'composite'
   steps:
     - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v4
+      uses: useblacksmith/setup-docker-builder@v1
+      with:
+        cache-key: slink-ci
 
     - name: Load Test Docker image
       uses: docker/bake-action@v7
@@ -15,4 +17,3 @@ runs:
         load: true
         set: |
           test.tags=slink-test:${{ github.sha }}
-          *.cache-from=type=gha,scope=test-build

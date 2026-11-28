@@ -1,23 +1,46 @@
 name: Deploy
-run-name: Deploy ${{ github.ref == 'refs/heads/main' && 'Nightly' || 'Staging' }}
+run-name: Deploy ${{ github.ref_name }}
 
 on:
   push:
-    branches: [main, develop]
+    branches: ["**"]
     paths:
       - "services/**"
       - "docker/**"
       - "docker-bake.hcl"
+      - ".github/**"
   workflow_dispatch:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: deploy-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
+  tag:
+    name: Resolve image tag
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    outputs:
+      tag: ${{ steps.tag.outputs.value }}
+    steps:
+      - id: tag
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          case "$REF_NAME" in
+            main) tag=nightly ;;
+            develop) tag=staging ;;
+            *)
+              sanitized=$(printf '%s' "$REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]/-/g')
+              tag="branch-${sanitized}"
+              tag="${tag:0:120}"
+              ;;
+          esac
+          echo "value=${tag}" >> "$GITHUB_OUTPUT"
+
   ci:
     name: CI
     uses: ./.github/workflows/ci.yml
@@ -25,9 +48,9 @@ jobs:
 
   build:
     name: Build
-    needs: ci
+    needs: [tag, ci]
     uses: ./.github/workflows/docker-build.yml
     with:
-      tag: ${{ github.ref == 'refs/heads/main' && 'nightly' || 'staging' }}
+      tag: ${{ needs.tag.outputs.tag }}
       latest: false
     secrets: inherit

@@ -9,12 +9,12 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  image: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.APP_NAME }}
+  image: ghcr.io/${{ github.repository }}
 
 jobs:
   meta:
     name: Resolve preview tag
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     outputs:
       tag: ${{ steps.tag.outputs.value }}
     steps:
@@ -36,16 +36,17 @@ jobs:
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
+      packages: write
     strategy:
       fail-fast: true
       matrix:
         include:
           - platform: linux/amd64
-            runner: ubuntu-24.04
+            runner: blacksmith-8vcpu-ubuntu-2404
             scope: pr-preview-amd64
             target: prod-amd64
           - platform: linux/arm64
-            runner: ubuntu-24.04-arm
+            runner: blacksmith-8vcpu-ubuntu-2404-arm
             scope: pr-preview-arm64
             target: prod-arm64
     steps:
@@ -58,16 +59,17 @@ jobs:
           image: ${{ env.image }}
           target: ${{ matrix.target }}
           artifact-name: digests-${{ matrix.scope }}
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          token: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
-          extra-set: |
-            *.cache-from=type=gha,scope=${{ matrix.scope }}
-            *.cache-to=type=gha,scope=${{ matrix.scope }},mode=max
+          username: ${{ github.actor }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          cache-key: ${{ matrix.scope }}
 
   merge:
     name: Create Manifest
     needs: [build, meta]
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v5
 
@@ -75,13 +77,13 @@ jobs:
         with:
           image: ${{ env.image }}
           tags: ${{ env.image }}:${{ needs.meta.outputs.tag }}
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          token: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+          username: ${{ github.actor }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
   comment:
     name: Post Preview Comment
     needs: [merge, meta]
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     permissions:
       pull-requests: write
     steps:
@@ -93,5 +95,5 @@ jobs:
             **Preview image ready** (commit `${{ github.event.pull_request.head.sha }}`)
 
             ```
-            docker pull anirdev/slink:${{ needs.meta.outputs.tag }}
+            docker pull ghcr.io/${{ github.repository }}:${{ needs.meta.outputs.tag }}
             ```

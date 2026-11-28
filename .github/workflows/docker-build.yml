@@ -22,17 +22,12 @@ on:
         required: false
         type: string
         default: ""
-    secrets:
-      DOCKERHUB_USERNAME:
-        required: true
-      DOCKERHUB_ACCESS_TOKEN:
-        required: true
-
 permissions:
   contents: read
+  packages: write
 
 env:
-  image: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.APP_NAME }}
+  image: ghcr.io/${{ github.repository }}
 
 jobs:
   build:
@@ -43,10 +38,10 @@ jobs:
       matrix:
         include:
           - platform: linux/amd64
-            runner: ubuntu-24.04
+            runner: blacksmith-8vcpu-ubuntu-2404
             scope: prod-amd64
           - platform: linux/arm64
-            runner: ubuntu-24.04-arm
+            runner: blacksmith-8vcpu-ubuntu-2404-arm
             scope: prod-arm64
     steps:
       - uses: actions/checkout@v5
@@ -58,21 +53,20 @@ jobs:
           image: ${{ env.image }}
           target: ${{ matrix.scope }}
           artifact-name: digests-${{ matrix.scope }}
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          token: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+          username: ${{ github.actor }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          cache-key: ${{ matrix.scope }}
           provenance: mode=max
           sbom: 'true'
           extra-set: |
-            *.cache-from=type=gha,scope=${{ matrix.scope }}
-            *.cache-to=type=gha,scope=${{ matrix.scope }},mode=max
-            *.labels.org.opencontainers.image.title=${{ vars.APP_NAME }}
+            *.labels.org.opencontainers.image.title=slink
             *.labels.org.opencontainers.image.version=${{ inputs.tag }}
             *.args.VERSION=${{ inputs.version || inputs.tag }}
             *.labels.org.opencontainers.image.revision=${{ inputs.ref || github.sha }}
 
   manifest:
     name: Create Manifest
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     needs: build
     steps:
       - uses: actions/checkout@v5
@@ -90,8 +84,8 @@ jobs:
         with:
           image: ${{ env.image }}
           tags: ${{ steps.meta.outputs.tags }}
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          token: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+          username: ${{ github.actor }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify image
         run: |
