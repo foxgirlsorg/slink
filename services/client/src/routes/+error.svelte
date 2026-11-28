@@ -4,12 +4,18 @@
   import { page } from '$app/state';
 </script>
 
-<div class="flex h-full w-full flex-col items-center justify-center">
-  <div class="flex flex-col items-center justify-center p-12">
-    <h1 class="text-[8rem] font-extralight">
+<div
+  class="flex flex-1 w-full min-w-0 flex-col items-center justify-center gap-6 px-4 py-12 text-center sm:px-6"
+>
+  <div class="flex max-w-xl min-w-0 flex-col items-center gap-2">
+    <h1
+      class="text-7xl font-semibold tracking-tight text-foreground sm:text-8xl"
+    >
       {page.status}
     </h1>
-    <h2 class="text-2xl font-light">
+    <h2
+      class="text-lg font-medium text-foreground-muted [overflow-wrap:anywhere] sm:text-xl"
+    >
       {page.error?.message}
     </h2>
   </div>

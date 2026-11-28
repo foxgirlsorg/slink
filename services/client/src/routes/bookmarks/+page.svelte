@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { customization } from '@slink/lib/settings';
   import { LoadMoreButton } from '@slink/feature/Action';
   import {
     ExploreGridView,
@@ -27,6 +26,7 @@
   import type { BookmarkItem, ImageListingItem } from '@slink/api/Response';
 
   import { skeleton } from '@slink/lib/actions/skeleton';
+  import { customization } from '@slink/lib/settings';
   import { supportedViewModes } from '@slink/lib/settings';
   import { MediaFeedAdapter } from '@slink/lib/state/MediaFeedAdapter';
   import { usePostViewerState } from '@slink/lib/state/PostViewerState.svelte';
@@ -134,7 +134,7 @@
     <Icon icon="ph:image-broken" class="w-12 h-12 mx-auto text-ring mb-3" />
     <p class="text-foreground-muted text-sm">Image no longer available</p>
     <Button
-      variant="outline-danger"
+      variant="danger"
       size="sm"
       rounded="lg"
       class="mt-4"
@@ -145,9 +145,9 @@
   </Card>
 {/snippet}
 
-<main in:fade={{ duration: 500 }} class="min-h-full">
+<main in:fade={{ duration: 500 }} class="flex flex-1 flex-col min-h-full">
   <div
-    class="flex flex-col px-4 py-6 sm:px-6 w-full"
+    class="flex w-full min-w-0 flex-1 flex-col px-4 py-6 sm:px-6"
     use:skeleton={{ feed: bookmarksFeed }}
   >
     <PageHeader>
@@ -200,7 +200,7 @@
         />
       {/snippet}
       {#snippet empty()}
-        <div in:fade={{ duration: 200 }}>
+        <div in:fade={{ duration: 200 }} class="flex flex-1 flex-col">
           <EmptyState
             kind="first-use"
             title="No bookmarks yet"
@@ -230,7 +230,7 @@
           visible={bookmarksFeed.hasMore}
           loading={bookmarksFeed.isLoading}
           onclick={() => bookmarksFeed.nextPage({ debounce: 300 })}
-          variant="modern"
+          variant="secondary"
           rounded="full"
         />
       {/snippet}

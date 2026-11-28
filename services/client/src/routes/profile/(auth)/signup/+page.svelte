@@ -1,14 +1,8 @@
 <script lang="ts">
   import { PasswordStrength, PasswordToggle } from '@slink/feature/Auth';
-  import {
-    Banner,
-    BannerAction,
-    BannerContainer,
-    BannerContent,
-    BannerIcon,
-    BrandLogo,
-  } from '@slink/feature/Layout';
+  import { BrandLogo } from '@slink/feature/Layout';
   import { Button } from '@slink/ui/components/button';
+  import * as Card from '@slink/ui/components/card';
   import { Input } from '@slink/ui/components/input';
 
   import { enhance } from '$app/forms';
@@ -47,35 +41,31 @@
 </svelte:head>
 
 <div
-  class="w-full max-w-lg mx-auto px-6 py-8"
+  class="mx-auto my-auto w-full max-w-lg min-w-0 px-4 py-8 sm:px-6"
   in:fly={{ y: 20, duration: 500, delay: 100 }}
 >
-  <div class="flex items-center justify-start gap-4 mb-8">
-    <div
-      class="w-12 h-12 rounded-xl bg-linear-to-br from-foreground-solid/10 to-foreground-solid/5 border border-foreground-solid/10 flex items-center justify-center shadow-sm"
-    >
-      <BrandLogo class="h-6 w-6" />
+  <div class="mb-8 flex min-w-0 items-center justify-start gap-4">
+    <div class="flex size-12 shrink-0 items-center justify-center">
+      <BrandLogo class="size-6" />
     </div>
-    <div class="text-left">
-      <h1 class="text-2xl font-semibold text-foreground tracking-tight">
+    <div class="min-w-0 text-left">
+      <h1 class="text-2xl font-semibold tracking-tight text-foreground">
         Create Account
       </h1>
-      <p class="text-foreground-muted text-sm mt-0.5">
+      <p class="mt-0.5 text-sm text-foreground-muted [overflow-wrap:anywhere]">
         Join {customization.siteName} to start sharing your images
       </p>
     </div>
   </div>
 
-  <div
-    class="bg-card/60 dark:bg-card/40 backdrop-blur-sm rounded-2xl border border-border/60 p-6 shadow-sm"
-  >
+  <Card.Root class="min-w-0 rounded-2xl p-5 sm:p-6" elevation="raised">
     <form
-      class="space-y-5"
+      class="flex min-w-0 flex-col gap-5"
       method="POST"
       use:enhance={withLoadingState(isLoading)}
       in:fade={{ duration: 400, delay: 200 }}
     >
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
         <Input
           label="Username"
           name="username"
@@ -84,12 +74,11 @@
           placeholder="Choose a username"
           value={form?.username || ''}
           error={form?.errors?.username}
-          variant="modern"
           size="lg"
           rounded="lg"
         >
           {#snippet leftIcon()}
-            <Icon icon="ph:at" class="text-ring" />
+            <Icon icon="ph:at" class="text-foreground-muted" />
           {/snippet}
         </Input>
 
@@ -101,17 +90,16 @@
           placeholder="Enter your email"
           value={form?.email || ''}
           error={form?.errors?.email}
-          variant="modern"
           size="lg"
           rounded="lg"
         >
           {#snippet leftIcon()}
-            <Icon icon="ph:envelope-simple" class="text-ring" />
+            <Icon icon="ph:envelope-simple" class="text-foreground-muted" />
           {/snippet}
         </Input>
       </div>
 
-      <div class="space-y-2">
+      <div class="flex min-w-0 flex-col gap-2">
         <Input
           label="Password"
           name="password"
@@ -120,12 +108,11 @@
           placeholder="Create a strong password"
           bind:value={passwordValue}
           error={form?.errors?.password}
-          variant="modern"
           size="lg"
           rounded="lg"
         >
           {#snippet leftIcon()}
-            <Icon icon="ph:lock-simple" class="text-ring" />
+            <Icon icon="ph:lock-simple" class="text-foreground-muted" />
           {/snippet}
           <PasswordToggle
             visible={showPassword}
@@ -143,12 +130,11 @@
         autocomplete="new-password"
         placeholder="Confirm your password"
         error={form?.errors?.confirm}
-        variant="modern"
         size="lg"
         rounded="lg"
       >
         {#snippet leftIcon()}
-          <Icon icon="ph:lock-simple" class="text-ring" />
+          <Icon icon="ph:lock-simple" class="text-foreground-muted" />
         {/snippet}
         <PasswordToggle
           visible={showConfirmPassword}
@@ -157,9 +143,10 @@
       </Input>
 
       <Button
-        variant="cta"
+        variant="primary"
         size="lg"
-        class="w-full mt-2 group"
+        justify="center"
+        class="group mt-2 w-full"
         type="submit"
         loading={$isLoading}
       >
@@ -167,27 +154,35 @@
         {#snippet rightIcon()}
           <Icon
             icon="ph:arrow-right"
-            class="w-5 h-5 ml-1 transition-transform duration-200 group-hover:translate-x-1"
+            class="size-5 transition-transform duration-200 group-hover:translate-x-1"
           />
         {/snippet}
       </Button>
     </form>
-  </div>
+  </Card.Root>
 
-  <BannerContainer class="mt-6">
-    <Banner variant="success">
-      {#snippet icon()}
-        <BannerIcon variant="success" icon="ph:sign-in" />
-      {/snippet}
-      {#snippet content()}
-        <BannerContent
-          title="Already have an account?"
-          description="Sign in to access your images"
-        />
-      {/snippet}
-      {#snippet action()}
-        <BannerAction variant="success" href={data.gatewayUrl} text="Sign In" />
-      {/snippet}
-    </Banner>
-  </BannerContainer>
+  <Card.Root class="mt-6 min-w-0 rounded-2xl p-5 sm:p-6" elevation="flat">
+    <div
+      class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="min-w-0">
+        <p class="text-sm font-semibold text-foreground">
+          Already have an account?
+        </p>
+        <p
+          class="mt-0.5 text-sm text-foreground-muted [overflow-wrap:anywhere]"
+        >
+          Sign in to access your images
+        </p>
+      </div>
+      <Button
+        variant="outline"
+        size="md"
+        href={data.gatewayUrl}
+        class="w-full shrink-0 sm:w-auto"
+      >
+        Sign In
+      </Button>
+    </div>
+  </Card.Root>
 </div>

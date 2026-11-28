@@ -40,9 +40,9 @@
   <title>My Shares | {siteName}</title>
 </svelte:head>
 
-<main in:fade={{ duration: 500 }} class="min-h-full">
+<main in:fade={{ duration: 500 }} class="flex flex-1 flex-col min-h-full">
   <div
-    class="flex flex-col gap-5 px-4 py-6 sm:px-6 w-full"
+    class="flex w-full min-w-0 flex-1 flex-col gap-5 px-4 py-6 sm:px-6"
     use:skeleton={{ feed }}
   >
     <header in:fade={{ duration: 400, delay: 100 }} class="min-w-0">

@@ -197,10 +197,10 @@
   <title>Upload History | {siteName}</title>
 </svelte:head>
 
-<section>
+<section class="flex min-w-0 flex-1 flex-col">
   <div
     class={cn(
-      'flex flex-col px-4 py-6 sm:px-6 w-full',
+      'flex min-w-0 w-full flex-1 flex-col px-4 py-6 sm:px-6',
       selectionState.hasSelection && 'pb-24',
     )}
     use:skeleton={{ feed: historyFeedState }}
@@ -220,13 +220,13 @@
             }}
           />
         {/snippet}
-        <div>
+        <div class="flex min-w-0 flex-col gap-3">
           <TagFilter
             selectedTags={historyFeedState.tagFilter.selectedTags}
             requireAllTags={historyFeedState.tagFilter.requireAllTags}
             onFilterChange={handleTagFilterChange}
             disabled={historyFeedState.isLoading}
-            variant="neon"
+            variant="default"
           />
 
           <FilterSummary
@@ -242,7 +242,9 @@
           >
             {#snippet extras()}
               {#if historyFeedState.tagFilter.selectedTags.length > 1}
-                <div class="w-px h-3.5 bg-border-strong hidden sm:block"></div>
+                <div
+                  class="hidden h-3.5 w-px shrink-0 bg-border-strong sm:block"
+                ></div>
                 <TagMatchModeToggle
                   requireAllTags={historyFeedState.tagFilter.requireAllTags}
                   onChange={handleMatchModeChange}
@@ -345,7 +347,7 @@
             historyFeedState.nextPage({
               debounce: 300,
             })}
-          variant="modern"
+          variant="secondary"
           rounded="full"
         >
           {#snippet text()}

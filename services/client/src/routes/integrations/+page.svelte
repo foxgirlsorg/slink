@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { customization } from '@slink/lib/settings';
   import { Notice, Subtitle, Title } from '@slink/feature/Text';
   import type { ApiKeyFormData, ApiKeyManagerState } from '@slink/feature/User';
   import {
@@ -18,6 +17,8 @@
   import { fade } from 'svelte/transition';
 
   import type { ApiKeyResponse } from '@slink/api/Resources/ApiKeyResource';
+
+  import { customization } from '@slink/lib/settings';
 
   interface PageData {
     externalUploadAutoPublish: boolean;
@@ -79,10 +80,10 @@
 </svelte:head>
 
 <section in:fade={{ duration: 300 }}>
-  <div class="flex flex-col px-4 py-6 sm:px-6 w-full max-w-4xl">
+  <div class="flex w-full min-w-0 max-w-4xl flex-col px-4 py-6 sm:px-6">
     <div class="mb-8 space-y-6" in:fade={{ duration: 400, delay: 100 }}>
-      <div class="flex items-center justify-between w-full">
-        <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-4 w-full">
+        <div class="min-w-0 flex-1 basis-56">
           <Title>Integrations</Title>
           <Subtitle
             >Connect Slink with ShareX and other tools via API keys</Subtitle

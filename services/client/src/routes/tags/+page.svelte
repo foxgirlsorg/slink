@@ -111,8 +111,8 @@
   <title>My Tags | {siteName}</title>
 </svelte:head>
 
-<section in:fade={{ duration: 300 }}>
-  <div class="flex flex-col px-4 py-6 sm:px-6 w-full">
+<section in:fade={{ duration: 300 }} class="flex flex-1 flex-col">
+  <div class="flex w-full min-w-0 flex-1 flex-col px-4 py-6 sm:px-6">
     <div in:fade={{ duration: 400, delay: 100 }}>
       <PageHeader>
         {#snippet title()}My Tags{/snippet}

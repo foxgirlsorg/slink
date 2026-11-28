@@ -164,9 +164,9 @@
   <title>{itemsFeed.collection?.name ?? 'Collection'} | {siteName}</title>
 </svelte:head>
 
-<main in:fade={{ duration: 500 }} class="min-h-full">
+<main in:fade={{ duration: 500 }} class="flex flex-1 flex-col min-h-full">
   <div
-    class="container mx-auto px-4 sm:px-6 lg:px-8 py-8"
+    class="container mx-auto flex flex-1 flex-col min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
     use:skeleton={{ feed: itemsFeed }}
   >
     <div class="mb-8">
@@ -182,7 +182,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-3">
               <div
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground"
               >
                 <Icon
                   icon="ph:folder-simple-duotone"
@@ -235,10 +235,10 @@
               </p>
             {/if}
           </div>
-          <div class="shrink-0 h-10 flex items-center gap-2">
+          <div class="flex min-w-0 flex-wrap items-center gap-2 sm:shrink-0">
             {#if isOwner}
               <Button
-                variant="glass"
+                variant="outline"
                 size="sm"
                 rounded="full"
                 href={routes.general.uploadToCollection(data.collectionId)}
@@ -257,7 +257,7 @@
                 >
                   {#snippet trigger()}
                     <Button
-                      variant="glass"
+                      variant="outline"
                       size="sm"
                       rounded="full"
                       justify="center"
@@ -295,8 +295,8 @@
                       </p>
                       <div class={shareIntro.actions()}>
                         <Button
-                          variant="outline-blue"
-                          rounded="full"
+                          variant="primary"
+                          rounded="lg"
                           size="sm"
                           class="w-full font-medium"
                           loading={share.isLoading}
@@ -334,7 +334,7 @@
         />
       </div>
     {:else if itemsFeed.isEmpty}
-      <div in:fade={{ duration: 200 }}>
+      <div in:fade={{ duration: 200 }} class="flex flex-1 flex-col">
         <EmptyState
           kind="first-use"
           title="No items yet"
@@ -367,7 +367,7 @@
             {@const image = item.item}
             <div
               in:fly={{ y: 20, duration: 300, delay: Math.random() * 100 }}
-              class="group break-inside-avoid overflow-hidden rounded-lg border border-border bg-card/60 transition-all duration-200 hover:border-border-strong hover:shadow-md dark:hover:shadow-surface-inverse/50 cursor-pointer"
+              class="group break-inside-avoid overflow-hidden rounded-lg border border-border bg-card transition-all duration-200 hover:border-border-strong hover:shadow-md cursor-pointer"
               onclick={() => openPostViewer(image.id)}
               onkeydown={(e) => e.key === Key.Enter && openPostViewer(image.id)}
               role="button"
@@ -388,7 +388,7 @@
                 />
 
                 <div
-                  class="absolute inset-0 bg-linear-to-t from-scrim/60 via-scrim/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  class="absolute inset-0 bg-scrim/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                 ></div>
 
                 <div
@@ -497,7 +497,7 @@
               visible={itemsFeed.hasMore}
               loading={itemsFeed.isLoading}
               onclick={() => itemsFeed.nextPage({ debounce: 300 })}
-              variant="modern"
+              variant="secondary"
               rounded="full"
             />
           </div>

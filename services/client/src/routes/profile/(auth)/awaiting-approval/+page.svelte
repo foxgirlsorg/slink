@@ -7,10 +7,11 @@
     BannerIcon,
   } from '@slink/feature/Layout';
   import { CopyableText } from '@slink/feature/Text';
+  import * as Card from '@slink/ui/components/card';
 
   import { page } from '$app/state';
   import Icon from '@iconify/svelte';
-  import { fade, fly } from 'svelte/transition';
+  import { fly } from 'svelte/transition';
 
   import type { PageServerData } from './$types';
 
@@ -32,77 +33,82 @@
 
 {#if data.status === 'inactive' || data.status === 'suspended'}
   <div
-    class="w-full max-w-4xl mx-auto px-6 py-8"
+    class="mx-auto my-auto w-full max-w-4xl min-w-0 px-4 py-8 sm:px-6"
     in:fly={{ y: 20, duration: 500, delay: 100 }}
   >
-    <div class="flex items-center justify-start gap-6 mb-8">
+    <div class="mb-8 flex min-w-0 items-center justify-start gap-4 sm:gap-6">
       <div
-        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-warning/10 to-warning/5 border border-warning/10 flex items-center justify-center shadow-sm"
+        class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-warning-soft text-warning-soft-foreground"
       >
-        <Icon icon="lucide:hourglass" class="h-7 w-7 text-warning-strong" />
+        <Icon icon="lucide:hourglass" class="size-7" />
       </div>
-      <div class="text-left">
-        <h1 class="text-3xl font-bold text-foreground tracking-tight mb-2">
+      <div class="min-w-0 text-left">
+        <h1
+          class="mb-1 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+        >
           Review in Progress
         </h1>
-        <p class="text-foreground-muted text-base">
+        <p class="text-base text-foreground-muted [overflow-wrap:anywhere]">
           Your account is currently under review
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div
-        class="bg-gradient-to-br from-card/60 via-card/40 to-card/30 dark:from-card/40 dark:via-card/30 dark:to-card/20 backdrop-blur-md rounded-3xl border border-border/30 p-8 shadow-lg shadow-surface-inverse/5 dark:shadow-surface-inverse/20 h-full"
-        in:fade={{ duration: 400, delay: 200 }}
+    <div class="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
+      <Card.Root
+        class="h-full min-w-0 rounded-2xl p-5 sm:p-6"
+        elevation="raised"
+        fadeIn
       >
-        <div class="flex items-start gap-4">
+        <div class="flex min-w-0 items-start gap-4">
           <div
-            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-info-solid/15 to-info-solid/8 shadow-md shadow-info/10 mt-1"
+            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground"
           >
-            <Icon icon="lucide:clock" class="h-7 w-7 text-info" />
+            <Icon icon="lucide:clock" class="size-6" />
           </div>
-          <div class="flex-1">
+          <div class="min-w-0 flex-1">
             <h3
-              class="text-xl font-semibold text-foreground mb-4 tracking-tight"
+              class="mb-2 text-lg font-semibold tracking-tight text-foreground"
             >
               What happens next?
             </h3>
-            <p class="text-foreground-muted leading-relaxed text-base">
+            <p
+              class="leading-relaxed text-foreground-muted [overflow-wrap:anywhere]"
+            >
               Your account is being reviewed and will be activated once
               approved. Please check back later for updates on your account
               status.
             </p>
           </div>
         </div>
-      </div>
+      </Card.Root>
 
-      <div
-        class="bg-gradient-to-br from-card/60 via-card/40 to-card/30 dark:from-card/40 dark:via-card/30 dark:to-card/20 backdrop-blur-md rounded-3xl border border-border/30 p-8 shadow-lg shadow-surface-inverse/5 dark:shadow-surface-inverse/20 h-full"
-        in:fade={{ duration: 400, delay: 300 }}
+      <Card.Root
+        class="h-full min-w-0 rounded-2xl p-5 sm:p-6"
+        elevation="raised"
+        fadeIn
       >
-        <div class="flex items-start gap-4">
+        <div class="flex min-w-0 items-start gap-4">
           <div
-            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-strong/15 to-accent-strong/7 shadow-md shadow-accent-strong/10 mt-1"
+            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground"
           >
-            <Icon
-              icon="lucide:help-circle"
-              class="h-7 w-7 text-accent-strong"
-            />
+            <Icon icon="lucide:help-circle" class="size-6" />
           </div>
-          <div class="flex-1">
+          <div class="min-w-0 flex-1">
             <h3
-              class="text-xl font-semibold text-foreground mb-4 tracking-tight"
+              class="mb-2 text-lg font-semibold tracking-tight text-foreground"
             >
               Need help?
             </h3>
-            <p class="text-foreground-muted mb-4 leading-relaxed text-base">
+            <p
+              class="leading-relaxed text-foreground-muted [overflow-wrap:anywhere]"
+            >
               Contact the administrator if you have questions about your account
               or the review process.
             </p>
           </div>
         </div>
-      </div>
+      </Card.Root>
     </div>
 
     <BannerContainer class="mt-8">
@@ -117,10 +123,10 @@
           />
         {/snippet}
         {#snippet action()}
-          <div class="flex items-center">
+          <div class="flex min-w-0 max-w-full items-center">
             <CopyableText
               text={data.userId}
-              class="text-sm font-mono font-semibold"
+              class="min-w-0 max-w-full text-sm font-mono font-semibold [overflow-wrap:anywhere]"
             />
           </div>
         {/snippet}
@@ -148,73 +154,81 @@
 
 {#if data.status === 'active'}
   <div
-    class="w-full max-w-4xl mx-auto px-6 py-8"
+    class="mx-auto my-auto w-full max-w-4xl min-w-0 px-4 py-8 sm:px-6"
     in:fly={{ y: 20, duration: 500, delay: 100 }}
   >
-    <div class="flex items-center justify-start gap-6 mb-8">
+    <div class="mb-8 flex min-w-0 items-center justify-start gap-4 sm:gap-6">
       <div
-        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-success-strong/10 to-success-strong/5 border border-success-strong/10 flex items-center justify-center shadow-sm"
+        class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-success-soft text-success-soft-foreground"
       >
-        <Icon icon="lucide:check-circle" class="h-7 w-7 text-success-strong" />
+        <Icon icon="lucide:check-circle" class="size-7" />
       </div>
-      <div class="text-left">
-        <h1 class="text-3xl font-bold text-foreground tracking-tight mb-2">
+      <div class="min-w-0 text-left">
+        <h1
+          class="mb-1 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+        >
           Welcome Aboard
         </h1>
-        <p class="text-foreground-muted text-base">
+        <p class="text-base text-foreground-muted [overflow-wrap:anywhere]">
           Your account has been approved and activated
         </p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div
-        class="bg-gradient-to-br from-card/60 via-card/40 to-card/30 dark:from-card/40 dark:via-card/30 dark:to-card/20 backdrop-blur-md rounded-3xl border border-border/30 p-8 shadow-lg shadow-surface-inverse/5 dark:shadow-surface-inverse/20 h-full"
-        in:fade={{ duration: 400, delay: 200 }}
+    <div class="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
+      <Card.Root
+        class="h-full min-w-0 rounded-2xl p-5 sm:p-6"
+        elevation="raised"
+        fadeIn
       >
-        <div class="flex items-start gap-4">
+        <div class="flex min-w-0 items-start gap-4">
           <div
-            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-success-strong/15 to-success-strong/7 shadow-md shadow-success-strong/10 mt-1"
+            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-success-soft text-success-soft-foreground"
           >
-            <Icon icon="lucide:sparkles" class="h-7 w-7 text-success-strong" />
+            <Icon icon="lucide:sparkles" class="size-6" />
           </div>
-          <div class="flex-1">
+          <div class="min-w-0 flex-1">
             <h3
-              class="text-xl font-semibold text-foreground mb-4 tracking-tight"
+              class="mb-2 text-lg font-semibold tracking-tight text-foreground"
             >
               All Features Unlocked
             </h3>
-            <p class="text-foreground-muted leading-relaxed text-base">
+            <p
+              class="leading-relaxed text-foreground-muted [overflow-wrap:anywhere]"
+            >
               Upload, share, and manage your content with full access to all
               platform features. Start creating and sharing your content.
             </p>
           </div>
         </div>
-      </div>
+      </Card.Root>
 
-      <div
-        class="bg-gradient-to-br from-card/60 via-card/40 to-card/30 dark:from-card/40 dark:via-card/30 dark:to-card/20 backdrop-blur-md rounded-3xl border border-border/30 p-8 shadow-lg shadow-surface-inverse/5 dark:shadow-surface-inverse/20 h-full"
-        in:fade={{ duration: 400, delay: 300 }}
+      <Card.Root
+        class="h-full min-w-0 rounded-2xl p-5 sm:p-6"
+        elevation="raised"
+        fadeIn
       >
-        <div class="flex items-start gap-4">
+        <div class="flex min-w-0 items-start gap-4">
           <div
-            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-info-solid/15 to-info-solid/8 shadow-md shadow-info/10 mt-1"
+            class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground"
           >
-            <Icon icon="lucide:rocket" class="h-7 w-7 text-info" />
+            <Icon icon="lucide:rocket" class="size-6" />
           </div>
-          <div class="flex-1">
+          <div class="min-w-0 flex-1">
             <h3
-              class="text-xl font-semibold text-foreground mb-4 tracking-tight"
+              class="mb-2 text-lg font-semibold tracking-tight text-foreground"
             >
               Ready to get started?
             </h3>
-            <p class="text-foreground-muted leading-relaxed text-base">
+            <p
+              class="leading-relaxed text-foreground-muted [overflow-wrap:anywhere]"
+            >
               Sign in to your account to begin using all the platform features
               or explore the public gallery to see what others are sharing.
             </p>
           </div>
         </div>
-      </div>
+      </Card.Root>
     </div>
 
     <BannerContainer class="mt-8">
