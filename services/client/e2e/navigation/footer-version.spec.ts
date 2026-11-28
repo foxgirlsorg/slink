@@ -38,7 +38,7 @@ async function stubLatestRelease(page: Page, version: string) {
         name: `v${version}`,
         body: '',
         published_at: '2026-10-01T00:00:00Z',
-        html_url: `https://github.com/andrii-kryvoviaz/slink/releases/tag/v${version}`,
+        html_url: `https://github.com/foxgirlsorg/slink/releases/tag/v${version}`,
         prerelease: false,
         draft: false,
       },

@@ -1,5 +1,5 @@
 export const GITHUB = {
-  REPO_OWNER: 'andrii-kryvoviaz',
+  REPO_OWNER: 'foxgirlsorg',
   REPO_NAME: 'slink',
   API_BASE_URL: 'https://api.github.com',
 } as const;
