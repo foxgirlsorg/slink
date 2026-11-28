@@ -1,9 +1,11 @@
 name: Deploy
-run-name: Deploy ${{ github.ref_name }}
+run-name: Deploy nightly
 
+# Tests and the container image run only for main. Other branches are not
+# built; pull requests into main/develop still run the tests (ci.yml).
 on:
   push:
-    branches: ["**"]
+    branches: [main]
     paths:
       - "services/**"
       - "docker/**"
@@ -20,37 +22,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tag:
-    name: Resolve image tag
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    outputs:
-      tag: ${{ steps.tag.outputs.value }}
-    steps:
-      - id: tag
-        env:
-          REF_NAME: ${{ github.ref_name }}
-        run: |
-          case "$REF_NAME" in
-            main) tag=nightly ;;
-            develop) tag=staging ;;
-            *)
-              sanitized=$(printf '%s' "$REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]/-/g')
-              tag="branch-${sanitized}"
-              tag="${tag:0:120}"
-              ;;
-          esac
-          echo "value=${tag}" >> "$GITHUB_OUTPUT"
-
   ci:
     name: CI
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci.yml
     secrets: inherit
 
   build:
     name: Build
-    needs: [tag, ci]
+    needs: ci
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/docker-build.yml
     with:
-      tag: ${{ needs.tag.outputs.tag }}
+      tag: nightly
       latest: false
     secrets: inherit
