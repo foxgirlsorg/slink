@@ -85,7 +85,7 @@
       {@render actions()}
     {:else if confirmText && onConfirm}
       <Button
-        variant="glass"
+        variant="outline"
         rounded="full"
         size="sm"
         onclick={onCancel}
@@ -100,14 +100,14 @@
         size="sm"
         onclick={onConfirm}
         justify="center"
-        class="flex-1 gap-1.5 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+        class="flex-1 gap-1.5 font-medium"
         {loading}
       >
         {@render confirmText()}
       </Button>
     {:else}
       <Button
-        variant="glass"
+        variant="outline"
         rounded="full"
         size="sm"
         onclick={onCancel}

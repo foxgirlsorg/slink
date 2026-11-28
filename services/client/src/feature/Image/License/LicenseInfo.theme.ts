@@ -6,9 +6,8 @@ export const licenseInfoContainerTheme = cva(
     variants: {
       variant: {
         overlay:
-          'gap-1.5 rounded-full px-2.5 py-1 bg-card/95 border-border-strong/50 dark:bg-scrim/60 dark:border-border/50 backdrop-blur-md shadow-lg border',
-        badge:
-          'gap-1.5 px-2 py-1 rounded-lg bg-on-surface-inverse/10 hover:bg-on-surface-inverse/20 backdrop-blur-sm',
+          'gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 shadow-surface',
+        badge: 'gap-1.5 px-2 py-1 rounded-lg bg-default hover:bg-default/80',
         inline: 'gap-2',
         text: '',
       },
@@ -71,12 +70,12 @@ export const licenseInfoLabelTheme = cva('font-medium', {
   },
 });
 
-export const licenseInfoPopoverTheme = cva('rounded-xl shadow-xl', {
+export const licenseInfoPopoverTheme = cva('rounded-xl shadow-overlay', {
   variants: {
     variant: {
       overlay: '',
-      badge: 'w-80 p-4 bg-surface-inverse border border-on-surface-inverse/20',
-      inline: 'w-80 p-4 bg-input border border-border',
+      badge: 'w-80 max-w-full p-4 bg-overlay border border-border',
+      inline: 'w-80 max-w-full p-4 bg-input border border-border',
       text: '',
     },
   },

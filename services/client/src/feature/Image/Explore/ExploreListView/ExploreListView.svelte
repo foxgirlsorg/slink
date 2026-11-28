@@ -131,7 +131,7 @@
                   <StopPropagation>
                     <ImageTagList
                       imageId={image.id}
-                      variant="neon"
+                      variant="default"
                       showImageCount={false}
                       removable={false}
                       initialTags={image.tags}

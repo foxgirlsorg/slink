@@ -21,32 +21,30 @@
   }: Props = $props();
 </script>
 
-<div class="w-full max-w-sm p-2 space-y-4">
-  <div class="flex items-center gap-3">
+<div class="w-full max-w-sm space-y-4 p-2">
+  <div class="flex items-start gap-3">
     <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger/15 border border-danger-border/40 dark:border-danger-border/12 shadow-sm flex-shrink-0"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-danger-soft text-danger-soft-foreground"
     >
-      <Icon icon="ph:image" class="h-5 w-5 text-danger" />
+      <Icon icon="ph:image" class="h-5 w-5" />
     </div>
-    <div>
+    <div class="min-w-0">
       <h3 class="text-sm font-semibold text-foreground">Delete Image</h3>
-      <p class="text-xs text-foreground-muted">
+      <p class="text-xs text-foreground-muted [overflow-wrap:anywhere]">
         Image record will be permanently removed
       </p>
     </div>
   </div>
 
-  <div class="bg-muted/50 rounded-xl p-4 border border-border/50">
-    <label class="flex items-center gap-3 justify-between cursor-pointer">
-      <div class="flex items-center gap-3">
-        <div>
-          <span class="text-sm font-medium text-foreground">
-            Remove from storage
-          </span>
-          <p class="text-xs text-foreground-muted">
-            Permanently delete the file from storage
-          </p>
-        </div>
+  <div class="rounded-xl border border-border bg-surface-secondary p-4">
+    <label class="flex cursor-pointer items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-sm font-medium text-foreground">
+          Remove from storage
+        </span>
+        <p class="text-xs text-foreground-muted [overflow-wrap:anywhere]">
+          Permanently delete the file from storage
+        </p>
       </div>
       <Switch
         checked={!preserveOnDisk}
@@ -56,13 +54,13 @@
     </label>
   </div>
 
-  <div class="flex gap-3 pt-2">
+  <div class="flex flex-wrap gap-2 pt-2">
     <Button
-      variant="glass"
+      variant="secondary"
       rounded="full"
       size="sm"
       onclick={onCancel}
-      class="flex-1"
+      class="min-w-0 flex-1"
       disabled={loading}
     >
       Cancel
@@ -73,7 +71,7 @@
       size="sm"
       onclick={onConfirm}
       justify="center"
-      class="flex-1 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+      class="min-w-0 flex-1 font-medium transition-all duration-200"
       {loading}
     >
       {#snippet leftIcon()}

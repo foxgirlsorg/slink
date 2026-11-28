@@ -8,17 +8,17 @@
   } from '@slink/feature/Image';
   import { calculateHistoryCardWeight } from '@slink/feature/Image/utils/calculateHistoryCardWeight';
   import { Masonry } from '@slink/feature/Layout';
-  import { SelectableCard } from '@slink/ui/components/card';
+  import { SelectableCard, cardTheme } from '@slink/ui/components/card';
   import { SelectionCheckbox } from '@slink/ui/components/checkbox';
   import { Link } from '@slink/ui/components/link';
 
   import type { Tag } from '@slink/api/Resources/TagResource';
   import type { CollectionReference } from '@slink/api/Response/Collection/CollectionResponse';
 
+  import { cn } from '@slink/utils/ui';
   import { PreviewUrl } from '@slink/utils/url';
 
   import ImageMetadata from '../../ImageMetadata/ImageMetadata.svelte';
-  import { imageCardVariants } from '../../ImageView.theme';
   import { HistoryItemLabels } from '../HistoryItemLabels';
   import {
     actionBarVisibilityVariants,
@@ -56,7 +56,12 @@
       {selectionState}
       onSelectionChange={on.selectionChange}
       flyDelay={Math.random() * 100}
-      cardClass={(selected) => imageCardVariants({ selected })}
+      cardClass={(selected) =>
+        cn(
+          cardTheme({ elevation: 'raised' }),
+          'overflow-hidden rounded-2xl',
+          selected && 'border-primary-solid ring-2 ring-primary-solid',
+        )}
     >
       <div class="relative @container">
         <SelectionCheckbox
@@ -80,7 +85,9 @@
           />
         </div>
 
-        <div class="absolute bottom-2 left-2 flex items-center gap-1.5">
+        <div
+          class="absolute bottom-2 left-2 flex max-w-[calc(100%-1rem)] flex-wrap items-center gap-1.5"
+        >
           <VisibilityBadge
             isPublic={item.attributes.isPublic}
             variant="overlay"
@@ -103,10 +110,10 @@
         </StopPropagation>
       </div>
 
-      <div class="p-3 flex flex-col gap-2">
+      <div class="p-3 flex min-w-0 flex-col gap-2">
         <Link
           href={`/info/${item.id}`}
-          class="font-mono text-xs font-medium text-foreground hover:text-accent transition-colors truncate block"
+          class="block min-w-0 truncate font-mono text-xs font-medium text-foreground hover:text-accent transition-colors"
           title={item.attributes.fileName}
         >
           {item.attributes.fileName}

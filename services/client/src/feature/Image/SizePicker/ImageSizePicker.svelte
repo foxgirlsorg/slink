@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { buttonVariants } from '@heroui/styles/components/button';
   import type { ImageSize } from '@slink/feature/Image';
   import { FractionPicker } from '@slink/feature/Image/FractionPicker';
   import { visibilityTheme } from '@slink/feature/Image/SizePicker/ImageSizePicker.theme';
@@ -192,7 +193,10 @@
         onclick={resetValues}
         class="{visibilityTheme({
           visible: hasChanges,
-        })} inline-flex items-center gap-1 px-2 py-1 text-xs text-foreground-muted hover:text-foreground hover:bg-hover-strong rounded"
+        })} {buttonVariants({
+          variant: 'ghost',
+          size: 'sm',
+        })} whitespace-nowrap gap-1 text-foreground-muted hover:text-foreground"
         aria-label="Reset to original dimensions"
         tabindex={hasChanges ? 0 : -1}
       >

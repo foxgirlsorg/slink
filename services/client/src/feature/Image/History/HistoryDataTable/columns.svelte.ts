@@ -6,6 +6,7 @@ import { FormattedDate } from '@slink/feature/Text';
 import {
   type DataTableFeatures,
   renderComponent,
+  stickyActionsColumnClass,
 } from '@slink/ui/components/data-table';
 import type { ColumnDef } from '@tanstack/table-core';
 
@@ -16,6 +17,8 @@ import type { ImageListingItem } from '@slink/api/Response';
 import type { CollectionReference } from '@slink/api/Response/Collection/CollectionResponse';
 
 import type { SelectionState } from '@slink/lib/state/SelectionState.svelte';
+
+import { cn } from '@slink/utils/ui';
 
 import HistoryActionsCell from './cells/HistoryActionsCell.svelte';
 import HistoryFileNameCell from './cells/HistoryFileNameCell.svelte';
@@ -175,7 +178,7 @@ export function createHistoryColumns(
         if (hasTags && !hasCollections) {
           return renderComponent(ImageTagList, {
             imageId: item.id,
-            variant: 'neon',
+            variant: 'default',
             showImageCount: false,
             removable: false,
             initialTags: item.tags,
@@ -203,7 +206,11 @@ export function createHistoryColumns(
       header: 'Actions',
       enableHiding: false,
       meta: {
-        className: 'text-right w-[132px]',
+        // Compact action bar (share capsule + overflow) is ~140px and must stay on one line.
+        className: cn(
+          stickyActionsColumnClass,
+          'w-[180px] min-w-[172px] whitespace-nowrap text-right',
+        ),
       },
       cell: ({ row }) => {
         return renderComponent(HistoryActionsCell, {

@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { tv } from 'tailwind-variants';
 
-export const actionButtonVariants = cva('rounded-full', {
+export const actionButtonVariants = cva('shrink-0 rounded-full', {
   variants: {
     layout: {
       default: '',
@@ -34,7 +34,7 @@ export const actionButtonVariants = cva('rounded-full', {
 
 export const shareCapsuleVariants = tv({
   slots: {
-    capsule: 'flex items-stretch overflow-hidden rounded-full',
+    capsule: 'flex shrink-0 items-stretch overflow-hidden rounded-full',
     download:
       'h-full rounded-none bg-primary-surface text-on-primary-surface hover:bg-primary-surface-strong focus-visible:ring-inset focus-visible:ring-offset-0',
     copy: 'h-full rounded-none focus-visible:ring-inset focus-visible:ring-offset-0',

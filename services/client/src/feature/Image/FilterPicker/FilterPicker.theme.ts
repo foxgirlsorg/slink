@@ -5,8 +5,8 @@ export const filterTileTheme = cva(
   {
     variants: {
       selected: {
-        true: 'ring-2 ring-accent bg-accent-wash dark:bg-accent-wash/30',
-        false: 'hover:bg-hover hover:scale-105',
+        true: 'ring-2 ring-focus bg-accent-soft',
+        false: 'hover:bg-default hover:scale-105',
       },
     },
     defaultVariants: {
@@ -18,7 +18,7 @@ export const filterTileTheme = cva(
 export const filterLabelTheme = cva('w-16 truncate text-center text-xs', {
   variants: {
     selected: {
-      true: 'text-accent-text font-medium',
+      true: 'text-accent-soft-foreground font-medium',
       false: 'text-foreground-muted',
     },
   },

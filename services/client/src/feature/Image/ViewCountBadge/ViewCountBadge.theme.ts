@@ -8,11 +8,12 @@ import {
 export const viewCountBadgeContainerTheme = cva(overlayBadgeBaseClass, {
   variants: {
     variant: {
-      card: 'gap-3 rounded-md px-3 py-2 bg-muted/25 hover:bg-muted-hover/30 dark:hover:bg-muted-hover/45',
+      card: 'gap-3 rounded-lg border border-border bg-surface px-3 py-2 hover:bg-surface-secondary',
       compact:
-        'gap-2 rounded-md px-2 py-1.5 bg-muted/30 hover:bg-muted-hover/30 dark:hover:bg-muted-hover/55',
+        'gap-2 rounded-md bg-surface-secondary px-2 py-1.5 hover:bg-default',
       overlay: overlayBadgeSurfaceClass,
-      badge: 'gap-2 rounded-md bg-muted/50 px-3 py-2 border border-border',
+      badge:
+        'gap-2 rounded-lg border border-border bg-surface-secondary px-3 py-2',
     },
   },
   defaultVariants: {
@@ -21,11 +22,11 @@ export const viewCountBadgeContainerTheme = cva(overlayBadgeBaseClass, {
 });
 
 export const viewCountBadgeIconWrapperTheme = cva(
-  'flex items-center justify-center rounded-full shrink-0',
+  'flex shrink-0 items-center justify-center rounded-full',
   {
     variants: {
       variant: {
-        card: 'h-8 w-8 bg-border/30',
+        card: 'h-8 w-8 bg-default',
         compact: '',
         overlay: '',
         badge: '',
@@ -68,7 +69,7 @@ export const viewCountBadgeLabelTheme = cva(
   },
 );
 
-export const viewCountBadgeValueTheme = cva('font-medium truncate', {
+export const viewCountBadgeValueTheme = cva('min-w-0 truncate font-medium', {
   variants: {
     variant: {
       card: 'text-sm text-foreground-soft',

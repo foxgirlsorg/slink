@@ -68,12 +68,12 @@
   class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] sm:w-auto"
 >
   <div
-    class="flex items-center gap-1.5 sm:gap-4 px-2.5 sm:px-4 py-2.5 sm:py-3 max-w-full bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl shadow-lg shadow-border/50 dark:shadow-surface-inverse/50"
+    class="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 sm:gap-4 px-2.5 sm:px-4 py-2.5 sm:py-3 max-w-full bg-card border border-border rounded-2xl shadow-overlay"
   >
     <button
       type="button"
       onclick={handleCheckboxChange}
-      class="flex items-center gap-2 hover:bg-hover rounded-lg px-1 sm:px-2 py-1 transition-colors"
+      class="flex shrink-0 items-center gap-2 hover:bg-hover rounded-lg px-1 sm:px-2 py-1 transition-colors"
       aria-label={isAllSelected ? 'Deselect all' : 'Select all'}
     >
       <div class={selectAllCheckboxVariants({ state: checkboxState })}>
@@ -91,11 +91,13 @@
       </div>
     </button>
 
-    <span class="text-sm font-medium text-foreground-soft whitespace-nowrap">
+    <span
+      class="shrink-0 text-sm font-medium text-foreground-soft whitespace-nowrap"
+    >
       {selectedCount} selected
     </span>
 
-    <div class="h-6 w-px bg-border"></div>
+    <div class="hidden h-6 w-px bg-border sm:block"></div>
 
     {#if actions}
       {@render actions()}

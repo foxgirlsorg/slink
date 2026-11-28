@@ -13,7 +13,7 @@
   let { previewUrl, value, on }: Props = $props();
 </script>
 
-<div class="grid grid-cols-4 gap-2">
+<div class="grid grid-cols-3 gap-2 sm:grid-cols-4">
   {#each FILTER_OPTIONS as option}
     {@const selected = value === option.value}
     <button

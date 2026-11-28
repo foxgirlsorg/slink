@@ -36,7 +36,7 @@
           rounded={true}
           keepAspectRatio={false}
           objectFit="contain"
-          class="shadow-2xl max-h-full max-w-full"
+          class="shadow-overlay max-h-full max-w-full"
         />
       </div>
 

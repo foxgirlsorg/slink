@@ -75,7 +75,7 @@
     {/if}
     {#snippet actions()}
       <Button
-        variant="glass"
+        variant="outline"
         rounded="full"
         size="sm"
         onclick={() => (open = false)}
@@ -85,11 +85,11 @@
         Cancel
       </Button>
       <Button
-        variant="default"
+        variant="primary"
         rounded="full"
         size="sm"
         onclick={handleApply}
-        class="flex-1 gap-1.5 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+        class="min-w-0 flex-1 gap-1.5 font-medium transition-all duration-200"
         disabled={pendingCount === 0 || loading}
       >
         <Icon icon="lucide:check" class="h-4 w-4" />

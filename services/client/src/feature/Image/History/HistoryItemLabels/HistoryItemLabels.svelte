@@ -17,7 +17,7 @@
     {#if item.tags && item.tags.length > 0}
       <ImageTagList
         imageId={item.id}
-        variant="neon"
+        variant="default"
         showImageCount={false}
         removable={false}
         initialTags={item.tags}

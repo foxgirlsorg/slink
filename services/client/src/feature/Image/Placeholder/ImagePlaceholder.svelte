@@ -191,7 +191,7 @@
         target="_blank"
         rel="noopener noreferrer"
         onclick={(e) => e.stopPropagation()}
-        class="group/link absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg bg-scrim/20 backdrop-blur-sm opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-scrim/40 hover:scale-110"
+        class="group/link absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg bg-scrim/20 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-scrim/40 hover:scale-110"
       >
         <Tooltip size="xs" side="left" sideOffset={12}>
           {#snippet trigger()}
@@ -207,7 +207,7 @@
 
     {#if metadata && showMetadata}
       <div
-        class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-scrim/40 dark:bg-scrim/60 backdrop-blur-md rounded-lg px-3 py-2 text-xs text-on-surface-inverse/90"
+        class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-scrim/40 rounded-lg px-3 py-2 text-xs text-on-surface-inverse/90"
         in:fade={{ duration: 200, delay: 100 }}
       >
         <div class="flex flex-wrap items-center gap-2 min-w-0">

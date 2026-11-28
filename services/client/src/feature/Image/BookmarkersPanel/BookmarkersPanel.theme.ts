@@ -1,14 +1,12 @@
 import { cva } from 'class-variance-authority';
 
-export const bookmarkersPanelListTheme = cva([
-  'border-t border-accent-wash dark:border-accent-wash/20',
-]);
+export const bookmarkersPanelListTheme = cva(['border-t border-border']);
 
 export const bookmarkersPanelItemTheme = cva([
   'flex items-center gap-3 px-4 py-3',
-  'border-b border-accent-wash dark:border-accent-wash/20',
+  'border-b border-border',
   'last:border-b-0',
-  'hover:bg-accent-wash/50 dark:hover:bg-accent-wash/10',
+  'hover:bg-surface-secondary',
   'transition-colors duration-150',
 ]);
 
@@ -37,8 +35,8 @@ export const bookmarkersPanelErrorTheme = cva([
 export const bookmarkersPanelMoreTheme = cva([
   'w-full flex items-center justify-center gap-2 px-4 py-3',
   'text-sm font-medium',
-  'text-accent',
-  'hover:bg-accent-wash/50 dark:hover:bg-accent-wash/10',
+  'text-primary',
+  'hover:bg-surface-secondary',
   'disabled:opacity-50 disabled:cursor-not-allowed',
   'transition-colors duration-150',
 ]);
