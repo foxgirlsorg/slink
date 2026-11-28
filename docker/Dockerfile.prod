@@ -19,7 +19,7 @@ COPY services/client/tsconfig.json services/client/vite.config.ts services/clien
 RUN pnpm exec svelte-kit sync && \
     NODE_OPTIONS="--max-old-space-size=2048 --expose-gc" pnpm build
 
-FROM dhi.io/alpine-base:${ALPINE_VERSION}-dev AS source
+FROM alpine:${ALPINE_VERSION} AS source
 WORKDIR /source
 COPY --parents \
     services/api/bin \

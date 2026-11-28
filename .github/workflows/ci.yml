@@ -30,15 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Base images come from Docker Hardened Images (dhi.io), which
-      # needs a Docker Hub sign-in. Any free Docker Hub account works.
-      - name: Log in to Docker Hardened Images
-        uses: docker/login-action@v4
-        with:
-          registry: dhi.io
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
-
       - uses: dorny/paths-filter@v4
         id: filter
         if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/')
@@ -84,15 +75,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Base images come from Docker Hardened Images (dhi.io), which
-      # needs a Docker Hub sign-in. Any free Docker Hub account works.
-      - name: Log in to Docker Hardened Images
-        uses: docker/login-action@v4
-        with:
-          registry: dhi.io
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
-
       - name: PHPStan Static Analysis
         if: matrix.task == 'lint'
         uses: ./.github/actions/phpstan
@@ -116,15 +98,6 @@ jobs:
         task: [lint, e2e]
     steps:
       - uses: actions/checkout@v5
-
-      # Base images come from Docker Hardened Images (dhi.io), which
-      # needs a Docker Hub sign-in. Any free Docker Hub account works.
-      - name: Log in to Docker Hardened Images
-        uses: docker/login-action@v4
-        with:
-          registry: dhi.io
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
 
       - name: ESLint
         if: matrix.task == 'lint' && needs.build.outputs.frontend == 'true'
