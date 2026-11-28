@@ -6,12 +6,17 @@ namespace Tests\Unit\UI\Http\Rest\Controller\Image;
 
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Slink\Image\Domain\Enum\ImageAccess;
 use Slink\Image\Domain\Repository\ImageRepositoryInterface;
+use Slink\Image\Domain\ValueObject\ImageAccessContext;
 use Slink\Image\Domain\ValueObject\ImageAttributes;
 use Slink\Image\Infrastructure\ReadModel\View\ImageView;
+use Slink\Share\Domain\Service\ShareUrlBuilderInterface;
+use Slink\Share\Domain\ValueObject\TargetPath;
 use Slink\Shared\Application\Http\Item;
 use Slink\Shared\Application\Query\QueryBusInterface;
 use Slink\Shared\Infrastructure\Exception\NotFoundException;
+use Slink\Shared\Infrastructure\Security\Voter\GuestAccessVoter;
 use Slink\User\Infrastructure\Auth\JwtUser;
 use Slink\User\Infrastructure\ReadModel\View\UserView;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,6 +41,13 @@ final class GetPublicImageByIdControllerTest extends TestCase {
     return $image;
   }
 
+  private function shareUrlBuilder(): ShareUrlBuilderInterface {
+    $shareUrlBuilder = $this->createStub(ShareUrlBuilderInterface::class);
+    $shareUrlBuilder->method('buildTargetPath')->willReturn(TargetPath::fromString('/image/image-id.jpg'));
+
+    return $shareUrlBuilder;
+  }
+
   #[Test]
   public function itReturnsImageWhenAccessIsGranted(): void {
     $imageRepository = $this->createStub(ImageRepositoryInterface::class);
@@ -47,7 +59,7 @@ final class GetPublicImageByIdControllerTest extends TestCase {
     $access = $this->createStub(AuthorizationCheckerInterface::class);
     $access->method('isGranted')->willReturn(true);
 
-    $controller = new GetPublicImageByIdController($imageRepository, $access);
+    $controller = new GetPublicImageByIdController($imageRepository, $access, $this->shareUrlBuilder());
     $controller->setQueryBus($queryBus);
 
     $response = $controller('image-id');
@@ -63,7 +75,7 @@ final class GetPublicImageByIdControllerTest extends TestCase {
     $access = $this->createStub(AuthorizationCheckerInterface::class);
     $access->method('isGranted')->willReturn(false);
 
-    $controller = new GetPublicImageByIdController($imageRepository, $access);
+    $controller = new GetPublicImageByIdController($imageRepository, $access, $this->shareUrlBuilder());
     $controller->setQueryBus($this->createStub(QueryBusInterface::class));
 
     $this->expectException(NotFoundException::class);
@@ -86,11 +98,74 @@ final class GetPublicImageByIdControllerTest extends TestCase {
     $owner = $this->createStub(JwtUser::class);
     $owner->method('getIdentifier')->willReturn($ownerId);
 
-    $controller = new GetPublicImageByIdController($imageRepository, $access);
+    $controller = new GetPublicImageByIdController($imageRepository, $access, $this->shareUrlBuilder());
     $controller->setQueryBus($queryBus);
 
     $response = $controller('image-id', $owner);
 
     $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
+  }
+
+  #[Test]
+  public function itReturnsPublicImageWhenGuestViewIsAllowedEvenWithoutShareAccess(): void {
+    $imageRepository = $this->createStub(ImageRepositoryInterface::class);
+    $imageRepository->method('oneById')->willReturn($this->imageView(isPublic: true));
+
+    $queryBus = $this->createStub(QueryBusInterface::class);
+    $queryBus->method('ask')->willReturn(Item::fromPayload('image', ['id' => 'image-id']));
+
+    $access = $this->createStub(AuthorizationCheckerInterface::class);
+    $access->method('isGranted')->willReturnCallback(
+      fn (mixed $attribute, mixed $subject = null): bool => $attribute === GuestAccessVoter::GUEST_VIEW_ALLOWED
+    );
+
+    $controller = new GetPublicImageByIdController($imageRepository, $access, $this->shareUrlBuilder());
+    $controller->setQueryBus($queryBus);
+
+    $response = $controller('image-id');
+
+    $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
+  }
+
+  #[Test]
+  public function itReturnsPrivateImageWhenItIsSharedDirectly(): void {
+    $imageRepository = $this->createStub(ImageRepositoryInterface::class);
+    $imageRepository->method('oneById')->willReturn($this->imageView(isPublic: false));
+
+    $queryBus = $this->createStub(QueryBusInterface::class);
+    $queryBus->method('ask')->willReturn(Item::fromPayload('image', ['id' => 'image-id']));
+
+    $access = $this->createStub(AuthorizationCheckerInterface::class);
+    $access->method('isGranted')->willReturnCallback(
+      fn (mixed $attribute, mixed $subject = null): bool =>
+        $attribute === ImageAccess::View
+        && $subject instanceof ImageAccessContext
+        && $subject->targetPath !== null
+    );
+
+    $controller = new GetPublicImageByIdController($imageRepository, $access, $this->shareUrlBuilder());
+    $controller->setQueryBus($queryBus);
+
+    $response = $controller('image-id');
+
+    $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
+  }
+
+  #[Test]
+  public function itThrowsNotFoundWhenPrivateImageIsNotSharedEvenIfGuestViewIsAllowed(): void {
+    $imageRepository = $this->createStub(ImageRepositoryInterface::class);
+    $imageRepository->method('oneById')->willReturn($this->imageView(isPublic: false));
+
+    $access = $this->createStub(AuthorizationCheckerInterface::class);
+    $access->method('isGranted')->willReturnCallback(
+      fn (mixed $attribute, mixed $subject = null): bool => $attribute === GuestAccessVoter::GUEST_VIEW_ALLOWED
+    );
+
+    $controller = new GetPublicImageByIdController($imageRepository, $access, $this->shareUrlBuilder());
+    $controller->setQueryBus($this->createStub(QueryBusInterface::class));
+
+    $this->expectException(NotFoundException::class);
+
+    $controller('image-id');
   }
 }
