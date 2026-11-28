@@ -9,6 +9,7 @@
   import { Button } from '@slink/ui/components/button';
   import * as HoverCard from '@slink/ui/components/hover-card';
   import { Tooltip } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
 
   import Icon from '@iconify/svelte';
 
@@ -138,12 +139,12 @@
       <div class="ml-auto flex shrink-0 items-center gap-1">
         {#if !comment.isDeleted && !isEditing}
           <Tooltip side="top" size="xs">
-            {#snippet trigger()}
+            {#snippet triggerChild({ props })}
               <Button
+                {...mergeProps(props, { onclick: onReply })}
                 variant="ghost"
                 size="icon"
                 aria-label="Reply"
-                onclick={onReply}
               >
                 <Icon icon="ph:arrow-bend-up-left" class="size-4" />
               </Button>

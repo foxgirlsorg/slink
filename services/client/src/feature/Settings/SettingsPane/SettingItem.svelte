@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Button } from '@slink/ui/components/button';
   import { Tooltip } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
   import type { Snippet } from 'svelte';
   import { type VariantProps, tv } from 'tailwind-variants';
 
@@ -123,10 +124,12 @@
             class:pointer-events-none={!shouldShowResetButton || showConfirm}
           >
             <Tooltip side="top" size="xs">
-              {#snippet trigger()}
+              {#snippet triggerChild({ props })}
                 <button
+                  {...mergeProps(props, {
+                    onclick: () => (showConfirm = true),
+                  })}
                   type="button"
-                  onclick={() => (showConfirm = true)}
                   class="inline-flex items-center justify-center size-6 rounded-lg text-foreground-muted transition-colors duration-150 hover:bg-default hover:text-foreground"
                   aria-label="Reset to default value"
                 >

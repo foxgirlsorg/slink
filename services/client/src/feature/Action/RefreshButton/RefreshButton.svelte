@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Button } from '@slink/ui/components/button';
   import { Tooltip, TooltipProvider } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
   import { cva } from 'class-variance-authority';
   import type { Snippet } from 'svelte';
 
@@ -39,12 +40,12 @@
 <TooltipProvider delayDuration={300}>
   <div>
     <Tooltip variant="subtle" size="xs" side="left" withArrow={false}>
-      {#snippet trigger()}
+      {#snippet triggerChild({ props: triggerProps })}
         <Button
           variant="default"
           size="md"
           {loading}
-          {...props}
+          {...mergeProps(triggerProps, props)}
           class={cn('group max-w-full whitespace-nowrap', props.class)}
         >
           {#snippet rightIcon()}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Tooltip } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
   import type { VariantProps } from 'class-variance-authority';
 
   import Icon from '@iconify/svelte';
@@ -37,10 +38,10 @@
     withArrow={false}
     triggerProps={{}}
   >
-    {#snippet trigger()}
+    {#snippet triggerChild({ props })}
       <button
+        {...mergeProps(props, { onclick })}
         type="button"
-        {onclick}
         class="{passwordToggleVariants({ inline })} {className}"
       >
         {#if visible}

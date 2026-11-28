@@ -154,15 +154,15 @@
   </Tooltip>
 {:else}
   <Tooltip side="top" sideOffset={6} variant={tooltipVariant}>
-    {#snippet trigger()}
+    {#snippet triggerChild({ props })}
       <button
+        {...mergeProps(props, { onclick: handleClick })}
         class={bookmarkButtonTheme({
           size,
           variant,
           active: isBookmarked,
           loading: isLoading,
         })}
-        onclick={handleClick}
         disabled={isLoading}
         aria-label={tooltipText}
         aria-pressed={isBookmarked}

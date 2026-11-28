@@ -21,6 +21,7 @@
 
 <div
   class="mx-auto flex w-full max-w-7xl min-w-0 flex-1 flex-col gap-4 p-4 lg:flex-row lg:gap-8 lg:p-8"
+  data-slot="short-link-post"
   data-post-id={image.id}
 >
   <div

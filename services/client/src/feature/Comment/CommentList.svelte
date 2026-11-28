@@ -4,6 +4,7 @@
   import { ScrollArea } from '@slink/ui/components/scroll-area/index.js';
   import { Skeleton } from '@slink/ui/components/skeleton';
   import { Tooltip } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
   import { onDestroy } from 'svelte';
 
   import { plural } from '#lib/utils/i18n/index.js';
@@ -131,11 +132,11 @@
       <div class="flex shrink-0 items-center gap-2">
         {#if count > 0}
           <Tooltip side="bottom" size="xs">
-            {#snippet trigger()}
+            {#snippet triggerChild({ props })}
               <Button
+                {...mergeProps(props, { onclick: handleToggleSortOrder })}
                 variant="ghost"
                 size="icon"
-                onclick={handleToggleSortOrder}
                 aria-label="Toggle sort order"
               >
                 <Icon

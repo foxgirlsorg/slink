@@ -80,7 +80,10 @@
 </script>
 
 {#if !dismissed}
-  <div class={cn(cardTheme({ elevation: 'flat' }), 'p-5 space-y-4', className)}>
+  <div
+    data-slot="collection-banner"
+    class={cn(cardTheme({ elevation: 'flat' }), 'p-5 space-y-4', className)}
+  >
     <div class="flex items-start gap-4">
       <div
         class="w-10 h-10 rounded-xl bg-surface-secondary flex items-center justify-center shrink-0 border border-border"
