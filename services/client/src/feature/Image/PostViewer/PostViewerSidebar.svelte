@@ -42,6 +42,7 @@
 
   function handleBookmarkChange(isBookmarked: boolean, bookmarkCount: number) {
     viewerState.updateCurrentItem({ isBookmarked, bookmarkCount });
+    image = { ...image, isBookmarked, bookmarkCount };
   }
 </script>
 

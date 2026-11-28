@@ -84,7 +84,9 @@ class PostViewerState {
   }
 
   updateCurrentItem(updates: Partial<MediaItem>): void {
-    if (!this._feed || !this.currentItem) return;
+    // The viewer is a singleton: a feed left over from another page must not
+    // receive updates from a standalone (closed) viewer.
+    if (!this._isOpen || !this._feed || !this.currentItem) return;
     this._feed.updateItem(this.currentItem, updates);
   }
 
