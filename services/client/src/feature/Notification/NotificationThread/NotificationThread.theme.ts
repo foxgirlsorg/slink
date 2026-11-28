@@ -9,8 +9,7 @@ export const notificationThread = tv({
     hiddenAuthor: 'sr-only',
     text: '[&_[data-hashtag]]:relative [&_[data-hashtag]]:inline-block [&_[data-hashtag]]:max-w-full [&_[data-hashtag]]:truncate [&_[data-hashtag]]:py-0 [&_[data-hashtag]]:leading-none [&_[data-hashtag]]:whitespace-nowrap [&_[data-hashtag]]:align-bottom',
     toggleLabel: 'tabular-nums',
-    quote:
-      'line-clamp-2 text-xs text-foreground-subtle [overflow-wrap:anywhere]',
+    quote: 'min-w-0 truncate text-xs text-foreground-subtle',
     quoteIcon: 'inline-block size-3 align-middle text-foreground-subtle',
   },
 });
