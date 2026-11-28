@@ -1,32 +1,32 @@
+import { disclosureVariants } from '@heroui/styles/components/disclosure';
 import { cva } from 'class-variance-authority';
 
-export const statDisclosureContainerTheme = cva(['rounded-lg', 'border'], {
-  variants: {
-    variant: {
-      indigo: [
-        'border-accent-border/50 dark:border-accent-border/15',
-        'bg-gradient-to-br from-accent-wash/80 dark:from-accent-wash/16 via-accent-wash-strong/60 dark:via-accent-wash-strong/12 to-accent-wash/50 dark:to-accent-wash/10',
-      ],
+const disclosure = disclosureVariants();
+
+export const statDisclosureContainerTheme = cva(
+  ['relative min-w-0 rounded-xl border'],
+  {
+    variants: {
+      variant: {
+        indigo: 'border-accent-soft bg-accent-soft text-foreground',
+      },
+    },
+    defaultVariants: {
+      variant: 'indigo',
     },
   },
-  defaultVariants: {
-    variant: 'indigo',
-  },
-});
+);
 
 export const statDisclosureTriggerTheme = cva(
   [
-    'group',
-    'w-full',
-    'flex items-center gap-3 p-4',
-    'cursor-pointer',
-    'rounded-lg',
-    'transition-colors duration-150',
+    'flex w-full min-w-0 items-center gap-3 rounded-xl p-4 text-left text-foreground',
+    'cursor-pointer outline-none transition-colors duration-150 motion-reduce:transition-none',
+    'focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background',
   ],
   {
     variants: {
       variant: {
-        indigo: ['hover:bg-accent-wash/50 dark:hover:bg-accent-wash/10'],
+        indigo: 'hover:bg-accent-soft-hover',
       },
     },
     defaultVariants: {
@@ -37,18 +37,12 @@ export const statDisclosureTriggerTheme = cva(
 
 export const statDisclosureIconTileTheme = cva(
   [
-    'flex-shrink-0 w-10 h-10',
-    'rounded-lg',
-    'flex items-center justify-center',
-    'shadow-sm',
+    'flex size-10 shrink-0 items-center justify-center rounded-lg shadow-surface',
   ],
   {
     variants: {
       variant: {
-        indigo: [
-          'bg-gradient-to-br from-accent to-accent-strong',
-          'shadow-accent/20 dark:shadow-accent/10',
-        ],
+        indigo: 'bg-primary text-accent-foreground',
       },
     },
     defaultVariants: {
@@ -57,14 +51,14 @@ export const statDisclosureIconTileTheme = cva(
   },
 );
 
-export const statDisclosureIconTheme = cva(['w-5 h-5 text-on-accent']);
+export const statDisclosureIconTheme = cva(['size-5']);
 
 export const statDisclosureLabelTheme = cva(
-  ['text-xs font-medium uppercase tracking-wide'],
+  ['truncate text-xs font-medium uppercase tracking-wide'],
   {
     variants: {
       variant: {
-        indigo: ['text-accent/70'],
+        indigo: 'text-accent-soft-foreground',
       },
     },
     defaultVariants: {
@@ -74,19 +68,17 @@ export const statDisclosureLabelTheme = cva(
 );
 
 export const statDisclosureValueTheme = cva([
-  'text-sm font-semibold',
-  'text-foreground',
+  'truncate text-sm font-semibold text-foreground',
 ]);
 
+/** HeroUI disclosure indicator. It rotates while `data-expanded="true"` is set on it. */
 export const statDisclosureChevronTheme = cva([
-  'w-5 h-5 flex-shrink-0',
-  'text-foreground-subtle',
-  'transition-transform duration-200',
-  'group-data-[state=open]:rotate-180',
+  disclosure.indicator(),
+  'size-5 text-foreground-subtle',
 ]);
 
 export const statDisclosureContentTheme = cva([
-  'overflow-hidden',
+  'overflow-hidden motion-reduce:animate-none',
   'data-[state=closed]:animate-collapsible-up',
   'data-[state=open]:animate-collapsible-down',
 ]);

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { VariantProps } from 'class-variance-authority';
   import type { Snippet } from 'svelte';
+  import type { VariantProps } from 'tailwind-variants';
 
   import { cn } from '@slink/utils/ui/index.js';
 

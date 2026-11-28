@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures/auth.fixture';
 
 test.describe('Short code resolution', { tag: '@anonymous' }, () => {
-  test('resolves a published image short code to the image content', async ({
+  test('resolves a published image short code to the image content with ?raw', async ({
     page,
     api,
   }) => {
@@ -10,10 +10,47 @@ test.describe('Short code resolution', { tag: '@anonymous' }, () => {
     const code = api.shares.getShortCode(share);
     expect(code).not.toBeNull();
 
-    const response = await page.goto(`/i/${code}`);
+    const response = await page.goto(`/i/${code}?raw`);
     await expect(page).toHaveURL(/\/image\/[0-9a-fA-F-]+\.[a-z0-9]+/);
     await expect(page).not.toHaveURL(/\/image\/unavailable/);
     expect(response?.headers()['content-type']).toContain('image');
+  });
+
+  test('renders the post page for a browser navigation to a short code', async ({
+    page,
+    api,
+  }) => {
+    const imageId = await api.content.uploadImage({ isPublic: true });
+    const share = await api.shares.publishImageShare(imageId);
+    const code = api.shares.getShortCode(share);
+    expect(code).not.toBeNull();
+
+    await page.goto(`/i/${code}`);
+    await expect(page).toHaveURL(new RegExp(`/i/${code}$`));
+    await expect(page.locator('[data-slot="short-link-post"]')).toBeVisible();
+    await expect(
+      page.locator(`[data-slot="short-link-post"][data-post-id="${imageId}"]`),
+    ).toBeVisible();
+  });
+
+  test('redirects non-navigation short code requests to the image', async ({
+    page,
+    api,
+  }) => {
+    const imageId = await api.content.uploadImage({ isPublic: true });
+    const share = await api.shares.publishImageShare(imageId);
+    const code = api.shares.getShortCode(share);
+    expect(code).not.toBeNull();
+
+    const response = await page.request.get(`/i/${code}`, {
+      headers: {
+        Accept: 'image/avif,image/webp,*/*',
+        'Sec-Fetch-Dest': 'image',
+      },
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(302);
+    expect(response.headers()['location']).toContain('/image/');
   });
 
   test('resolves a published collection short code to the collection page', async ({

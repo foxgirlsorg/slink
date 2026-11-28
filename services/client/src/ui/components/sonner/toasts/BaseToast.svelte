@@ -1,83 +1,22 @@
 <script lang="ts">
-  import { type VariantProps, cva } from 'class-variance-authority';
+  import { buttonVariants } from '@heroui/styles/components/button';
+  import { toastVariants } from '@heroui/styles/components/toast';
   import type { Snippet } from 'svelte';
 
   import Icon from '@iconify/svelte';
 
-  const toastVariants = cva(
-    'flex items-start gap-3 p-4 border shadow-md backdrop-blur-xl rounded-xl w-full sm:min-w-[380px] sm:w-auto',
-    {
-      variants: {
-        variant: {
-          accent:
-            'text-accent-text border-accent-border/20 dark:border-accent-border/6 shadow-accent/4 bg-accent-wash dark:bg-accent-wash/20',
-          success:
-            'text-success-text border-success-border/20 dark:border-success-border/6 shadow-success/4 bg-success-wash dark:bg-success-wash/20',
-          warning:
-            'text-warning-text border-warning-border/20 dark:border-warning-border/6 shadow-warning/4 bg-warning-wash dark:bg-warning-wash/20',
-          danger:
-            'text-danger-text border-danger-border/20 dark:border-danger-border/6 shadow-danger/4 bg-danger-wash dark:bg-danger-wash/20',
-          info: 'text-info-text border-info-border/20 dark:border-info-border/6 shadow-info/4 bg-info-wash dark:bg-info-wash/20',
-        },
-      },
-      defaultVariants: {
-        variant: 'accent',
-      },
-    },
-  );
+  import { cn } from '@slink/utils/ui/index.js';
 
-  const iconContainerVariants = cva(
-    'flex h-8 w-8 items-center justify-center rounded-full shrink-0',
-    {
-      variants: {
-        variant: {
-          accent: 'bg-accent/15',
-          success: 'bg-success/15',
-          warning: 'bg-warning/15',
-          danger: 'bg-danger/15',
-          info: 'bg-info/15',
-        },
-      },
-      defaultVariants: {
-        variant: 'accent',
-      },
-    },
-  );
+  /**
+   * `accent`, `success`, `warning` and `danger` are HeroUI toast variants.
+   * HeroUI has no info variant, so `info` uses the default toast surface with
+   * the app's info color on the indicator and text.
+   */
+  export type ToastVariant =
+    'accent' | 'success' | 'warning' | 'danger' | 'info';
 
-  const iconVariants = cva('h-4 w-4', {
-    variants: {
-      variant: {
-        accent: 'text-accent',
-        success: 'text-success',
-        warning: 'text-warning',
-        danger: 'text-danger',
-        info: 'text-info',
-      },
-    },
-    defaultVariants: {
-      variant: 'accent',
-    },
-  });
-
-  const closeButtonVariants = cva(
-    'shrink-0 flex h-8 w-8 items-center justify-center rounded-full focus:outline-none focus:ring-2 transition-colors duration-200',
-    {
-      variants: {
-        variant: {
-          accent: 'text-accent hover:bg-accent/15 focus:ring-accent/20',
-          success: 'text-success hover:bg-success/15 focus:ring-success/20',
-          warning: 'text-warning hover:bg-warning/15 focus:ring-warning/20',
-          danger: 'text-danger hover:bg-danger/15 focus:ring-danger/20',
-          info: 'text-info hover:bg-info/15 focus:ring-info/20',
-        },
-      },
-      defaultVariants: {
-        variant: 'accent',
-      },
-    },
-  );
-
-  interface Props extends VariantProps<typeof toastVariants> {
+  interface Props {
+    variant?: ToastVariant;
     icon?: string;
     oncloseToast?: () => void;
     children: Snippet;
@@ -90,25 +29,51 @@
     children,
   }: Props = $props();
 
+  const isInfo = $derived(variant === 'info');
+
+  const slots = $derived(
+    toastVariants({ variant: variant === 'info' ? 'default' : variant }),
+  );
+
+  const closeButton = buttonVariants({
+    variant: 'ghost',
+    size: 'sm',
+    isIconOnly: true,
+  });
+
   const handleClose = () => {
     oncloseToast?.();
   };
 </script>
 
-<div class={toastVariants({ variant })}>
-  <div class={iconContainerVariants({ variant })}>
-    <Icon {icon} class={iconVariants({ variant })} />
-  </div>
-  <div class="flex-1 min-w-0">
+<div
+  class={cn(
+    slots.toast(),
+    'static flex w-full min-w-0 items-start gap-3 [overflow-wrap:anywhere]',
+  )}
+>
+  <span
+    class={cn(slots.indicator(), 'mt-0.5', isInfo ? 'text-info' : '')}
+    aria-hidden="true"
+  >
+    <Icon {icon} class="size-4" />
+  </span>
+  <div
+    class={cn(
+      slots.title(),
+      'min-w-0 flex-1 self-center text-start',
+      isInfo ? 'text-info-text' : '',
+    )}
+  >
     {@render children()}
   </div>
   <button
     type="button"
-    class={closeButtonVariants({ variant })}
+    class={cn(closeButton, 'shrink-0')}
     aria-label="Close notification"
     onclick={handleClose}
   >
     <span class="sr-only">Close</span>
-    <Icon icon="heroicons:x-mark" class="h-4 w-4" />
+    <Icon icon="heroicons:x-mark" class="size-4" />
   </button>
 </div>

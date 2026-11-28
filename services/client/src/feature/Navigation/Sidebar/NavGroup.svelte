@@ -146,12 +146,12 @@
           >
             <Sidebar.MenuItem>
               <div
-                class="group/item flex w-full items-center rounded-md overflow-hidden"
+                class="group/item flex w-full min-w-0 items-center rounded-lg overflow-hidden"
                 data-active={isActive || isChildActive(item)}
               >
                 <Sidebar.MenuButton
                   isActive={isActive || isChildActive(item)}
-                  class="flex-1 rounded-r-none hover:pl-4 data-[active=true]:pl-4 group-hover/item:bg-accent-wash/80 dark:group-hover/item:bg-accent-wash/16 group-hover/item:text-accent-text transition-all duration-200 ease-out"
+                  class="min-w-0 flex-1 rounded-r-none hover:pl-4 data-[active=true]:pl-4 transition-all duration-200 ease-out"
                 >
                   {#snippet child({ props }: { props: Props })}
                     <a
@@ -178,11 +178,11 @@
                       aria-label={expandedItems[item.id]
                         ? 'Collapse submenu'
                         : 'Expand submenu'}
-                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-r-md text-foreground-muted group-hover/item:bg-accent-wash/80 dark:group-hover/item:bg-accent-wash/16 group-hover/item:text-accent group-data-[active=true]/item:bg-accent-wash/80 dark:group-data-[active=true]/item:bg-accent-wash/16 group-data-[active=true]/item:text-accent-text hover:text-accent-text-strong transition-all duration-200 ease-out cursor-pointer"
+                      class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-r-lg text-foreground-muted transition-colors duration-200 ease-out group-hover/item:text-foreground hover:bg-default hover:text-foreground group-data-[active=true]/item:text-accent-soft-foreground focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none"
                     >
                       <Icon
                         icon="ph:caret-right"
-                        class="w-4 h-4 transition-transform duration-200 ease-out hover:scale-110 {(expandedItems[
+                        class="w-4 h-4 transition-transform duration-200 ease-out {(expandedItems[
                           item.id
                         ] ?? false)
                           ? 'rotate-90'

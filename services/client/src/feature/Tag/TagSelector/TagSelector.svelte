@@ -126,7 +126,7 @@
     {#if !hideIcon}
       <Filter.Icon
         icon={shouldShowLoader ? 'ph:spinner' : 'ph:magnifying-glass'}
-        variant="neon"
+        variant="default"
         spinning={shouldShowLoader}
       />
     {/if}
@@ -134,7 +134,7 @@
     {#each selectedTags as tag (tag.id)}
       <TagBadge
         {tag}
-        variant="neon"
+        variant="default"
         showFullPath={true}
         showCount={false}
         onClose={() => removeTag(tag.id)}

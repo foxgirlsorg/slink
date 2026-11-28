@@ -1,26 +1,45 @@
 <script lang="ts">
-  import { Badge, type BadgeProps } from '@slink/feature/Text';
+  import { chipVariants } from '@heroui/styles/components/chip';
 
   import { UserRole } from '#lib/auth/Type/User.js';
   import Icon from '@iconify/svelte';
 
-  interface Props extends Omit<BadgeProps, 'variant'> {
+  import { className as cn } from '@slink/utils/ui/className';
+
+  interface Props {
     roles?: string[];
+    size?: 'xs' | 'sm' | 'md' | 'lg';
+    class?: string;
   }
 
-  let { roles, ...props }: Props = $props();
+  let { roles, size = 'sm', class: customClass }: Props = $props();
 
   const isAdmin = $derived(roles?.includes(UserRole.Admin));
+
+  // HeroUI chips have no xs size; xs callers get the sm chip.
+  const chipSize = $derived(size === 'md' || size === 'lg' ? size : 'sm');
 </script>
 
 {#if isAdmin}
-  <Badge variant="blue" {...props}>
-    <Icon icon="heroicons:shield-check-solid" class="w-3 h-3 mr-0.5" />
-    Admin
-  </Badge>
+  <span
+    class={cn(
+      chipVariants({ color: 'accent', variant: 'soft', size: chipSize }),
+      'inline-flex items-center gap-1 whitespace-nowrap',
+      customClass,
+    )}
+  >
+    <Icon icon="heroicons:shield-check-solid" class="shrink-0 size-3" />
+    <span class="min-w-0">Admin</span>
+  </span>
 {:else}
-  <Badge variant="neutral" {...props}>
-    <Icon icon="heroicons:user-solid" class="w-3 h-3 mr-0.5" />
-    User
-  </Badge>
+  <span
+    class={cn(
+      chipVariants({ color: 'default', variant: 'secondary', size: chipSize }),
+      'inline-flex items-center gap-1 whitespace-nowrap',
+      customClass,
+    )}
+  >
+    <Icon icon="heroicons:user-solid" class="shrink-0 size-3" />
+    <span class="min-w-0">User</span>
+  </span>
 {/if}

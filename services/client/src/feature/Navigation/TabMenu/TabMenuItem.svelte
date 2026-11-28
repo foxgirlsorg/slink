@@ -85,6 +85,8 @@
     onmouseleave: () => onMouseLeave(key),
     tabindex: 0,
     role: 'tab',
+    'aria-selected': active,
+    'data-selected': active ? 'true' : undefined,
   });
 </script>
 

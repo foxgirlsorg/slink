@@ -1,15 +1,9 @@
 name: CI
 
 on:
+  # Pushes to main run CI through deploy.yml, which then builds the image.
+  # Pull requests run the tests only; no image is built or published.
   workflow_call:
-
-  push:
-    branches: ["**"]
-    paths:
-      - "services/**"
-      - "docker/**"
-      - "docker-bake.hcl"
-      - ".github/**"
 
   pull_request:
     branches: [main, develop]
@@ -29,7 +23,7 @@ concurrency:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-8vcpu-ubuntu-2404
     outputs:
       backend: ${{ steps.filter.outputs.backend || 'true' }}
       frontend: ${{ steps.filter.outputs.frontend || 'true' }}
@@ -53,7 +47,9 @@ jobs:
 
       - name: Set up Docker Buildx
         if: steps.filter.outputs.backend != 'false' || steps.filter.outputs.frontend != 'false'
-        uses: docker/setup-buildx-action@v4
+        uses: useblacksmith/setup-docker-builder@v1
+        with:
+          cache-key: slink-ci
 
       - name: Build test and E2E images
         if: steps.filter.outputs.backend != 'false' || steps.filter.outputs.frontend != 'false'
@@ -66,14 +62,10 @@ jobs:
           load: false
           set: |
             test.tags=slink-test:${{ github.sha }}
-            *.cache-from=type=gha,scope=test-build
-            *.cache-from=type=gha,scope=e2e
-            test.cache-to=type=gha,scope=test-build,mode=max
-            e2e.cache-to=type=gha,scope=e2e,mode=max
 
   backend:
     name: Backend
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     needs: build
     if: needs.build.outputs.backend == 'true'
     strategy:
@@ -97,7 +89,7 @@ jobs:
 
   client:
     name: Client
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     needs: build
     if: needs.build.outputs.frontend == 'true' || needs.build.outputs.backend == 'true'
     strategy:

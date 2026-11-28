@@ -62,13 +62,13 @@ target "_prod-base" {
 
 target "prod" {
   inherits   = ["_contexts", "_prod-base"]
-  tags       = ["anirdev/slink:${TAG}"]
+  tags       = ["ghcr.io/foxgirlsorg/slink:${TAG}"]
   labels = {
     "org.opencontainers.image.title"       = "Slink"
     "org.opencontainers.image.description" = "Self-hosted image sharing platform"
     "org.opencontainers.image.authors"     = "Andrii Klyvoviaz"
     "org.opencontainers.image.url"         = "https://docs.slinkapp.io"
-    "org.opencontainers.image.source"      = "https://github.com/andrii-kryvoviaz/slink"
+    "org.opencontainers.image.source"      = "https://github.com/foxgirlsorg/slink"
     "org.opencontainers.image.licenses"    = "AGPL-3.0"
   }
   attest     = [

@@ -5,14 +5,14 @@ import { cn } from '@slink/utils/ui';
 import { imageCardVariants, imageListRowVariants } from '../ImageView.theme';
 
 const rail =
-  'relative w-full @xl:w-40 @2xl:w-44 shrink-0 bg-muted dark:bg-muted/80';
+  'relative w-full min-w-0 @xl:w-40 @2xl:w-44 shrink-0 bg-surface-secondary';
 
 export const exploreCardTheme = tv({
   slots: {
     root: cn(imageCardVariants({ border: 'token' }), 'cursor-pointer'),
     imageWrapper: 'relative',
     overlay:
-      'absolute inset-0 bg-linear-to-t from-scrim/60 via-scrim/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200',
+      'absolute inset-0 bg-scrim/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200',
     expandOverlay:
       'absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none',
     expandCircle:
@@ -46,7 +46,7 @@ export const exploreListRowTheme = tv({
     noDescription: 'text-sm text-foreground-subtle truncate',
     tags: 'flex flex-wrap items-center gap-2',
     skeletonRow:
-      'flex flex-col @xl:flex-row w-full overflow-hidden rounded-lg border border-border bg-card dark:bg-card/60 @xl:min-h-28',
+      'flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface @xl:min-h-28 @xl:flex-row',
     skeletonBadge: 'absolute bottom-2 left-2',
     skeletonAvatar: 'flex items-center gap-2.5',
     skeletonChips: 'flex gap-2',

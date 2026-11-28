@@ -60,6 +60,7 @@
           role="radio"
           aria-checked={active}
           aria-label={`Scale to ${option.label}`}
+          data-selected={active ? 'true' : undefined}
           {disabled}
           onclick={() => handleSelect(option.value)}
           class={fractionPickerItemTheme({

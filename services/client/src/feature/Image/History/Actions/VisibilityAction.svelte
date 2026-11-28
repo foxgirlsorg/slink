@@ -48,7 +48,7 @@
     {#snippet description()}Set visibility for selected images{/snippet}
     {#snippet actions()}
       <Button
-        variant="glass"
+        variant="outline"
         rounded="full"
         size="sm"
         onclick={() => handle(true)}
@@ -59,7 +59,7 @@
         Make Public
       </Button>
       <Button
-        variant="glass"
+        variant="outline"
         rounded="full"
         size="sm"
         onclick={() => handle(false)}

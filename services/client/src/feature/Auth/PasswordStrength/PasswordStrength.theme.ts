@@ -1,22 +1,21 @@
 import { cva } from 'class-variance-authority';
 
 export const passwordStrengthBarVariants = cva(
-  'h-1 flex-1 rounded-full transition-colors duration-200',
+  'h-1 min-w-0 flex-1 rounded-full transition-colors duration-200 motion-reduce:transition-none',
   {
     variants: {
       strength: {
-        weak: 'bg-danger-solid',
-        fair: 'bg-warning-strong',
+        weak: 'bg-danger',
+        fair: 'bg-warning',
         good: 'bg-warning',
         strong: 'bg-success',
-        veryStrong: 'bg-success-strong',
+        veryStrong: 'bg-success',
       },
       active: {
         true: '',
-        false: 'bg-surface-raised',
+        false: 'bg-default',
       },
     },
-    compoundVariants: [{ active: false, class: 'bg-surface-raised' }],
     defaultVariants: {
       strength: 'weak',
       active: false,
@@ -24,19 +23,22 @@ export const passwordStrengthBarVariants = cva(
   },
 );
 
-export const passwordStrengthLabelVariants = cva('text-xs font-medium', {
-  variants: {
-    strength: {
-      weak: 'text-danger',
-      fair: 'text-warning-strong',
-      good: 'text-warning',
-      strong: 'text-success',
-      veryStrong: 'text-success-strong',
+export const passwordStrengthLabelVariants = cva(
+  'shrink-0 whitespace-nowrap text-xs font-medium',
+  {
+    variants: {
+      strength: {
+        weak: 'text-danger',
+        fair: 'text-warning',
+        good: 'text-warning',
+        strong: 'text-success',
+        veryStrong: 'text-success',
+      },
+    },
+    defaultVariants: {
+      strength: 'weak',
     },
   },
-  defaultVariants: {
-    strength: 'weak',
-  },
-});
+);
 
 export type { StrengthLevel } from './PasswordStrength.labels.svelte';

@@ -11,13 +11,13 @@
   let { user }: Props = $props();
 </script>
 
-<div class="flex items-center space-x-3">
-  <UserAvatar {user} size="md" />
-  <div class="min-w-0">
-    <div class="font-medium text-foreground truncate">
+<div class="flex min-w-0 items-center gap-3">
+  <UserAvatar {user} size="md" class="shrink-0" />
+  <div class="min-w-0 flex-1">
+    <div class="truncate font-medium text-foreground" title={user.displayName}>
       {user.displayName}
     </div>
-    <div class="text-sm text-foreground-muted truncate">
+    <div class="truncate text-sm text-foreground-muted">
       <CopyableText text={user.email} />
     </div>
   </div>

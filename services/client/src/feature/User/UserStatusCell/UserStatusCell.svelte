@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge } from '@slink/feature/Text';
+  import { chipVariants } from '@heroui/styles/components/chip';
   import { UserStatus } from '@slink/feature/User';
 
   import type { User } from '#lib/auth/Type/User.js';
@@ -14,10 +14,16 @@
 </script>
 
 {#if isCurrentUser}
-  <Badge size="xs" outline variant="warning">
-    <Icon icon="heroicons:user" class="w-3 h-3 mr-1" />
+  <span
+    class="{chipVariants({
+      color: 'warning',
+      variant: 'soft',
+      size: 'sm',
+    })} gap-1 whitespace-nowrap"
+  >
+    <Icon icon="heroicons:user" class="size-3 shrink-0" />
     You
-  </Badge>
+  </span>
 {:else}
   <UserStatus status={user.status} size="xs" />
 {/if}

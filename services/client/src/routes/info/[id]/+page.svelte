@@ -26,9 +26,9 @@
   import { ImageTagList } from '@slink/feature/Tag';
   import { onMount } from 'svelte';
 
+  import { page } from '$app/state';
   import { fly } from 'svelte/transition';
 
-  import { page } from '$app/state';
   import { SharesFeed } from '@slink/lib/state/SharesFeed.svelte';
 
   import { cn } from '@slink/utils/ui';
@@ -73,18 +73,19 @@
 
 <main
   in:fly={{ y: 20, duration: 400, delay: 100 }}
-  class="container mx-auto px-4 sm:px-6 lg:px-8 py-8"
+  class="container mx-auto flex min-w-0 flex-1 flex-col px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
 >
-  <div class="flex flex-col lg:flex-row gap-8">
+  <div
+    class="my-auto flex flex-col justify-center gap-6 lg:flex-row lg:items-stretch lg:gap-8"
+  >
     <div
       class={cn(
-        'w-full min-w-0 relative group',
-        'lg:sticky lg:top-8 lg:self-start',
+        'group relative flex w-full min-w-0 max-w-full flex-col rounded-3xl border border-border bg-surface shadow-surface',
         state.maxWidthClass,
       )}
     >
       <div
-        class="relative transition-[filter] duration-300"
+        class="relative flex flex-1 items-center justify-center p-4 transition-[filter] duration-300 sm:p-5 [&_img]:mx-auto [&_img]:h-auto [&_img]:max-h-[70vh] [&_img]:max-w-full [&_img]:object-contain"
         style:filter={getCssFilter(state.selectedFilter)}
       >
         <ImagePlaceholder
@@ -101,7 +102,9 @@
           <ViewCountBadge count={state.image.views} variant="overlay" />
         </div>
       </div>
-      <div class="mt-4">
+      <div
+        class="flex min-w-0 flex-col gap-4 border-t border-border p-4 sm:p-5"
+      >
         <ImageActions
           bind:image={state.actionBarImage}
           layout="hero"
@@ -127,52 +130,64 @@
             </div>
           </div>
         </ImageActions>
+        {#if state.imageTags.length > 0 || state.imageCollections.length > 0}
+          <div class="flex flex-col gap-2">
+            {#if state.imageTags.length > 0}
+              <ImageTagList
+                imageId={state.image.id}
+                variant="default"
+                showImageCount={false}
+                removable={false}
+                initialTags={state.imageTags}
+                maxVisible={4}
+                disableHover={true}
+              />
+            {/if}
+            {#if state.imageCollections.length > 0}
+              <ImageCollectionList
+                collections={state.imageCollections}
+                maxVisible={4}
+              />
+            {/if}
+          </div>
+        {/if}
       </div>
-      {#if state.imageTags.length > 0 || state.imageCollections.length > 0}
-        <div class="mt-4 flex flex-col gap-2">
-          {#if state.imageTags.length > 0}
-            <ImageTagList
-              imageId={state.image.id}
-              variant="neon"
-              showImageCount={false}
-              removable={false}
-              initialTags={state.imageTags}
-              maxVisible={4}
-              disableHover={true}
-            />
-          {/if}
-          {#if state.imageCollections.length > 0}
-            <ImageCollectionList
-              collections={state.imageCollections}
-              maxVisible={4}
-            />
-          {/if}
-        </div>
-      {/if}
     </div>
 
-    <div class="grow lg:basis-md lg:shrink-0 max-w-md min-w-0 space-y-8">
-      <BookmarkersPanel
-        imageId={state.image.id}
-        count={state.image.bookmarkCount}
-      />
+    <div
+      class="flex w-full min-w-0 flex-col divide-y divide-border rounded-3xl border border-border bg-surface shadow-surface lg:w-md lg:shrink-0"
+    >
+      {#if state.image.bookmarkCount > 0}
+        <div class="p-4 sm:p-5 lg:last:flex-1">
+          <BookmarkersPanel
+            imageId={state.image.id}
+            count={state.image.bookmarkCount}
+          />
+        </div>
+      {/if}
 
-      <ImageDescription
-        description={state.image.description ?? ''}
-        isLoading={state.descriptionIsLoading}
-        on={{ change: state.handleSaveDescription }}
-      />
+      <div class="p-4 sm:p-5 lg:last:flex-1">
+        <ImageDescription
+          description={state.image.description ?? ''}
+          isLoading={state.descriptionIsLoading}
+          on={{ change: state.handleSaveDescription }}
+        />
+      </div>
 
-      <LicenseCard
-        imageId={state.image.id}
-        license={state.image.license}
-        licenses={data.licenses ?? []}
-        licensingEnabled={data.licensingEnabled ?? false}
-        on={{ licenseSaved: state.handleLicenseSaved }}
-      />
+      {#if (data.licensingEnabled ?? false) && (data.licenses ?? []).length > 0}
+        <div class="p-4 sm:p-5 lg:last:flex-1">
+          <LicenseCard
+            imageId={state.image.id}
+            license={state.image.license}
+            licenses={data.licenses ?? []}
+            licensingEnabled={data.licensingEnabled ?? false}
+            on={{ licenseSaved: state.handleLicenseSaved }}
+          />
+        </div>
+      {/if}
 
       {#if state.image.supportsResize}
-        <div>
+        <div class="p-4 sm:p-5 lg:last:flex-1">
           <div class="flex items-center gap-2 mb-4">
             <h2 class="text-lg font-semibold text-foreground">Resize</h2>
           </div>
@@ -187,18 +202,25 @@
         </div>
       {/if}
 
-      <ShareCard
-        image={state.image}
-        filter={state.selectedFilter}
-        previewUrl={state.thumbnailPreview}
-        onFilterChange={state.image.supportsResize
-          ? state.handleFilterChange
-          : undefined}
-        resizeParams={state.unsignedParams}
-        onPublished={handleSharePublished}
-      />
+      <div class="p-4 sm:p-5 lg:last:flex-1">
+        <ShareCard
+          variant="plain"
+          image={state.image}
+          filter={state.selectedFilter}
+          previewUrl={state.thumbnailPreview}
+          onFilterChange={state.image.supportsResize
+            ? state.handleFilterChange
+            : undefined}
+          resizeParams={state.unsignedParams}
+          onPublished={handleSharePublished}
+        />
+      </div>
 
-      <ImageSharesPanel feed={sharesFeed} />
+      {#if sharesFeed.isDirty && sharesFeed.items.length > 0}
+        <div class="p-4 sm:p-5 lg:last:flex-1">
+          <ImageSharesPanel feed={sharesFeed} />
+        </div>
+      {/if}
     </div>
   </div>
 </main>

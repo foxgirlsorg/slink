@@ -92,7 +92,7 @@
           user: user || undefined,
           groups: sidebarGroups,
           showAdmin: userIsAdmin,
-          showSystemItems: true,
+          showSystemItems: false,
           showUploadItem:
             !!user || !!data.globalSettings?.access?.allowGuestUploads,
         }}
@@ -101,10 +101,10 @@
     <Sidebar.Inset class="bg-transparent">
       <header
         data-slot="app-header"
-        class="group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 flex h-16 shrink-0 items-center justify-between gap-2 transition-[width,height] ease-linear border-b border-muted relative"
+        class="group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-background/80 backdrop-blur-md transition-[width,height] ease-linear supports-[backdrop-filter]:bg-background/70"
       >
         {#if showSidebar}
-          <div class="flex items-center px-4 pr-0 sm:px-4">
+          <div class="flex shrink-0 items-center pl-3 sm:pl-4">
             <Sidebar.Trigger />
             <Separator
               orientation="vertical"
@@ -142,11 +142,13 @@
       >
         <ScrollArea
           bind:ref={scrollAreaRef}
-          class="flex-1 min-h-0"
+          class="flex-1 min-h-0 [&>[data-slot=scroll-area-viewport]>div]:flex [&>[data-slot=scroll-area-viewport]>div]:flex-col"
           type="scroll"
           orientation="vertical"
         >
-          {@render children?.()}
+          <div data-slot="app-page" class="flex flex-1 flex-col">
+            {@render children?.()}
+          </div>
         </ScrollArea>
 
         <AppFooter />

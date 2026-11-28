@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tableVariants } from '@heroui/styles/components/table';
+
   import type { HTMLTdAttributes } from 'svelte/elements';
 
   import { type WithElementRef, cn } from '@slink/utils/ui/index.js';
@@ -15,7 +17,8 @@
   bind:this={ref}
   data-slot="table-cell"
   class={cn(
-    'whitespace-nowrap bg-clip-padding p-2 align-middle [&:has([role=checkbox])]:pr-0',
+    tableVariants().cell(),
+    'whitespace-nowrap bg-clip-padding align-middle [&:has([role=checkbox])]:pr-0',
     className,
   )}
   {...restProps}

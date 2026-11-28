@@ -63,7 +63,7 @@
   <div class="columns-1 md:columns-2 xl:columns-3 gap-4 {customClass}">
     {#each Array(count) as _, index}
       <div
-        class="break-inside-avoid rounded-xl overflow-hidden mb-4 bg-card dark:bg-card/80 backdrop-blur-sm border border-border/50"
+        class="break-inside-avoid rounded-2xl overflow-hidden mb-4 bg-surface border border-border"
         style="animation-delay: {index * 80}ms"
       >
         <div class="relative">

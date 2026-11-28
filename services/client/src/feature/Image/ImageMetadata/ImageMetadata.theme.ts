@@ -1,12 +1,12 @@
 import { cva } from 'class-variance-authority';
 
 export const metadataContainerTheme = cva(
-  'flex items-center overflow-hidden whitespace-nowrap tabular-nums text-xs text-foreground-subtle',
+  'flex min-w-0 flex-wrap items-center tabular-nums text-xs text-foreground-subtle [&>*]:whitespace-nowrap',
   {
     variants: {
       gap: {
-        sm: 'gap-2.5',
-        md: 'gap-3',
+        sm: 'gap-x-2.5 gap-y-1',
+        md: 'gap-x-3 gap-y-1',
       },
     },
     defaultVariants: {

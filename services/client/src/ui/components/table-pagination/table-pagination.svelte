@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button } from '@slink/ui/components/button';
+  import { paginationVariants } from '@heroui/styles/components/pagination';
   import {
     HoverCard,
     HoverCardContent,
@@ -8,7 +8,7 @@
 
   import Icon from '@iconify/svelte';
 
-  import { Key } from '@slink/utils/ui';
+  import { Key, cn } from '@slink/utils/ui';
 
   import {
     type TablePaginationVariant,
@@ -16,6 +16,9 @@
     tablePaginationPageButtonTheme,
     tablePaginationPageInputTheme,
   } from './table-pagination.theme';
+
+  const pagination = paginationVariants({ size: 'sm' });
+  const navLinkClass = pagination.link() + ' pagination__link--nav';
 
   interface Props {
     variant?: TablePaginationVariant;
@@ -91,17 +94,9 @@
   );
   const containerClass = $derived(tablePaginationContainerTheme({ variant }));
 
-  const navButtonVariant = $derived.by<'transparent' | 'ghost'>(() => {
-    if (variant === 'neutral') return 'ghost';
-    return 'transparent';
-  });
-
-  const navButtonClass = $derived.by(() => {
-    if (variant === 'neutral') {
-      return 'h-8 px-2 text-xs border-0 hover:bg-muted-soft/80';
-    }
-    return 'h-8 px-2 text-xs border-0';
-  });
+  const containerVariantClass = $derived(
+    cn(pagination.base(), 'min-w-0 w-full'),
+  );
 
   const hoverCardVariant = $derived.by<'glass' | 'default'>(() => {
     if (variant === 'neutral') return 'default';
@@ -215,21 +210,21 @@
   }}
 />
 
-<div class="flex items-center gap-3 flex-grow">
+<div class={containerVariantClass}>
   <HoverCard>
     <HoverCardTrigger>
       {#snippet child({ props })}
         <div {...props} bind:clientWidth={triggerWidth} class={containerClass}>
-          <Button
-            variant={navButtonVariant}
-            size="sm"
+          <button
+            type="button"
             onclick={handlePreviousPage}
             disabled={!canPreviousPage || loading}
-            class="{navButtonClass} rounded-l-lg rounded-r-none"
+            class={navLinkClass}
             title="Previous page"
+            aria-label="Previous page"
           >
-            <Icon icon="heroicons:chevron-left" class="h-4 w-4" />
-          </Button>
+            <Icon icon="heroicons:chevron-left" class="size-4 shrink-0" />
+          </button>
 
           <div class="flex items-center gap-1 px-2">
             {#if isInputFocused && onPageChange}
@@ -288,16 +283,16 @@
             {/if}
           </div>
 
-          <Button
-            variant={navButtonVariant}
-            size="sm"
+          <button
+            type="button"
             onclick={handleNextPage}
             disabled={!canNextPage || loading}
-            class="{navButtonClass} rounded-r-lg rounded-l-none"
+            class={navLinkClass}
             title="Next page"
+            aria-label="Next page"
           >
-            <Icon icon="heroicons:chevron-right" class="h-4 w-4" />
-          </Button>
+            <Icon icon="heroicons:chevron-right" class="size-4 shrink-0" />
+          </button>
         </div>
       {/snippet}
     </HoverCardTrigger>

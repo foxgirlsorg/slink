@@ -39,7 +39,7 @@
   >
     <div class="flex flex-col gap-2">
       <div class="flex items-center gap-2">
-        <Icon icon="ph:palette" class="h-4 w-4 text-info" />
+        <Icon icon="ph:palette" class="size-4 shrink-0 text-primary" />
         <span class="text-sm font-semibold">Appearance</span>
       </div>
       <p class="text-xs text-foreground-muted leading-relaxed">
@@ -47,17 +47,17 @@
       </p>
       {#if showPreferencesLink && themes.selectorEnabled}
         <div
-          class="flex items-center justify-between gap-4 border-t border-muted pt-2 mt-0.5"
+          class="mt-0.5 flex items-center justify-between gap-4 border-t border-border pt-2"
         >
-          <span class="text-xs text-foreground-muted">
+          <span class="min-w-0 truncate text-xs text-foreground-muted">
             Theme: {label}
           </span>
           <a
             href="/preferences#appearance"
-            class="inline-flex items-center gap-1 text-xs text-info hover:underline"
+            class="inline-flex shrink-0 items-center gap-1 text-xs text-primary hover:underline"
           >
             <span>Customize</span>
-            <Icon icon="ph:arrow-up-right" class="h-3.5 w-3.5" />
+            <Icon icon="ph:arrow-up-right" class="size-3.5 shrink-0" />
           </a>
         </div>
       {/if}

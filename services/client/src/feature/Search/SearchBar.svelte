@@ -84,7 +84,7 @@
 <Filter.Search
   bind:searchTerm={term}
   placeholder={currentOption.placeholder}
-  variant="neon"
+  variant="default"
   size="md"
   rounded="lg"
   debounceMs={1000}

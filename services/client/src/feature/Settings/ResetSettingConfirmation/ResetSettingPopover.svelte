@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { Button } from '@slink/ui/components/button';
+
   import Icon from '@iconify/svelte';
 
   interface Props {
@@ -64,21 +66,27 @@
     </div>
   </div>
 
-  <div class="flex gap-2 pt-2">
-    <button
+  <div class="flex flex-wrap gap-2 pt-2">
+    <Button
       type="button"
-      class="flex-1 px-3 py-2 text-sm font-medium text-foreground-soft bg-card border border-border rounded-lg hover:bg-hover-strong transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring/20 active:scale-[0.98]"
+      variant="outline"
+      size="sm"
+      rounded="lg"
+      class="min-w-0 flex-1"
       onclick={handleCancel}
     >
       Cancel
-    </button>
-    <button
+    </Button>
+    <Button
       type="button"
-      class="flex-1 inline-flex items-center justify-center px-3 py-2 text-sm font-medium text-on-primary-surface bg-primary-surface hover:bg-primary-surface-strong active:bg-primary-surface-strong rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-info/50 shadow-sm hover:shadow-md active:scale-[0.98]"
+      variant="primary"
+      size="sm"
+      rounded="lg"
+      class="min-w-0 flex-1"
       onclick={handleConfirm}
     >
-      <Icon icon="lucide:rotate-cw" class="w-3.5 h-3.5 mr-1.5" />
+      <Icon icon="lucide:rotate-cw" class="h-3.5 w-3.5 shrink-0" />
       Reset
-    </button>
+    </Button>
   </div>
 </div>

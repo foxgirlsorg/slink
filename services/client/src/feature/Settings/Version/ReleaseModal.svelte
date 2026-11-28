@@ -87,7 +87,7 @@
 
     <div class="space-y-4">
       <div
-        class="flex items-center justify-between p-4 bg-on-surface-inverse/5 border border-on-surface-inverse/10 rounded-lg"
+        class="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-secondary p-4"
       >
         <div>
           <div class="text-sm text-foreground-muted">Current Version</div>
@@ -143,7 +143,7 @@
           {hasUpdate ? 'Maybe Later' : 'Close'}
         </Button>
         <Button
-          variant="outline-blue"
+          variant="outline"
           size="sm"
           rounded="full"
           onclick={() => navigateToUrl(release.html_url)}

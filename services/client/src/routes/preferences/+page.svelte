@@ -112,10 +112,10 @@
 </svelte:head>
 
 <div
-  class="flex flex-col w-full max-w-2xl px-6 py-8"
+  class="mx-auto flex w-full min-w-0 max-w-3xl flex-col px-4 py-6 sm:px-6 sm:py-8"
   in:fade={{ duration: 150 }}
 >
-  <header class="mb-8">
+  <header class="mb-6">
     <Title size="sm">Preferences</Title>
     <Subtitle>Configure your default settings and preferences</Subtitle>
   </header>
@@ -147,7 +147,27 @@
         {formError}
       </Notice>
     {/if}
-    <div class="space-y-8">
+
+    <!-- Rendered as the footer of the last section card, like the admin settings. -->
+    {#snippet saveFooter()}
+      {#if $isPreferencesFormLoading}
+        <div class="flex items-center gap-2 text-sm text-foreground-muted">
+          <Loader variant="minimal" size="xs" />
+          <span>Saving...</span>
+        </div>
+      {/if}
+
+      <Button
+        type="submit"
+        variant="primary"
+        size="md"
+        disabled={$isPreferencesFormLoading}
+      >
+        Save Changes
+      </Button>
+    {/snippet}
+
+    <div class="space-y-6">
       <SettingsSection>
         {#snippet title()}
           Language
@@ -180,7 +200,7 @@
               Choose your preferred color theme for the interface
             {/snippet}
             {#snippet footer()}
-              <div class="px-4 pb-4">
+              <div class="px-5 pb-4">
                 <ThemePreview theme={themes.selector(formState.theme)} />
               </div>
             {/snippet}
@@ -219,7 +239,7 @@
         </SettingItem>
       </SettingsSection>
 
-      <SettingsSection>
+      <SettingsSection footer={data.licensingEnabled ? undefined : saveFooter}>
         {#snippet title()}
           Image Uploads
         {/snippet}
@@ -270,7 +290,7 @@
       </SettingsSection>
 
       {#if data.licensingEnabled}
-        <SettingsSection>
+        <SettingsSection footer={saveFooter}>
           {#snippet title()}
             Image Licensing
           {/snippet}
@@ -283,36 +303,31 @@
             {/snippet}
             {#snippet footer()}
               {#if selectedLicenseInfo && selectedLicenseLabels}
-                <Notice
-                  variant="info"
-                  appearance="subtle"
-                  size="sm"
-                  class="px-4"
-                >
+                <div>
                   <div class="flex gap-3">
-                    <Icon icon="ph:scales" class="w-4 h-4 shrink-0 mt-0.5" />
-                    <div class="space-y-1">
-                      <p class="font-medium">{selectedLicenseLabels.title}</p>
-                      <p class="text-xs opacity-75">
-                        {selectedLicenseLabels.description}
+                    <Icon icon="ph:scales" class="mt-0.5 size-4 shrink-0" />
+                    <div class="min-w-0 space-y-1">
+                      <p class="font-medium text-foreground">
+                        {selectedLicenseLabels.title}
                       </p>
+                      <p>{selectedLicenseLabels.description}</p>
                       {#if selectedLicenseInfo.url}
                         <a
                           href={selectedLicenseInfo.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 text-xs hover:underline"
+                          class="inline-flex items-center gap-1 text-link hover:underline"
                         >
                           <span>Learn more</span>
                           <Icon
                             icon="heroicons:arrow-top-right-on-square"
-                            class="w-3 h-3"
+                            class="size-3"
                           />
                         </a>
                       {/if}
                     </div>
                   </div>
-                </Notice>
+                </div>
               {/if}
             {/snippet}
             <Select
@@ -337,25 +352,6 @@
           </SettingItem>
         </SettingsSection>
       {/if}
-    </div>
-
-    <div class="flex items-center justify-end gap-3 pt-4">
-      {#if $isPreferencesFormLoading}
-        <div class="flex items-center gap-2 text-sm text-foreground-muted">
-          <Loader variant="minimal" size="xs" />
-          <span>Saving...</span>
-        </div>
-      {/if}
-
-      <Button
-        type="submit"
-        variant="soft-blue"
-        rounded="full"
-        size="sm"
-        disabled={$isPreferencesFormLoading}
-      >
-        Save Changes
-      </Button>
     </div>
   </form>
 </div>

@@ -65,18 +65,25 @@
   }
 </script>
 
-<div class="mb-6 flex justify-between items-start">
-  <div>
-    <h3 class="text-lg font-semibold text-foreground flex items-center gap-2">
-      <Icon icon="ph:key" class="h-5 w-5 text-foreground-muted" />
+<div class="mb-6 flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h3
+      class="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground"
+    >
+      <Icon icon="ph:key" class="size-5 shrink-0 text-foreground-muted" />
       API Keys
     </h3>
     <p class="mt-1 text-sm text-foreground-muted">
       Create API keys for ShareX and other third-party integrations
     </p>
   </div>
-  <Button variant="soft-blue" size="sm" onclick={handleCreateClick}>
-    <Icon icon="ph:plus" class="h-4 w-4 mr-2" />
+  <Button
+    variant="primary"
+    size="sm"
+    class="shrink-0"
+    onclick={handleCreateClick}
+  >
+    <Icon icon="ph:plus" class="mr-2 size-4" />
     Create API Key
   </Button>
 </div>

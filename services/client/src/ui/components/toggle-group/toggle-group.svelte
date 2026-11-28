@@ -67,6 +67,7 @@
         aria-label={option.label
           ? `Select ${option.label}`
           : `Select ${option.value}`}
+        data-selected={isActive ? 'true' : undefined}
         disabled={isDisabled}
         onclick={() => handleValueChange(option.value)}
         class={toggleGroupItemTheme({

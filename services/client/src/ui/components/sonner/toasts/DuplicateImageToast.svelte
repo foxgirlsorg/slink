@@ -1,17 +1,14 @@
 <script lang="ts">
-  import { cva } from 'class-variance-authority';
+  import { buttonVariants } from '@heroui/styles/components/button';
+  import { chipVariants } from '@heroui/styles/components/chip';
 
   import { formatDate } from '#lib/utils/date.svelte.js';
   import { navigateToUrl } from '#lib/utils/navigation/navigate.js';
   import Icon from '@iconify/svelte';
 
-  import BaseToast from './BaseToast.svelte';
+  import { cn } from '@slink/utils/ui/index.js';
 
-  const viewButton = cva([
-    'group inline-flex w-fit items-center gap-1.5 self-start rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors duration-200',
-    'text-accent-text bg-accent/15 hover:bg-accent/25',
-    'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30',
-  ]);
+  import BaseToast from './BaseToast.svelte';
 
   interface DuplicateImageData {
     uploadedAt: string;
@@ -34,6 +31,9 @@
       : '',
   );
 
+  const viewButton = buttonVariants({ variant: 'secondary', size: 'sm' });
+  const badge = chipVariants({ variant: 'soft', size: 'sm' }).base();
+
   const viewExistingImage = () => {
     if (duplicateImageData?.existingImageUrl) {
       navigateToUrl(duplicateImageData.existingImageUrl);
@@ -42,39 +42,35 @@
 </script>
 
 <BaseToast variant="accent" icon="heroicons:document-duplicate" {oncloseToast}>
-  <div class="flex flex-col gap-3">
-    <div class="flex items-center gap-2">
-      <span class="text-sm font-medium text-accent-text">
+  <div class="flex min-w-0 flex-col gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-sm font-medium [overflow-wrap:anywhere]">
         Image Already Exists
       </span>
-      <span
-        class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-accent-wash text-accent-text dark:bg-accent-wash/60"
-      >
-        Duplicate
-      </span>
+      <span class={badge}>Duplicate</span>
     </div>
 
     {#if duplicateImageData}
-      <div
-        class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-accent-text"
-      >
-        <span>This image was already uploaded {uploadedDate}.</span>
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+        <span class="min-w-0 [overflow-wrap:anywhere]">
+          This image was already uploaded {uploadedDate}.
+        </span>
         {#if duplicateImageData.existingImageUrl}
           <button
             type="button"
             onclick={viewExistingImage}
-            class={viewButton()}
+            class={cn(viewButton, 'group shrink-0 whitespace-nowrap')}
           >
             <span>View image</span>
             <Icon
               icon="ph:arrow-right"
-              class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+              class="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
             />
           </button>
         {/if}
       </div>
     {:else}
-      <p class="text-sm text-accent-text">
+      <p class="text-sm [overflow-wrap:anywhere]">
         {@html message}
       </p>
     {/if}

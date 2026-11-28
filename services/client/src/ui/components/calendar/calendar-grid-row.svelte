@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calendarVariants } from '@heroui/styles/components/calendar';
   import { Calendar as CalendarPrimitive } from 'bits-ui';
 
   import { cn } from '@slink/utils/ui/index.js';
@@ -12,6 +13,6 @@
 
 <CalendarPrimitive.GridRow
   bind:ref
-  class={cn('flex', className)}
+  class={cn(calendarVariants().gridRow(), className)}
   {...restProps}
 />

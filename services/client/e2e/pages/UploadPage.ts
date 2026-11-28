@@ -34,7 +34,7 @@ export class UploadPage extends BasePage {
   });
 
   readonly collectionBanner = this.page
-    .locator('div.rounded-xl')
+    .locator('[data-slot="collection-banner"]')
     .filter({
       hasText: /Combine into a collection|Collection created|Ready to share/,
     })

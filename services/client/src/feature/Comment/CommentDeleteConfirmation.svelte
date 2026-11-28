@@ -12,48 +12,34 @@
   let { loading = false, onConfirm, onCancel }: Props = $props();
 </script>
 
-<div class="w-full min-w-56 p-2 space-y-4">
-  <div class="flex items-center gap-3">
+<div class="flex w-full min-w-0 max-w-full flex-col gap-4 p-2">
+  <div class="flex min-w-0 items-center gap-3">
     <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger/15 border border-danger/20 shrink-0"
+      class="flex size-10 shrink-0 items-center justify-center rounded-full bg-danger-soft text-danger-soft-foreground"
     >
-      <Icon
-        icon="ph:chat-circle-text"
-        class="h-5 w-5 text-surface-inverse-danger"
-      />
+      <Icon icon="ph:chat-circle-text" class="size-5" />
     </div>
-    <div>
-      <h3 class="text-sm font-semibold text-on-surface-inverse">
-        Delete Comment
-      </h3>
-      <p class="text-xs text-on-surface-inverse/50">
+    <div class="min-w-0">
+      <h3 class="text-sm font-semibold text-foreground">Delete Comment</h3>
+      <p class="text-xs text-foreground-muted [overflow-wrap:anywhere]">
         Comment will be permanently removed
       </p>
     </div>
   </div>
 
-  <div class="flex gap-3 pt-2">
-    <Button
-      variant="glass-dark"
-      rounded="full"
-      size="sm"
-      onclick={onCancel}
-      class="flex-1"
-      disabled={loading}
-    >
+  <div class="flex flex-wrap justify-end gap-2">
+    <Button variant="outline" size="sm" onclick={onCancel} disabled={loading}>
       Cancel
     </Button>
     <Button
       variant="danger"
-      rounded="full"
       size="sm"
       onclick={onConfirm}
       justify="center"
-      class="flex-1 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
       {loading}
     >
       {#snippet leftIcon()}
-        <Icon icon="heroicons:trash" class="h-4 w-4" />
+        <Icon icon="heroicons:trash" class="size-4" />
       {/snippet}
       Delete
     </Button>

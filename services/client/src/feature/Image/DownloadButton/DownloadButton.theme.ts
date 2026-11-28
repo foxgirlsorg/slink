@@ -1,42 +1,42 @@
-import { cva } from 'class-variance-authority';
+import { buttonVariants } from '@heroui/styles/components/button';
 import { tv } from 'tailwind-variants';
 
-export const downloadButtonTheme = cva(
-  'group/download relative inline-flex items-center select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/85',
-  {
-    variants: {
-      size: {
-        sm: 'gap-1',
-        md: 'gap-1.5',
-        lg: 'gap-2',
-      },
-      variant: {
-        default: '',
-        subtle:
-          'rounded-md px-2 py-1 hover:bg-accent-wash/50 dark:hover:bg-accent-wash/10',
-        overlay: '',
-        toolbar: '',
-      },
-      loading: {
-        true: 'pointer-events-none opacity-70',
-        false: 'cursor-pointer',
-      },
-    },
-    defaultVariants: {
-      size: 'md',
-      variant: 'default',
-      loading: false,
-    },
-  },
-);
+export type DownloadButtonSize = 'sm' | 'md' | 'lg';
+export type DownloadButtonVariant =
+  'default' | 'subtle' | 'overlay' | 'toolbar';
+
+interface DownloadButtonThemeProps {
+  size?: DownloadButtonSize;
+  variant?: DownloadButtonVariant;
+  loading?: boolean;
+}
+
+// Default and overlay downloads are real HeroUI ghost buttons (icon only).
+// Subtle downloads are HeroUI tertiary buttons. The toolbar variant is
+// rendered by the shared Toolbar.Button and does not use this recipe.
+export const downloadButtonTheme = ({
+  size = 'md',
+  variant = 'default',
+  loading = false,
+}: DownloadButtonThemeProps = {}): string =>
+  [
+    variant === 'subtle'
+      ? buttonVariants({ variant: 'tertiary', size })
+      : buttonVariants({ variant: 'ghost', size, isIconOnly: true }),
+    variant === 'overlay' && 'text-on-surface-inverse hover:bg-scrim/70',
+    'group/download select-none',
+    loading ? 'pointer-events-none opacity-70' : 'cursor-pointer',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
 export const downloadIconTheme = tv({
-  base: 'transition-all duration-200',
+  base: 'shrink-0 transition-transform duration-200 group-hover/download:scale-110',
   variants: {
     size: {
-      sm: 'w-4 h-4',
-      md: 'w-5 h-5',
-      lg: 'w-6 h-6',
+      sm: 'h-4 w-4',
+      md: 'h-5 w-5',
+      lg: 'h-6 w-6',
     },
     variant: {
       default: '',
@@ -49,48 +49,9 @@ export const downloadIconTheme = tv({
       false: '',
     },
   },
-  compoundVariants: [
-    {
-      variant: 'default',
-      loading: false,
-      class:
-        'group-hover/download:scale-110 text-foreground-subtle group-hover/download:text-accent',
-    },
-    {
-      variant: 'subtle',
-      loading: false,
-      class:
-        'group-hover/download:scale-110 text-foreground-subtle group-hover/download:text-accent',
-    },
-    {
-      variant: 'overlay',
-      loading: false,
-      class:
-        'group-hover/download:scale-110 text-on-surface-inverse/80 group-hover/download:text-on-surface-inverse',
-    },
-    {
-      variant: 'default',
-      loading: true,
-      class: 'text-foreground-subtle',
-    },
-    {
-      variant: 'subtle',
-      loading: true,
-      class: 'text-foreground-subtle',
-    },
-    {
-      variant: 'overlay',
-      loading: true,
-      class: 'text-on-surface-inverse/80',
-    },
-  ],
   defaultVariants: {
     size: 'md',
     variant: 'default',
     loading: false,
   },
 });
-
-export type DownloadButtonSize = 'sm' | 'md' | 'lg';
-export type DownloadButtonVariant =
-  'default' | 'subtle' | 'overlay' | 'toolbar';

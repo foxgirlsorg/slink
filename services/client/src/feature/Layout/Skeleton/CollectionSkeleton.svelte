@@ -18,12 +18,12 @@
 
 {#if viewMode === 'table'}
   <div
-    class="rounded-xl border border-border/60 dark:border-border/40 bg-card dark:bg-card/60 overflow-hidden {customClass}"
+    class="rounded-2xl border border-border bg-surface overflow-hidden {customClass}"
   >
     <div class="overflow-x-auto">
       <table class="w-full">
         <thead>
-          <tr class="bg-muted dark:bg-muted/50 border-b border-border">
+          <tr class="bg-surface-secondary border-b border-border">
             <th class="h-10 px-4 text-left">
               <Skeleton width="60px" height="10px" />
             </th>
@@ -44,7 +44,7 @@
         <tbody>
           {#each Array(count) as _, index}
             <tr
-              class="border-b border-border dark:border-border/50 last:border-b-0"
+              class="border-b border-border last:border-b-0"
               style="animation-delay: {index * 75}ms"
             >
               <td class="h-14 px-4">
@@ -87,10 +87,10 @@
   >
     {#each Array(count) as _, index}
       <div
-        class="break-inside-avoid mb-4 overflow-hidden rounded-lg border border-border bg-card dark:bg-card/60"
+        class="break-inside-avoid mb-4 overflow-hidden rounded-2xl border border-border bg-surface"
         style="animation-delay: {index * 100}ms"
       >
-        <div class="aspect-4/3 relative bg-muted dark:bg-muted/50">
+        <div class="aspect-4/3 relative bg-surface-secondary">
           <Skeleton width="100%" height="100%" rounded="none" />
           <div class="absolute bottom-2 left-2">
             <Skeleton

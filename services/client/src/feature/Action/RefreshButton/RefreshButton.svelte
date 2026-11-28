@@ -1,13 +1,16 @@
 <script lang="ts">
   import { Button } from '@slink/ui/components/button';
   import { Tooltip, TooltipProvider } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
   import { cva } from 'class-variance-authority';
   import type { Snippet } from 'svelte';
 
   import Icon from '@iconify/svelte';
 
+  import { cn } from '@slink/utils/ui/index.js';
+
   const refreshIconVariants = cva(
-    'transition-transform duration-500 group-hover:rotate-180',
+    'shrink-0 transition-transform duration-500 group-hover:rotate-180',
     {
       variants: {
         size: {
@@ -37,8 +40,14 @@
 <TooltipProvider delayDuration={300}>
   <div>
     <Tooltip variant="subtle" size="xs" side="left" withArrow={false}>
-      {#snippet trigger()}
-        <Button variant="default" size="md" class="group" {loading} {...props}>
+      {#snippet triggerChild({ props: triggerProps })}
+        <Button
+          variant="default"
+          size="md"
+          {loading}
+          {...mergeProps(triggerProps, props)}
+          class={cn('group max-w-full whitespace-nowrap', props.class)}
+        >
           {#snippet rightIcon()}
             <Icon
               icon="teenyicons:refresh-solid"

@@ -54,7 +54,7 @@
     {#snippet confirmText()}Delete {selectedCount === 1
         ? 'Image'
         : 'Images'}{/snippet}
-    <div class="bg-muted/50 rounded-xl p-4 border border-border/50">
+    <div class="bg-surface-secondary rounded-xl p-4 border border-border">
       <label class="flex items-center justify-between cursor-pointer">
         <div class="flex items-center gap-3">
           <div>

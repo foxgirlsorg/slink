@@ -3,7 +3,7 @@
   import { Button } from '@slink/ui/components/button';
 </script>
 
-<div class="flex items-center justify-center min-h-[60vh] px-4">
+<div class="flex flex-1 items-center justify-center px-4">
   <EmptyState
     kind="no-results"
     tone="danger"

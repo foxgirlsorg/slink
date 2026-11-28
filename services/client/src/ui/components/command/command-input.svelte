@@ -13,14 +13,14 @@
 </script>
 
 <div
-  class="flex h-9 items-center gap-2 border-b pl-3 pr-8"
+  class="flex h-11 min-w-0 items-center gap-2 border-b border-border ps-3 pe-3"
   data-slot="command-input-wrapper"
 >
-  <SearchIcon class="size-4 shrink-0 opacity-50" />
+  <SearchIcon class="size-4 shrink-0 text-foreground-muted" />
   <CommandPrimitive.Input
     data-slot="command-input"
     class={cn(
-      'placeholder:text-foreground-muted outline-hidden flex h-10 w-full rounded-md bg-transparent py-3 text-sm disabled:cursor-not-allowed disabled:opacity-50',
+      'min-w-0 flex-1 bg-transparent py-3 text-sm text-foreground outline-none placeholder:text-foreground-muted disabled:cursor-not-allowed disabled:opacity-50',
       className,
     )}
     bind:ref

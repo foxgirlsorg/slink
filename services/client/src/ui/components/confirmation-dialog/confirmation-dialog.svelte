@@ -52,9 +52,9 @@
 </script>
 
 <div
-  class="space-y-6 p-6 bg-gradient-to-br from-muted-soft to-muted/50 dark:to-muted/30 border border-border/50 dark:border-border/30 rounded-2xl shadow-lg backdrop-blur-sm"
+  class="flex min-w-0 max-w-full flex-col gap-5 rounded-3xl bg-overlay p-6 text-overlay-foreground shadow-overlay"
 >
-  <div class="flex items-start gap-6">
+  <div class="flex min-w-0 items-start gap-4">
     <div
       class={modalHeaderIconContainerVariants({
         variant: variant as ModalVariant,
@@ -66,13 +66,17 @@
       />
     </div>
 
-    <div class="flex-1 min-w-0">
-      <h3 class="text-xl font-semibold text-foreground tracking-tight">
+    <div class="min-w-0 flex-1">
+      <h3
+        class="text-xl font-semibold leading-tight tracking-tight break-words text-foreground [overflow-wrap:anywhere]"
+      >
         {title}
       </h3>
 
       {#if message}
-        <p class="mt-2 text-base text-foreground-muted leading-relaxed">
+        <p
+          class="mt-2 text-base leading-relaxed break-words text-foreground-muted [overflow-wrap:anywhere]"
+        >
           {message}
         </p>
       {/if}
@@ -83,13 +87,13 @@
     {@render content()}
   {/if}
 
-  <div class="flex gap-4">
+  <div class="flex flex-col-reverse gap-2 sm:flex-row">
     <Button
-      variant="glass"
+      variant="outline"
       size="sm"
       rounded="full"
       onclick={close}
-      class="flex-1"
+      class="min-w-0 flex-1"
       disabled={loading}
     >
       {cancelText}
@@ -99,7 +103,7 @@
       variant={submitVariant}
       size="sm"
       rounded="full"
-      class="flex-1 shadow-lg hover:shadow-xl transition-shadow duration-200"
+      class="min-w-0 flex-1"
       onclick={confirm}
       disabled={loading}
       {loading}

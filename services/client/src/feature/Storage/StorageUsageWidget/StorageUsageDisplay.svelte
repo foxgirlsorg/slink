@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { cardVariants } from '@heroui/styles/components/card';
+
   import { bytesToSize } from '#lib/utils/bytesConverter.js';
   import Icon from '@iconify/svelte';
 
@@ -11,6 +13,8 @@
   }
 
   let { data, isLoading = false, error = null }: Props = $props();
+
+  const card = cardVariants({ variant: 'secondary' });
 
   function getProviderDisplayName(provider: string) {
     switch (provider) {
@@ -26,110 +30,107 @@
   }
 </script>
 
-<div
-  class="bg-sidebar-hover/10 border border-sidebar-border rounded-lg p-4 space-y-3"
->
+<div class={[card.base(), 'flex flex-col gap-3 p-4']}>
   {#if error}
-    <div class="flex items-center gap-2 text-danger text-sm">
-      <Icon icon="heroicons:exclamation-triangle" class="h-4 w-4" />
-      <span>Failed to load storage usage</span>
+    <div class="flex items-center gap-2 text-sm text-danger">
+      <Icon icon="heroicons:exclamation-triangle" class="h-4 w-4 shrink-0" />
+      <span class="min-w-0">Failed to load storage usage</span>
     </div>
   {:else if data}
     {@const totalBytes = data.usedBytes + data.cacheBytes}
-    {@const hasBreakdown = data.usedBytes > 0 && data.cacheBytes > 0}
+    {@const imagesPercent =
+      totalBytes > 0 ? (data.usedBytes / totalBytes) * 100 : 0}
+    {@const cachePercent =
+      totalBytes > 0 ? (data.cacheBytes / totalBytes) * 100 : 0}
 
-    <div>
+    <div class="flex min-w-0 flex-col gap-1">
       <p
-        class="text-[10.5px] font-semibold uppercase tracking-wider text-on-sidebar/40 truncate"
+        class="truncate text-xs font-medium uppercase tracking-wider text-foreground-muted"
+        title={getProviderDisplayName(data.provider)}
       >
         {getProviderDisplayName(data.provider)}
       </p>
       <p
-        class="mt-1 text-[22px] font-semibold tracking-tight tabular-nums text-on-sidebar"
+        class="text-2xl font-semibold tracking-tight tabular-nums text-foreground"
       >
         {bytesToSize(totalBytes)}
       </p>
     </div>
 
     {#if totalBytes > 0}
-      <div class="flex h-1.5 w-full gap-0.5">
-        {#if hasBreakdown}
-          {@const imagesPercent = (data.usedBytes / totalBytes) * 100}
-          {@const cachePercent = (data.cacheBytes / totalBytes) * 100}
+      <div
+        class="relative h-1.5 w-full overflow-hidden rounded-full bg-default"
+        role="presentation"
+      >
+        <div
+          class="absolute inset-y-0 bg-primary transition-[width] duration-300 motion-reduce:transition-none"
+          style="left: 0; width: {imagesPercent}%"
+        ></div>
+        {#if data.cacheBytes > 0}
           <div
-            class="min-w-1.5 rounded-full bg-info-solid transition-all duration-300"
-            style="width: {imagesPercent}%"
-          ></div>
-          <div
-            class="min-w-1.5 rounded-full bg-decor-violet-strong transition-all duration-300"
-            style="width: {cachePercent}%"
-          ></div>
-        {:else if data.usedBytes > 0}
-          <div
-            class="w-full rounded-full bg-info-solid transition-all duration-300"
-          ></div>
-        {:else}
-          <div
-            class="w-full rounded-full bg-decor-violet-strong transition-all duration-300"
+            class="absolute inset-y-0 bg-chart-2 transition-[width] duration-300 motion-reduce:transition-none"
+            style="left: {imagesPercent}%; width: {cachePercent}%"
           ></div>
         {/if}
       </div>
     {/if}
 
-    <div class="space-y-2">
-      <div class="flex items-center justify-between gap-x-2 text-xs">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <div class="w-2 h-2 rounded-full bg-info-solid shrink-0"></div>
-          <span class="text-on-sidebar/60 truncate">Images</span>
-          <span class="text-on-sidebar/40 tabular-nums">
+    <ul class="flex flex-col gap-2 text-sm">
+      <li
+        class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1"
+      >
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="size-2 shrink-0 rounded-full bg-primary"></span>
+          <span class="min-w-0 truncate text-foreground-muted">Images</span>
+          <span class="shrink-0 tabular-nums text-foreground-muted">
             {data.fileCount.toLocaleString()}
           </span>
         </div>
         <span
-          class="font-medium text-on-sidebar tabular-nums whitespace-nowrap"
+          class="shrink-0 whitespace-nowrap font-medium tabular-nums text-foreground"
         >
           {bytesToSize(data.usedBytes)}
         </span>
-      </div>
+      </li>
       {#if data.cacheBytes > 0}
-        <div class="flex items-center justify-between gap-x-2 text-xs">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <div
-              class="w-2 h-2 rounded-full bg-decor-violet-strong shrink-0"
-            ></div>
-            <span class="text-on-sidebar/60 truncate">Cache</span>
-            <span class="text-on-sidebar/40 tabular-nums">
+        <li
+          class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1"
+        >
+          <div class="flex min-w-0 items-center gap-2">
+            <span class="size-2 shrink-0 rounded-full bg-chart-2"></span>
+            <span class="min-w-0 truncate text-foreground-muted">Cache</span>
+            <span class="shrink-0 tabular-nums text-foreground-muted">
               {data.cacheFileCount.toLocaleString()}
             </span>
           </div>
           <span
-            class="font-medium text-on-sidebar tabular-nums whitespace-nowrap"
+            class="shrink-0 whitespace-nowrap font-medium tabular-nums text-foreground"
           >
             {bytesToSize(data.cacheBytes)}
           </span>
-        </div>
+        </li>
       {/if}
-    </div>
+    </ul>
   {:else if isLoading}
-    <div class="space-y-3 animate-pulse">
-      <div class="space-y-2">
-        <div class="h-2.5 bg-sidebar-hover/20 rounded w-14"></div>
-        <div class="h-6 bg-sidebar-hover/20 rounded w-24"></div>
+    <div class="flex animate-pulse flex-col gap-3">
+      <div class="flex flex-col gap-2">
+        <div class="h-3 w-14 rounded bg-default"></div>
+        <div class="h-7 w-24 rounded bg-default"></div>
       </div>
-      <div class="h-1.5 bg-sidebar-hover/20 rounded-full w-full"></div>
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="h-3 bg-sidebar-hover/20 rounded w-12"></div>
-          <div class="h-3 bg-sidebar-hover/20 rounded w-28"></div>
+      <div class="h-3 w-full rounded-full bg-default"></div>
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="h-3 w-12 rounded bg-default"></div>
+          <div class="h-3 w-24 rounded bg-default"></div>
         </div>
-        <div class="flex items-center justify-between">
-          <div class="h-3 bg-sidebar-hover/20 rounded w-12"></div>
-          <div class="h-3 bg-sidebar-hover/20 rounded w-28"></div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="h-3 w-12 rounded bg-default"></div>
+          <div class="h-3 w-24 rounded bg-default"></div>
         </div>
       </div>
     </div>
   {:else}
-    <div class="text-sm text-on-sidebar/60 text-center py-2">
+    <div class="py-2 text-center text-sm text-foreground-muted">
       No storage data available
     </div>
   {/if}

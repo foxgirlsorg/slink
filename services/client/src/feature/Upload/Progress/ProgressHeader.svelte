@@ -12,13 +12,13 @@
 </script>
 
 <div in:fade={{ duration: 400, delay: 50 }}>
-  <div class="flex items-center justify-between">
-    <div class="space-y-1">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0 flex-1 space-y-1">
       {@render children()}
     </div>
 
     {#if actions}
-      <div class="flex items-center gap-3">
+      <div class="flex shrink-0 flex-wrap items-center gap-3">
         {@render actions()}
       </div>
     {/if}

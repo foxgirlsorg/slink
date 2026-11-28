@@ -35,9 +35,10 @@
     {#snippet child({ props })}
       <Button
         {...props}
-        variant="soft-blue"
+        variant="outline"
         rounded="full"
         size="sm"
+        class="whitespace-nowrap"
         {disabled}
       >
         <Icon icon="ph:tag" class="w-3.5 h-3.5" />
@@ -57,7 +58,7 @@
       {selectedIds}
       isLoading={picker.catalog.isLoading}
       {disabled}
-      variant="glass"
+      variant="popover"
       onToggle={picker.toggle}
       onSearch={(term) => picker.catalog.search(term)}
       create={picker.create}
@@ -69,7 +70,7 @@
   <SelectionPill
     label={getTagLastSegment(tag)}
     icon="ph:tag-fill"
-    variant="blue"
+    variant="indigo"
     {disabled}
     onRemove={() => picker.detach(tag.id)}
   />

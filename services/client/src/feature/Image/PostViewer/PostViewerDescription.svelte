@@ -9,6 +9,8 @@
   let { text = '', onClose }: Props = $props();
 </script>
 
-<div class="text-sm text-on-surface-inverse/80 leading-relaxed">
+<div
+  class="text-sm leading-relaxed text-foreground-muted [overflow-wrap:anywhere]"
+>
   <HashtagText {text} variant="glass" onBeforeNavigate={onClose} />
 </div>

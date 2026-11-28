@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calendarVariants } from '@heroui/styles/components/calendar';
   import { Calendar as CalendarPrimitive } from 'bits-ui';
 
   import { cn } from '@slink/utils/ui/index.js';
@@ -10,11 +11,9 @@
   }: CalendarPrimitive.HeaderProps = $props();
 </script>
 
+<!-- Side padding keeps the caption clear of the absolute nav buttons (see calendar-nav). -->
 <CalendarPrimitive.Header
   bind:ref
-  class={cn(
-    'h-(--cell-size) flex w-full items-center justify-center gap-1.5 text-sm font-medium',
-    className,
-  )}
+  class={cn(calendarVariants().header(), 'h-6 px-8 pb-0', className)}
   {...restProps}
 />

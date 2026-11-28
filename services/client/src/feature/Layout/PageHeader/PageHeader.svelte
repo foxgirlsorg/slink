@@ -13,9 +13,9 @@
   let { size, title, subtitle, actions, children }: Props = $props();
 </script>
 
-<header class="mb-8 space-y-6">
+<header class="mb-6 min-w-0 space-y-4 sm:mb-8 sm:space-y-6">
   <div
-    class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+    class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
   >
     <div class="min-w-0">
       <Title {size}>{@render title()}</Title>

@@ -24,7 +24,7 @@
 >
   {#each colors as color (color)}
     <span
-      class="h-5 flex-1 rounded-md"
+      class="h-5 min-w-0 flex-1 rounded-md"
       style:background-color="var({color})"
       style:border="1px solid oklch(from var(--color-foreground) l c h / 0.25)"
     ></span>

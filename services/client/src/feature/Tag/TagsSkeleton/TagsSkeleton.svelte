@@ -46,7 +46,7 @@
   </div>
 {:else}
   <div
-    class="rounded-xl border border-border/60 bg-card overflow-hidden {customClass}"
+    class="rounded-xl border border-border bg-card overflow-hidden {customClass}"
   >
     <div class="overflow-x-auto">
       <table class="w-full">
@@ -69,7 +69,7 @@
         <tbody>
           {#each skeletonItems as _, index}
             <tr
-              class="border-b border-border/65 last:border-b-0"
+              class="border-b border-border last:border-b-0"
               style="animation-delay: {index * 75}ms"
             >
               <td class="h-14 px-4">

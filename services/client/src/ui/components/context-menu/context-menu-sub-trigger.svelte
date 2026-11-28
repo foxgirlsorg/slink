@@ -1,8 +1,14 @@
 <script lang="ts">
+  import { menuItemVariants } from '@heroui/styles/components/menu-item';
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
   import { ContextMenu as ContextMenuPrimitive } from 'bits-ui';
 
   import { type WithoutChild, cn } from '@slink/utils/ui/index.js';
+
+  import {
+    contextMenuItemTheme,
+    contextMenuLabelClass,
+  } from './context-menu-item.theme';
 
   let {
     ref = $bindable(null),
@@ -13,18 +19,26 @@
   }: WithoutChild<ContextMenuPrimitive.SubTriggerProps> & {
     inset?: boolean;
   } = $props();
+
+  const submenu = menuItemVariants();
 </script>
 
 <ContextMenuPrimitive.SubTrigger
   bind:ref
   data-slot="context-menu-sub-trigger"
   data-inset={inset}
+  data-has-submenu="true"
   class={cn(
-    "data-highlighted:bg-accent data-highlighted:text-on-accent data-[state=open]:bg-accent data-[state=open]:text-on-accent outline-hidden [&_svg:not([class*='text-'])]:text-foreground-muted flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm data-[disabled]:pointer-events-none data-[inset]:pl-8 data-[disabled]:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    contextMenuItemTheme({ inset: Boolean(inset) }),
+    'data-[state=open]:bg-default data-[state=open]:text-foreground',
     className,
   )}
   {...restProps}
 >
-  {@render children?.()}
-  <ChevronRightIcon class="ml-auto" />
+  <span class={contextMenuLabelClass}>
+    {@render children?.()}
+  </span>
+  <span class={submenu.indicator()} aria-hidden="true">
+    <ChevronRightIcon class="size-4" />
+  </span>
 </ContextMenuPrimitive.SubTrigger>

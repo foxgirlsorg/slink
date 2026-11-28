@@ -72,7 +72,9 @@
 </script>
 
 {#if !hidden}
-  <div class="flex items-center gap-2 justify-center">
+  <div
+    class="flex max-w-full flex-wrap items-center justify-center gap-1.5 whitespace-nowrap text-foreground-muted"
+  >
     {#if control}
       <KeyboardKey {...props}>
         {#if userAgent.isApple}

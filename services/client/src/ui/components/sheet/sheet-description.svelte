@@ -13,6 +13,9 @@
 <SheetPrimitive.Description
   bind:ref
   data-slot="sheet-description"
-  class={cn('text-foreground-muted text-sm', className)}
+  class={cn(
+    'min-w-0 text-sm leading-[1.43] text-foreground-muted break-words [overflow-wrap:anywhere]',
+    className,
+  )}
   {...restProps}
 />

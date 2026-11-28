@@ -1,10 +1,15 @@
+import { closeButtonVariants } from '@heroui/styles/components/close-button';
+import { popoverVariants } from '@heroui/styles/components/popover';
 import { cva } from 'class-variance-authority';
 import type { VariantProps } from 'class-variance-authority';
 
+// HeroUI popover surface: overlay background, overlay radius and shadow.
+const popoverBase = popoverVariants().base();
+
 export const ActionPopoverContentTheme = cva(
   [
-    'z-50 outline-none',
-    'rounded-xl border shadow-xl',
+    popoverBase,
+    'z-50 border outline-none',
     'data-[state=open]:animate-in data-[state=closed]:animate-out',
     'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
     'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -14,24 +19,9 @@ export const ActionPopoverContentTheme = cva(
   {
     variants: {
       tone: {
-        default: [
-          'bg-card dark:bg-card/95',
-          'text-foreground',
-          'border-border/80',
-          'backdrop-blur-sm shadow-scrim/10 dark:shadow-scrim/25',
-        ],
-        success: [
-          'bg-card dark:bg-card/95',
-          'text-foreground',
-          'border-success-border/80 dark:border-success-border/21',
-          'backdrop-blur-sm shadow-scrim/10 dark:shadow-scrim/25',
-        ],
-        danger: [
-          'bg-card dark:bg-card/95',
-          'text-foreground',
-          'border-danger-border/80 dark:border-danger-border/21',
-          'backdrop-blur-sm shadow-scrim/10 dark:shadow-scrim/25',
-        ],
+        default: 'border-border/80 text-foreground',
+        success: 'border-success-border/80 text-foreground',
+        danger: 'border-danger-border/80 text-foreground',
       },
       size: {
         sm: 'p-3',
@@ -58,12 +48,9 @@ export const ActionPopoverIconBoxTheme = cva(
   {
     variants: {
       tone: {
-        default:
-          'bg-info-wash dark:bg-info-wash/20 border border-info-border/40 dark:border-info-border/9 text-info',
-        success:
-          'bg-success-wash dark:bg-success-wash/20 border border-success-border/40 dark:border-success-border/9 text-success',
-        danger:
-          'bg-danger-wash dark:bg-danger-wash/20 border border-danger-border/40 dark:border-danger-border/9 text-danger',
+        default: 'bg-accent-soft text-accent-soft-foreground',
+        success: 'bg-success-soft text-success-soft-foreground',
+        danger: 'bg-danger-soft text-danger-soft-foreground',
       },
     },
     defaultVariants: {
@@ -86,8 +73,9 @@ export const ActionPopoverActionsTheme = cva(
   'flex shrink-0 items-center gap-1',
 );
 
+// HeroUI close button, sized to sit in the popover header.
 export const ActionPopoverCloseTheme = cva(
-  'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-hover hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/30 cursor-pointer',
+  `${closeButtonVariants()} h-7 w-7 cursor-pointer`,
 );
 
 export const ActionPopoverBodyTheme = cva('', {
@@ -104,7 +92,7 @@ export const ActionPopoverBodyTheme = cva('', {
 
 export const ActionPopoverFooterTheme = cva('mt-4 flex items-center gap-2');
 
-export const ActionPopoverArrowTheme = cva('fill-current text-card');
+export const ActionPopoverArrowTheme = cva('fill-current text-popover');
 
 export type ActionPopoverTone = NonNullable<
   VariantProps<typeof ActionPopoverContentTheme>['tone']

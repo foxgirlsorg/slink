@@ -12,8 +12,8 @@ export const shareAttributeChips = tv({
   },
   variants: {
     tone: {
-      muted: { chip: 'bg-muted/30 text-foreground-muted' },
-      accent: { chip: 'bg-accent-solid/10 text-accent-text' },
+      muted: { chip: 'bg-surface-secondary text-foreground-muted' },
+      accent: { chip: 'bg-accent-soft text-accent-soft-foreground' },
     },
     mono: {
       true: { value: 'font-mono', text: 'font-mono' },

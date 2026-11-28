@@ -6,12 +6,14 @@
   import { cn } from '@slink/utils/ui';
 
   const overlayCheckboxVariants = cva(
-    'flex items-center justify-center rounded-full border-2 shadow-md transition-all duration-150',
+    'flex shrink-0 items-center justify-center rounded-sm border-2 shadow-sm transition-colors duration-150',
     {
       variants: {
+        // HeroUI checkbox control: solid fill when checked, bordered surface
+        // when not. The unchecked fill is opaque so the box stays readable on any image.
         selected: {
           true: 'bg-primary-solid border-primary-solid',
-          false: 'bg-card/90 border-card dark:border-border',
+          false: 'bg-card border-border-strong hover:border-primary-solid',
         },
         size: {
           sm: 'w-5 h-5',

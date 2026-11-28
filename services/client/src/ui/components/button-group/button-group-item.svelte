@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Tooltip } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
   import type { Snippet } from 'svelte';
 
   import type { HTMLButtonAttributes } from 'svelte/elements';
@@ -35,21 +36,16 @@
 </script>
 
 {#if tooltip && !disableTooltip}
-  <Tooltip
-    side="bottom"
-    sideOffset={8}
-    withArrow={false}
-    triggerProps={{ class: 'flex' }}
-  >
-    {#snippet trigger()}
+  <Tooltip side="bottom" sideOffset={8} withArrow={false}>
+    {#snippet triggerChild({ props })}
       <button
         bind:this={ref}
+        {...mergeProps(props, restProps)}
         type="button"
         class={cn(
           buttonGroupItemVariants({ variant, size, active }),
           customClass,
         )}
-        {...restProps}
       >
         {@render children?.()}
       </button>

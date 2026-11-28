@@ -48,23 +48,18 @@
 <Sidebar.Root bind:ref {collapsible} {...restProps}>
   <Sidebar.Header>
     <div
-      class="flex items-center gap-2 px-2 py-3 relative group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-1"
+      class="flex min-w-0 items-center gap-2 px-2 py-3 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-1"
     >
-      <div
-        class="absolute inset-0 bg-gradient-to-r from-transparent via-sidebar-hover/5 to-transparent rounded-lg"
-      ></div>
       <a
         href="/"
-        class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-sidebar-hover/30 via-sidebar-hover/40 to-sidebar-hover/20 border border-sidebar-border/60 flex items-center justify-center hover:border-sidebar-border/80 transition-all duration-300 hover:scale-105 group dark:from-sidebar-primary/15 dark:via-sidebar-hover/20 dark:to-sidebar-primary/10 dark:border-sidebar-border/40 dark:hover:border-sidebar-border/60"
+        class="group flex size-8 shrink-0 items-center justify-center transition-transform duration-200 hover:scale-105"
       >
-        <BrandLogo
-          class="size-5 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-110"
-        />
+        <BrandLogo class="size-6 object-contain" />
       </a>
       <a
         href="/"
-        class="relative font-semibold text-on-sidebar/90 tracking-tight group-data-[collapsible=icon]:hidden hover:text-on-sidebar transition-colors"
-        >{customization.siteName}</a
+        class="min-w-0 truncate font-semibold tracking-tight text-foreground transition-colors hover:text-foreground-soft group-data-[collapsible=icon]:hidden"
+        title={customization.siteName}>{customization.siteName}</a
       >
     </div>
   </Sidebar.Header>

@@ -121,12 +121,12 @@
     ontouchend={handleTouchEnd}
   >
     <Button
-      variant="glass-dark"
+      variant="secondary"
       size="icon"
       rounded="full"
       motion="subtle"
       onclick={handleClose}
-      class="absolute top-4 right-4 z-10"
+      class="absolute top-4 right-4 z-10 shadow-surface"
       aria-label="Close viewer"
     >
       <Icon icon="heroicons:x-mark" class="w-5 h-5" />

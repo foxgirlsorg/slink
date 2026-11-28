@@ -1,35 +1,39 @@
+import { toggleButtonVariants } from '@heroui/styles/components/toggle-button';
+import { toggleButtonGroupVariants } from '@heroui/styles/components/toggle-button-group';
 import { cva } from 'class-variance-authority';
 
-export const toggleGroupTheme = cva(
-  'inline-flex items-center bg-gradient-to-br from-muted-soft to-muted/50 border border-border',
-  {
-    variants: {
-      size: {
-        sm: 'p-0.5',
-        md: 'p-0.5',
-        lg: 'p-1',
-      },
-      orientation: {
-        horizontal: 'flex-row',
-        vertical: 'flex-col',
-      },
-      rounded: {
-        none: 'rounded-none',
-        sm: 'rounded-sm',
-        md: 'rounded-md',
-        lg: 'rounded-lg',
-        xl: 'rounded-xl',
-        full: 'rounded-full',
-      },
+// Root: HeroUI toggle button group. Selection is driven by `data-selected`
+// on each item, which the HeroUI toggle-button CSS keys on.
+export const toggleGroupTheme = cva('', {
+  variants: {
+    size: {
+      sm: '',
+      md: '',
+      lg: '',
     },
-    defaultVariants: {
-      size: 'md',
-      orientation: 'horizontal',
-      rounded: 'lg',
+    orientation: {
+      horizontal: toggleButtonGroupVariants({
+        orientation: 'horizontal',
+      }).base(),
+      vertical: toggleButtonGroupVariants({ orientation: 'vertical' }).base(),
+    },
+    rounded: {
+      none: 'rounded-none',
+      sm: 'rounded-sm',
+      md: 'rounded-md',
+      lg: 'rounded-lg',
+      xl: 'rounded-xl',
+      full: 'rounded-full',
     },
   },
-);
+  defaultVariants: {
+    size: 'md',
+    orientation: 'horizontal',
+    rounded: 'lg',
+  },
+});
 
+// Clips the attached items to the group radius.
 export const toggleGroupInnerTheme = cva('flex overflow-hidden', {
   variants: {
     orientation: {
@@ -51,39 +55,36 @@ export const toggleGroupInnerTheme = cva('flex overflow-hidden', {
   },
 });
 
-export const toggleGroupItemTheme = cva(
-  'flex items-center justify-center text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        active: 'bg-muted text-foreground',
-        inactive:
-          'text-foreground-muted hover:text-foreground-soft hover:bg-hover',
-      },
-      size: {
-        sm: 'px-2 py-0.5 text-xs',
-        md: 'px-2.5 py-1 text-xs',
-        lg: 'px-3 py-1.5 text-sm',
-      },
-      orientation: {
-        horizontal: '',
-        vertical: '',
-      },
+export const toggleGroupItemTheme = cva('', {
+  variants: {
+    // Selected/unselected colors come from HeroUI via data-selected.
+    variant: {
+      active: '',
+      inactive: '',
     },
-    defaultVariants: {
-      variant: 'inactive',
-      size: 'md',
-      orientation: 'horizontal',
+    size: {
+      sm: toggleButtonVariants({ size: 'sm', variant: 'default' }),
+      md: toggleButtonVariants({ size: 'md', variant: 'default' }),
+      lg: toggleButtonVariants({ size: 'lg', variant: 'default' }),
+    },
+    orientation: {
+      horizontal: '',
+      vertical: 'w-full',
     },
   },
-);
+  defaultVariants: {
+    variant: 'inactive',
+    size: 'md',
+    orientation: 'horizontal',
+  },
+});
 
 export const toggleGroupIconTheme = cva('shrink-0', {
   variants: {
     size: {
-      sm: 'w-3 h-3',
-      md: 'w-3.5 h-3.5',
-      lg: 'w-4 h-4',
+      sm: '',
+      md: '',
+      lg: '',
     },
     hasLabel: {
       true: '',

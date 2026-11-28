@@ -27,11 +27,11 @@
   });
 
   const tableHeadVariants = tv({
-    base: 'first:pl-4 first:text-left last:pr-4 last:text-right bg-muted-soft text-foreground-muted text-xs font-medium uppercase tracking-wider',
+    base: 'whitespace-nowrap first:pl-4 first:text-left last:pr-4 last:text-right text-foreground-muted text-xs font-medium uppercase tracking-wider',
   });
 
   const tableCellVariants = tv({
-    base: 'first:pl-4 first:text-left last:pr-4 last:text-right text-foreground-soft',
+    base: 'whitespace-nowrap first:pl-4 first:text-left last:pr-4 last:text-right text-foreground-soft',
   });
 
   interface Props {
@@ -52,15 +52,13 @@
 </script>
 
 <div
-  class="flex-1 overflow-hidden rounded-xl border border-border/60 bg-card dark:bg-muted/30"
+  class="min-w-0 flex-1 overflow-hidden rounded-xl border border-border/60 bg-card"
 >
-  <div class="@container overflow-x-auto">
+  <div class="@container min-w-0 overflow-x-auto">
     <Table.Root>
       <Table.Header>
         {#each dataTable.getHeaderGroups() as headerGroup (headerGroup.id)}
-          <Table.Row
-            class="border-border/60 hover:[&,&>svelte-css-wrapper]:[&>th,td]:bg-transparent"
-          >
+          <Table.Row class="border-border/60">
             {#each headerGroup.headers as header (header.id)}
               <Table.Head
                 class={tableHeadVariants({
@@ -84,7 +82,7 @@
           {#each dataTable.getRowModel().rows as row (row.id)}
             <Table.Row
               class={cn(
-                'group/row border-border/60 hover:[&,&>svelte-css-wrapper]:[&>th,td]:bg-muted-soft transition-colors duration-200',
+                'group/row border-border/60 transition-colors duration-200',
                 onRowClick && 'cursor-pointer',
                 rowClass?.(row.original),
               )}

@@ -1,15 +1,24 @@
+import { popoverVariants } from '@heroui/styles/components/popover';
 import { cva } from 'class-variance-authority';
 import type { VariantProps } from 'class-variance-authority';
 
+const heroPopover = popoverVariants();
+
+/**
+ * Hover card panel. HeroUI `popover` supplies the overlay surface, radius and
+ * shadow. Width is capped to the viewport so it never overflows a 320px phone.
+ */
 export const hoverCardVariants = cva(
-  'z-50 outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
+  [
+    heroPopover.base(),
+    'z-50 max-w-[calc(100vw-1.5rem)] break-words outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
+  ],
   {
     variants: {
       variant: {
-        default: 'bg-popover text-on-popover border border-border shadow-md',
-        dark: 'bg-surface-inverse text-on-surface-inverse border border-on-surface-inverse/10 shadow-xl',
-        glass:
-          'bg-card/80 text-foreground border border-border/30 shadow-lg backdrop-blur-md backdrop-saturate-150',
+        default: 'bg-overlay text-overlay-foreground',
+        dark: 'bg-foreground text-background',
+        glass: 'bg-overlay text-overlay-foreground',
       },
       size: {
         sm: 'p-3',
@@ -23,10 +32,10 @@ export const hoverCardVariants = cva(
       },
       width: {
         auto: 'w-auto',
-        sm: 'w-64',
-        md: 'w-72',
-        lg: 'w-80',
-        xl: 'w-96',
+        sm: 'w-64 max-w-[calc(100vw-1.5rem)]',
+        md: 'w-72 max-w-[calc(100vw-1.5rem)]',
+        lg: 'w-80 max-w-[calc(100vw-1.5rem)]',
+        xl: 'w-96 max-w-[calc(100vw-1.5rem)]',
       },
     },
     defaultVariants: {

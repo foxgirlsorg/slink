@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { skeletonVariants } from '@heroui/styles/components/skeleton';
+
   import { className } from '#lib/utils/ui/className.js';
 
   interface Props {
@@ -27,19 +29,17 @@
     full: 'rounded-full',
   };
 
-  const animationClasses = {
-    pulse: 'animate-pulse',
-    wave: 'animate-shimmer bg-gradient-to-r from-muted via-foreground-muted/30 to-muted bg-[length:200%_100%]',
-    none: '',
-  };
-
-  const baseClasses = 'bg-border dark:bg-border-strong';
+  // HeroUI skeleton animations: `wave` maps to the shimmer sweep.
+  const animationTypes = {
+    pulse: 'pulse',
+    wave: 'shimmer',
+    none: 'none',
+  } as const;
 
   const skeletonClasses = $derived(
     className(
-      baseClasses,
+      skeletonVariants({ animationType: animationTypes[animation] }),
       roundedClasses[rounded],
-      animationClasses[animation],
       customClass,
     ),
   );

@@ -1,6 +1,6 @@
 services:
   slink:
-    image: anirdev/slink:latest
+    image: ghcr.io/foxgirlsorg/slink:latest
     container_name: slink-demo
     restart: unless-stopped
     env_file:

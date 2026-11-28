@@ -80,7 +80,7 @@
     role="status"
   >
     <span class={iconVariants({ tone })} aria-hidden="true">
-      <Icon {icon} class="h-4 w-4" />
+      <Icon {icon} class="size-4 shrink-0" />
     </span>
     <div class="min-w-0 flex-1 text-left">
       <h3 class={titleVariants({ kind })}>{title}</h3>

@@ -12,7 +12,7 @@
 
 <Link
   href="/info/{item.id}"
-  class="text-sm font-medium text-foreground hover:text-accent transition-colors truncate max-w-[200px] inline-block"
+  class="block max-w-full truncate text-sm font-medium text-foreground transition-colors hover:text-primary"
   title={item.attributes.fileName}
 >
   {item.attributes.fileName}

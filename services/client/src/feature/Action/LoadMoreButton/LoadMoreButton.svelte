@@ -4,6 +4,8 @@
 
   import Icon from '@iconify/svelte';
 
+  import { cn } from '@slink/utils/ui/index.js';
+
   interface Props extends ButtonAttributes {
     visible?: boolean;
     text?: Snippet<[]>;
@@ -15,8 +17,13 @@
 </script>
 
 {#if visible}
-  <div class="flex justify-center">
-    <Button size="sm" variant="secondary" {...props}>
+  <div class="flex w-full justify-center">
+    <Button
+      size="sm"
+      variant="secondary"
+      {...props}
+      class={cn('max-w-full whitespace-nowrap', props.class)}
+    >
       {#if text}
         {@render text?.()}
       {:else}
@@ -27,7 +34,7 @@
         {#if icon}
           {@render icon?.()}
         {:else}
-          <Icon icon="teenyicons:refresh-solid" class="h-2 w-2" />
+          <Icon icon="teenyicons:refresh-solid" class="size-3.5 shrink-0" />
         {/if}
       {/snippet}
 
@@ -35,7 +42,10 @@
         {#if props.loadingIcon}
           {@render props.loadingIcon?.()}
         {:else}
-          <Icon icon="teenyicons:refresh-solid" class="h-2 w-2 animate-spin" />
+          <Icon
+            icon="teenyicons:refresh-solid"
+            class="size-3.5 shrink-0 animate-spin"
+          />
         {/if}
       {/snippet}
     </Button>

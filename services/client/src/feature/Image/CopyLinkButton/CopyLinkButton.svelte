@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Toolbar from '@slink/ui/components/toolbar';
+  import { buttonVariants } from '@heroui/styles/components/button';
   import { Tooltip, type TooltipVariant } from '@slink/ui/components/tooltip';
   import { mergeProps } from 'bits-ui';
 
@@ -33,14 +33,17 @@
   const isDisabled = $derived(formatCopy.copying || formatCopy.copied);
 
   const classes = $derived(copyLinkIconVariants({ variant }));
+
+  // HeroUI secondary, small, icon-only buttons. Both the copy and the format caret use it.
+  const buttonClass = buttonVariants({
+    variant: 'secondary',
+    size: 'sm',
+    isIconOnly: true,
+  });
 </script>
 
-<Toolbar.Group>
-  <SplitCopyControl
-    tone="dark"
-    caretDisabled={formatCopy.copying}
-    onCopy={formatCopy.copy}
-  >
+<div class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">
+  <SplitCopyControl caretDisabled={formatCopy.copying} onCopy={formatCopy.copy}>
     {#snippet main({ selectedFormat, select })}
       <Tooltip
         side="top"
@@ -49,12 +52,13 @@
         variant={tooltipVariant}
       >
         {#snippet triggerChild({ props })}
-          <Toolbar.Button
+          <button
             {...mergeProps(props, {
               onclick: () => select(selectedFormat),
             })}
-            class="group"
-            active={formatCopy.copied}
+            type="button"
+            class={[buttonClass, 'group', formatCopy.copied && 'text-success']}
+            data-active={formatCopy.copied ? '' : undefined}
             disabled={isDisabled}
             aria-label={formatCopy.copied ? 'Copied' : 'Copy link'}
             aria-live="polite"
@@ -64,20 +68,21 @@
             {:else}
               <Icon icon="ph:link" class={classes.icon()} />
             {/if}
-          </Toolbar.Button>
+          </button>
         {/snippet}
         {#if formatCopy.copied}Copied{:else}Copy link{/if}
       </Tooltip>
     {/snippet}
     {#snippet caret({ props })}
-      <Toolbar.Button
+      <button
         {...props}
-        class="w-[26px]"
+        type="button"
+        class={buttonClass}
         disabled={formatCopy.copying}
         aria-label="Copy link format"
       >
         <Icon icon="ph:caret-down" class={classes.caretIcon()} />
-      </Toolbar.Button>
+      </button>
     {/snippet}
   </SplitCopyControl>
-</Toolbar.Group>
+</div>

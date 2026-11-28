@@ -1,0 +1,14 @@
+/* devdark — https://github.com/devdarktheme (dark theme with red accent) */
+@layer presets {
+  [data-theme='devdark'] {
+    --color-danger: #c53434;
+    --color-warning: #e6b35c;
+    --color-success: #58a878;
+
+    --color-background: light-dark(#fafafa, #161616);
+    --color-foreground: light-dark(#161616, #e8e8e8);
+    --color-accent: light-dark(#5b6067, #a6acb2);
+    --color-info: light-dark(#5b6067, #a6acb2);
+    --color-primary: light-dark(#c53434, #de6161);
+  }
+}

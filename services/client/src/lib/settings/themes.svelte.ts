@@ -15,6 +15,7 @@ const builtInLabels: Record<string, () => string> = {
   [Theme.TOKYO_NIGHT]: () => 'Tokyo Night',
   [Theme.EVERFOREST]: () => 'Everforest',
   [Theme.MONOCHROME]: () => 'Monochrome',
+  [Theme.DEVDARK]: () => 'Dev Dark',
 };
 
 export const builtInThemeLabel = (id: string): string =>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { menuItemVariants } from '@heroui/styles/components/menu-item';
   import type { Snippet } from 'svelte';
 
   import type { HTMLAnchorAttributes } from 'svelte/elements';
@@ -21,10 +22,12 @@
 
   const mergedProps = $derived({
     class: cn(
-      'text-on-sidebar/80 ring-sidebar-ring outline-hidden flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-r-md pl-3 pr-2 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent/20 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
-      'border-l-2 border-sidebar-border',
-      'hover:text-on-sidebar hover:border-accent/60',
-      'data-[active=true]:border-accent data-[active=true]:text-accent-text data-[active=true]:font-medium',
+      // HeroUI menu-item base (hover, pressed, focus and disabled states),
+      // with the sidebar's indented row layout and the HeroUI soft active fill.
+      menuItemVariants().item(),
+      'text-foreground-muted ring-sidebar-ring outline-hidden flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-md pl-3 pr-2 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:min-w-0 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
+      'hover:text-foreground',
+      'data-[active=true]:bg-accent-soft data-[active=true]:text-accent-soft-foreground data-[active=true]:font-medium',
       size === 'sm' && 'text-xs',
       size === 'md' && 'text-sm',
       'group-data-[collapsible=icon]:hidden',
@@ -34,6 +37,7 @@
     'data-sidebar': 'menu-sub-button',
     'data-size': size,
     'data-active': isActive,
+    'data-selected': isActive ? 'true' : undefined,
     ...restProps,
   });
 </script>

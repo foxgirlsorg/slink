@@ -31,7 +31,7 @@ export class CommentSection extends BasePage {
 
   row(content: string) {
     return this.root
-      .locator('[data-slot="scroll-area-viewport"] div.gap-3.p-2')
+      .locator('[data-slot="scroll-area-viewport"] [data-slot="comment"]')
       .filter({ hasText: content });
   }
 

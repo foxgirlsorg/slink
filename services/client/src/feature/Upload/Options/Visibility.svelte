@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { chipVariants } from '@heroui/styles/components/chip';
   import { Button } from '@slink/ui/components/button';
   import * as HoverCard from '@slink/ui/components/hover-card';
   import { cva } from 'class-variance-authority';
@@ -19,12 +20,18 @@
 
   const preference = createVisibilityPreferenceState(visibility);
 
+  const currentChip = chipVariants({
+    color: 'success',
+    variant: 'soft',
+    size: 'sm',
+  }).base();
+
   const visibilityRow = cva(
     'flex items-start gap-3 rounded-lg p-2.5 transition-colors',
     {
       variants: {
         active: {
-          true: 'bg-muted/70',
+          true: 'bg-surface-secondary',
           false: '',
         },
       },
@@ -35,7 +42,7 @@
 
 {#snippet currentBadge()}
   <span
-    class="inline-flex items-center px-1.5 py-px rounded-full text-[10px] font-semibold uppercase tracking-wider bg-success/15 text-success-text"
+    class="{currentChip} whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider"
   >
     Current
   </span>
@@ -44,10 +51,10 @@
 <HoverCard.Root openDelay={500} closeDelay={200}>
   <HoverCard.Trigger>
     <Button
-      variant="glass"
+      variant="outline"
       rounded="full"
       size="sm"
-      class="min-w-[6.5rem]"
+      class="min-w-[6.5rem] whitespace-nowrap"
       disabled={disabled || preference.isLoading}
       onclick={() => preference.toggle()}
     >
@@ -67,7 +74,7 @@
     </Button>
   </HoverCard.Trigger>
 
-  <HoverCard.Content variant="glass" width="md" rounded="xl" size="sm">
+  <HoverCard.Content variant="default" width="md" rounded="xl" size="sm">
     <div class="space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h4 class="text-sm font-semibold text-foreground">Image visibility</h4>
@@ -122,7 +129,7 @@
       </div>
 
       <div
-        class="flex items-center justify-between pt-2 border-t border-border/60"
+        class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border"
       >
         <span class="text-[11px] text-foreground-muted">
           Click the badge to switch

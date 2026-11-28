@@ -15,6 +15,7 @@ export enum Theme {
   TOKYO_NIGHT = 'tokyo-night',
   EVERFOREST = 'everforest',
   MONOCHROME = 'monochrome',
+  DEVDARK = 'devdark',
 }
 
 export enum Locale {

@@ -10,9 +10,8 @@ export const shareFormatMenuTheme = tv({
     tone: {
       default: {},
       dark: {
-        content:
-          'border-on-surface-inverse/10 bg-surface-inverse/95 text-on-surface-inverse/85 backdrop-blur-md',
-        item: 'text-on-surface-inverse/85 hover:bg-on-surface-inverse/10 hover:text-on-surface-inverse data-highlighted:bg-on-surface-inverse/10 data-highlighted:text-on-surface-inverse',
+        content: 'border-border bg-foreground text-background',
+        item: 'text-background hover:bg-background/10 data-highlighted:bg-background/10 data-highlighted:text-background',
       },
     },
   },

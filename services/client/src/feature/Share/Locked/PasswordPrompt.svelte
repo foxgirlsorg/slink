@@ -39,38 +39,30 @@
 
 <div
   data-slot="share-locked"
-  class="flex items-center justify-center min-h-[60vh] px-4"
+  class="flex flex-1 items-center justify-center px-4"
 >
   <div
-    class="flex flex-col items-center text-center w-full max-w-sm"
+    class="flex flex-col items-center text-center w-full max-w-sm min-w-0"
     in:fade={{ duration: 600, delay: 100 }}
   >
     <div
-      class="relative w-20 h-20 mb-8 rounded-3xl flex items-center justify-center border backdrop-blur-sm shadow-lg bg-gradient-to-br from-muted-soft to-muted/70 border-border/50 shadow-border/20 dark:shadow-surface-inverse/40"
+      class="flex items-center justify-center shrink-0 w-16 h-16 mb-6 rounded-2xl bg-accent-soft text-accent-soft-foreground"
       in:fly={{ y: -20, duration: 500, delay: 200 }}
     >
-      <div
-        class="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--color-sheen)_10%,transparent)_1px,transparent_1px)] bg-[length:12px_12px] rounded-3xl"
-      ></div>
-
-      <Icon
-        icon="ph:lock-key-duotone"
-        class="relative z-10 w-10 h-10 text-foreground-muted"
-      />
-
-      <div
-        class="absolute inset-0 rounded-3xl bg-gradient-to-br from-sheen/5 to-transparent dark:from-sheen/10"
-      ></div>
+      <Icon icon="ph:lock-key-duotone" class="w-8 h-8 shrink-0" />
     </div>
 
-    <div class="space-y-3 mb-8" in:fly={{ y: 20, duration: 500, delay: 300 }}>
+    <div
+      class="space-y-2 mb-6 min-w-0"
+      in:fly={{ y: 20, duration: 500, delay: 300 }}
+    >
       <h2
-        class="text-xl font-semibold bg-gradient-to-r bg-clip-text text-transparent from-foreground to-foreground-muted"
+        class="text-2xl font-semibold tracking-tight text-foreground [overflow-wrap:anywhere]"
       >
         This share is protected
       </h2>
       <p
-        class="text-base text-foreground-muted max-w-md mx-auto leading-relaxed"
+        class="text-sm text-foreground-muted max-w-md mx-auto leading-relaxed [overflow-wrap:anywhere]"
       >
         Enter the password below to unlock the shared content.
       </p>
@@ -102,9 +94,9 @@
       </Input>
 
       <Button
-        variant="cta"
+        variant="primary"
         size="lg"
-        class="w-full mt-2 group"
+        class="w-full mt-2 group whitespace-nowrap"
         type="submit"
         disabled={unlock.isDisabled}
         loading={unlock.isSubmitting}

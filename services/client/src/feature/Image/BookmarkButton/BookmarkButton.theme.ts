@@ -1,41 +1,36 @@
-import { cva } from 'class-variance-authority';
+import { buttonVariants } from '@heroui/styles/components/button';
 import { tv } from 'tailwind-variants';
 
-export const bookmarkButtonTheme = cva(
-  'group/bookmark relative inline-flex items-center select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/85',
-  {
-    variants: {
-      size: {
-        sm: 'gap-1',
-        md: 'gap-1.5',
-        lg: 'gap-2',
-      },
-      variant: {
-        default: '',
-        subtle:
-          'rounded-md px-2 py-1 hover:bg-accent-wash/50 dark:hover:bg-accent-wash/10',
-        overlay: '',
-        toolbar: '',
-      },
-      active: {
-        true: '',
-        false: '',
-      },
-      loading: {
-        true: 'pointer-events-none opacity-70',
-        false: 'cursor-pointer',
-      },
-    },
-    defaultVariants: {
-      size: 'md',
-      variant: 'default',
-      active: false,
-      loading: false,
-    },
-  },
-);
+export type BookmarkButtonSize = 'sm' | 'md' | 'lg';
+export type BookmarkButtonVariant =
+  'default' | 'subtle' | 'overlay' | 'toolbar';
 
-export const bookmarkTriggerTheme = cva('group/bookmark', {
+interface BookmarkButtonThemeProps {
+  size?: BookmarkButtonSize;
+  variant?: BookmarkButtonVariant;
+  active?: boolean;
+  loading?: boolean;
+}
+
+// Default and subtle bookmarks are HeroUI ghost buttons. Overlay bookmarks sit
+// on image cards, so they use light text over the scrim. The toolbar variant is
+// rendered by the shared Toolbar.Button (see bookmarkTriggerTheme).
+export const bookmarkButtonTheme = ({
+  size = 'md',
+  variant = 'default',
+  loading = false,
+}: BookmarkButtonThemeProps = {}): string =>
+  [
+    buttonVariants({ variant: 'ghost', size }),
+    variant === 'overlay' && 'text-on-surface-inverse hover:bg-scrim/70',
+    'group/bookmark select-none gap-1.5',
+    loading ? 'pointer-events-none opacity-70' : 'cursor-pointer',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+export const bookmarkTriggerTheme = tv({
+  base: 'group/bookmark',
   variants: {
     size: {
       sm: 'gap-1',
@@ -56,12 +51,12 @@ export const bookmarkTriggerTheme = cva('group/bookmark', {
 });
 
 export const bookmarkIconTheme = tv({
-  base: 'transition-all duration-200',
+  base: 'shrink-0 transition-transform duration-200 group-hover/bookmark:scale-110',
   variants: {
     size: {
-      sm: 'w-4 h-4',
-      md: 'w-5 h-5',
-      lg: 'w-6 h-6',
+      sm: 'h-4 w-4',
+      md: 'h-5 w-5',
+      lg: 'h-6 w-6',
     },
     variant: {
       default: '',
@@ -80,49 +75,25 @@ export const bookmarkIconTheme = tv({
   },
   compoundVariants: [
     {
-      variant: 'default',
-      loading: false,
-      class: 'group-hover/bookmark:scale-110',
-    },
-    {
-      variant: 'subtle',
-      loading: false,
-      class: 'group-hover/bookmark:scale-110',
-    },
-    {
-      variant: 'overlay',
-      loading: false,
-      class: 'group-hover/bookmark:scale-110',
-    },
-    {
-      variant: 'default',
+      variant: ['default', 'subtle'],
       active: true,
-      class: 'text-accent',
+      class: 'text-primary',
     },
     {
-      variant: 'default',
+      variant: ['default', 'subtle'],
       active: false,
-      class: 'text-foreground-subtle group-hover/bookmark:text-accent',
-    },
-    {
-      variant: 'subtle',
-      active: true,
-      class: 'text-accent',
-    },
-    {
-      variant: 'subtle',
-      active: false,
-      class: 'text-foreground-subtle group-hover/bookmark:text-accent',
+      class: 'text-foreground-muted group-hover/bookmark:text-primary',
     },
     {
       variant: 'overlay',
       active: true,
-      class: 'text-on-surface-inverse drop-shadow-sm',
+      class: 'text-on-surface-inverse',
     },
     {
       variant: 'overlay',
       active: false,
-      class: 'text-on-surface-inverse/80 group-hover/bookmark:text-accent',
+      class:
+        'text-on-surface-inverse/80 group-hover/bookmark:text-on-surface-inverse',
     },
   ],
   defaultVariants: {
@@ -133,66 +104,50 @@ export const bookmarkIconTheme = tv({
   },
 });
 
-export const bookmarkCountTheme = cva(
-  'font-medium tabular-nums leading-none transition-colors duration-200',
-  {
-    variants: {
-      size: {
-        sm: 'text-xs',
-        md: 'text-sm',
-        lg: 'text-sm',
-      },
-      variant: {
-        default: '',
-        subtle: '',
-        overlay: '',
-        toolbar: '',
-      },
-      active: {
-        true: '',
-        false: '',
-      },
+export const bookmarkCountTheme = tv({
+  base: 'font-medium tabular-nums leading-none transition-colors duration-200',
+  variants: {
+    size: {
+      sm: 'text-xs',
+      md: 'text-sm',
+      lg: 'text-sm',
     },
-    compoundVariants: [
-      {
-        variant: 'default',
-        active: true,
-        class: 'text-accent',
-      },
-      {
-        variant: 'default',
-        active: false,
-        class: 'text-foreground-muted',
-      },
-      {
-        variant: 'subtle',
-        active: true,
-        class: 'text-accent',
-      },
-      {
-        variant: 'subtle',
-        active: false,
-        class: 'text-foreground-muted',
-      },
-      {
-        variant: 'overlay',
-        active: true,
-        class: 'text-on-surface-inverse drop-shadow-sm',
-      },
-      {
-        variant: 'overlay',
-        active: false,
-        class: 'text-on-surface-inverse/80',
-      },
-    ],
-    defaultVariants: {
-      size: 'md',
-      variant: 'default',
-      active: false,
+    variant: {
+      default: '',
+      subtle: '',
+      overlay: '',
+      toolbar: '',
+    },
+    active: {
+      true: '',
+      false: '',
     },
   },
-);
-
-export type BookmarkButtonSize = 'sm' | 'md' | 'lg';
-export type BookmarkButtonVariant =
-  'default' | 'subtle' | 'overlay' | 'toolbar';
+  compoundVariants: [
+    {
+      variant: ['default', 'subtle'],
+      active: true,
+      class: 'text-primary',
+    },
+    {
+      variant: ['default', 'subtle'],
+      active: false,
+      class: 'text-foreground-muted',
+    },
+    {
+      variant: 'overlay',
+      active: true,
+      class: 'text-on-surface-inverse',
+    },
+    {
+      variant: 'overlay',
+      active: false,
+      class: 'text-on-surface-inverse/80',
+    },
+  ],
+  defaultVariants: {
+    size: 'md',
+    variant: 'default',
+    active: false,
+  },
+});

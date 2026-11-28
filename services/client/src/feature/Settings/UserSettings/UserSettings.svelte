@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { alertVariants } from '@heroui/styles/components/alert';
   import { SettingItem, SettingsPane } from '@slink/feature/Settings';
-  import { Notice } from '@slink/feature/Text';
   import { Select } from '@slink/ui/components';
   import { NumberInput } from '@slink/ui/components/input';
   import { Switch } from '@slink/ui/components/switch';
+
+  import Icon from '@iconify/svelte';
 
   import type { SettingCategory } from '@slink/lib/settings/Type/GlobalSettings';
   import type { UserSettings as UserSettingsType } from '@slink/lib/settings/Type/UserSettings';
@@ -56,9 +58,17 @@
 
       {#snippet footer()}
         {#if errors['localAuthEnabled']}
-          <Notice variant="error" appearance="subtle" size="sm" class="px-4">
-            {errors['localAuthEnabled']}
-          </Notice>
+          <div
+            role="alert"
+            class="{alertVariants({
+              status: 'danger',
+            }).base()} flex items-start gap-2 rounded-xl text-xs shadow-none"
+          >
+            <Icon icon="lucide:circle-alert" class="mt-0.5 size-4 shrink-0" />
+            <span class="min-w-0 [overflow-wrap:anywhere]">
+              {errors['localAuthEnabled']}
+            </span>
+          </div>
         {/if}
       {/snippet}
     </SettingItem>

@@ -1,4 +1,6 @@
 <script lang="ts" module>
+  import { buttonVariants as heroButtonVariants } from '@heroui/styles/components/button';
+  import { buttonGroupVariants as heroButtonGroupVariants } from '@heroui/styles/components/button-group';
   import type { Snippet } from 'svelte';
   import { type VariantProps, tv } from 'tailwind-variants';
 
@@ -7,12 +9,11 @@
   import { type WithElementRef } from '@slink/utils/ui/index.js';
 
   export const buttonGroupVariants = tv({
-    base: 'inline-flex items-center',
+    base: heroButtonGroupVariants({ orientation: 'horizontal' }).base(),
     variants: {
       variant: {
         default: 'bg-card border border-border',
-        glass:
-          'bg-card/90 dark:bg-muted/90 backdrop-blur shadow-[inset_0_0_0_1px_var(--color-border)]',
+        glass: 'bg-card border border-border',
         ghost: 'bg-transparent',
         solid: 'bg-muted',
       },
@@ -44,7 +45,7 @@
       },
     },
     defaultVariants: {
-      variant: 'glass',
+      variant: 'default',
       rounded: 'lg',
       size: 'md',
       gap: 'none',
@@ -52,21 +53,18 @@
     },
   });
 
+  // Items are HeroUI buttons (`.button`), so the group's edge-radius and
+  // focus rules from @heroui/styles apply to them.
   export const buttonGroupItemVariants = tv({
-    base: 'relative flex items-center justify-center rounded-md transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:z-10 disabled:pointer-events-none disabled:opacity-50',
+    base: 'whitespace-nowrap',
     variants: {
       variant: {
-        default:
-          'text-foreground-muted hover:text-foreground hover:bg-hover-strong',
-        primary:
-          'bg-primary-solid/80 text-on-primary-solid hover:bg-primary-solid/90 active:bg-primary-solid',
-        'primary-outline':
-          'border border-info text-info-text hover:bg-primary-solid/90 hover:text-on-primary-solid active:bg-primary-solid',
-        secondary: 'text-foreground-soft hover:bg-hover-strong',
-        ghost:
-          'text-foreground-muted hover:text-foreground hover:bg-hover-strong/80',
-        destructive:
-          'text-foreground-muted hover:text-danger-text hover:bg-danger-wash dark:hover:bg-danger-wash/20',
+        default: `${heroButtonVariants({ variant: 'ghost' })} text-foreground-muted hover:text-foreground`,
+        primary: heroButtonVariants({ variant: 'primary' }),
+        'primary-outline': `${heroButtonVariants({ variant: 'outline' })} border-info text-info-text hover:bg-info-wash`,
+        secondary: heroButtonVariants({ variant: 'tertiary' }),
+        ghost: heroButtonVariants({ variant: 'ghost' }),
+        destructive: `${heroButtonVariants({ variant: 'ghost' })} text-foreground-muted hover:text-danger-text hover:bg-danger-wash`,
       },
       size: {
         sm: 'h-7 min-w-7 px-2 text-xs',
@@ -120,7 +118,7 @@
 
   let {
     class: customClass,
-    variant = 'glass',
+    variant = 'default',
     size = 'md',
     rounded = 'lg',
     gap = 'none',

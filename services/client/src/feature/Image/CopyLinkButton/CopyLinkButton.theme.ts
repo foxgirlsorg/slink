@@ -1,18 +1,18 @@
 import { tv } from 'tailwind-variants';
 import type { VariantProps } from 'tailwind-variants';
 
+// Button chrome comes from HeroUI's buttonVariants (see CopyLinkButton.svelte).
+// These slots only size the icons and add the overlay hover motion.
 export const copyLinkIconVariants = tv({
   slots: {
-    icon: 'transition-all duration-200',
-    caretIcon: 'h-3 w-3',
+    icon: 'size-4 shrink-0 transition-transform duration-200',
+    caretIcon: 'size-3 shrink-0',
   },
   variants: {
     variant: {
-      toolbar: {
-        icon: 'h-4 w-4',
-      },
+      toolbar: {},
       overlay: {
-        icon: 'h-4 w-4 group-hover:scale-110',
+        icon: 'group-hover:scale-110',
       },
     },
   },

@@ -46,33 +46,27 @@
 </script>
 
 <SettingsSection {title} {description}>
-  {#snippet body(cards: Snippet)}
+  {#snippet body(content: Snippet)}
     <form method="POST" onsubmit={handleSubmit}>
-      {@render cards()}
-
-      <div class="flex items-center justify-end gap-3 pt-4">
-        {#if loading}
-          <div class="flex items-center gap-2 text-sm text-foreground-muted">
-            <Loader variant="minimal" size="xs" />
-            <span>Saving...</span>
-          </div>
-        {/if}
-
-        {#if actions}
-          {@render actions?.()}
-        {/if}
-
-        <Button
-          type="submit"
-          variant="soft-blue"
-          rounded="full"
-          size="sm"
-          disabled={loading}
-        >
-          Save Changes
-        </Button>
-      </div>
+      {@render content()}
     </form>
+  {/snippet}
+
+  {#snippet footer()}
+    {#if loading}
+      <div class="flex items-center gap-2 text-sm text-foreground-muted">
+        <Loader variant="minimal" size="xs" />
+        <span>Saving...</span>
+      </div>
+    {/if}
+
+    {#if actions}
+      {@render actions?.()}
+    {/if}
+
+    <Button type="submit" variant="primary" size="md" disabled={loading}>
+      Save Changes
+    </Button>
   {/snippet}
 
   {@render children?.(settingsPage.errors)}

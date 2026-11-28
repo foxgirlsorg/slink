@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { customization } from '@slink/lib/settings';
   import {
     AutoRedirectSettings,
     SettingsPageLayout,
@@ -16,6 +15,7 @@
   import { goto } from '$app/navigation';
   import Icon from '@iconify/svelte';
 
+  import { customization } from '@slink/lib/settings';
   import { useSettingsPage } from '@slink/lib/state/SettingsPage.svelte';
 
   import type { PageData } from './$types';

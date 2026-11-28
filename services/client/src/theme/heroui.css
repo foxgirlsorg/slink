@@ -1,0 +1,351 @@
+/*
+ * HeroUI v3 bridge (@heroui/styles).
+ *
+ * HeroUI's component CSS reads plain CSS variables (--accent, --surface, --field-background, ...)
+ * and Tailwind utilities generated from its own @theme names (bg-surface, text-muted, ...).
+ * This file points those plain variables at the app contract in core/ and presets/, so HeroUI
+ * components follow the active theme, --radius and the light/dark mode without any extra class.
+ *
+ * Name conflicts (the app keeps these, HeroUI components get the app value):
+ *   --color-background, --color-foreground, --color-accent, --color-muted, --color-border,
+ *   --color-overlay, --color-success, --color-warning, --color-danger, --radius-*, --shadow-overlay
+ * HeroUI's `accent` is its brand color, so the plain --accent variable maps to --color-primary.
+ * See HEROUI_GUIDE.md at the client root for the rules.
+ *
+ * Import order matters: src/app.css imports `@heroui/styles/themes/shared/theme.css` BEFORE
+ * ./theme/index.css, so the app's @theme registrations win on the names above.
+ *
+ * Dark mode needs no class here. Every value is built with light-dark() from the app tokens,
+ * which follow the element's color-scheme (set by .dark, .system and .light on <html>).
+ */
+
+@import '@heroui/styles/base/base.css' layer(base);
+@import '@heroui/styles/components/index.css' layer(components);
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/variants';
+
+@layer base {
+  :root,
+  :host {
+    /* Non-color tokens HeroUI expects (its default theme file is intentionally not imported) */
+    --border-width: 1px;
+    --field-border-width: var(--border-width);
+    --disabled-opacity: 0.5;
+    --ring-offset-width: 2px;
+    --cursor-interactive: pointer;
+    --cursor-disabled: not-allowed;
+    --skeleton-animation: shimmer;
+    --tooltip-delay: 1500ms;
+    --tooltip-close-delay: 500ms;
+
+    /* Base */
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --muted: var(--color-foreground-muted);
+    --background-secondary: var(--color-muted-soft);
+    --background-tertiary: var(--color-muted);
+    --background-inverse: var(--color-surface-inverse);
+
+    /* Surfaces: cards and non-floating containers, and floating overlays (menus, popovers, modals) */
+    --surface: var(--color-card);
+    --surface-foreground: var(--color-foreground);
+    --surface-secondary: var(--color-muted-soft);
+    --surface-secondary-foreground: var(--color-foreground);
+    --surface-tertiary: var(--color-muted);
+    --surface-tertiary-foreground: var(--color-foreground);
+    --surface-hover: color-mix(
+      in oklab,
+      var(--surface) 92%,
+      var(--surface-foreground) 8%
+    );
+    --surface-shadow: var(--shadow-raised, none);
+    --overlay: var(--color-popover);
+    --overlay-foreground: var(--color-on-popover);
+    --overlay-shadow: var(--shadow-overlay, none);
+    --segment: var(--color-card);
+    --segment-foreground: var(--color-foreground);
+    --backdrop: color-mix(in oklab, var(--color-scrim) 50%, transparent);
+
+    /* Brand: HeroUI "accent" is the app primary color */
+    --accent: var(--color-primary);
+    --accent-foreground: var(--color-on-primary);
+    --accent-hover: color-mix(
+      in oklab,
+      var(--accent) 90%,
+      var(--accent-foreground) 10%
+    );
+    --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
+    --accent-soft-foreground: var(--color-primary-text);
+    --accent-soft-hover: color-mix(in oklab, var(--accent) 20%, transparent);
+
+    /* Neutral control fill (secondary buttons, ghost hover, chips) */
+    --default: var(--color-muted);
+    --default-foreground: var(--color-foreground);
+    --default-hover: color-mix(
+      in oklab,
+      var(--default) 92%,
+      var(--default-foreground) 8%
+    );
+    --default-soft: color-mix(in oklab, var(--default) 50%, transparent);
+    --default-soft-foreground: var(--default-foreground);
+    --default-soft-hover: color-mix(in oklab, var(--default) 60%, transparent);
+
+    /* Status */
+    --success: var(--color-success);
+    --success-foreground: var(--color-on-success);
+    --success-hover: color-mix(
+      in oklab,
+      var(--success) 90%,
+      var(--success-foreground) 10%
+    );
+    --success-soft: color-mix(in oklab, var(--success) 15%, transparent);
+    --success-soft-foreground: var(--color-success-text);
+    --success-soft-hover: color-mix(in oklab, var(--success) 20%, transparent);
+
+    --warning: var(--color-warning);
+    --warning-foreground: var(--color-on-warning);
+    --warning-hover: color-mix(
+      in oklab,
+      var(--warning) 90%,
+      var(--warning-foreground) 10%
+    );
+    --warning-soft: color-mix(in oklab, var(--warning) 15%, transparent);
+    --warning-soft-foreground: var(--color-warning-text);
+    --warning-soft-hover: color-mix(in oklab, var(--warning) 20%, transparent);
+
+    --danger: var(--color-danger);
+    --danger-foreground: var(--color-on-danger);
+    --danger-hover: color-mix(
+      in oklab,
+      var(--danger) 90%,
+      var(--danger-foreground) 10%
+    );
+    --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
+    --danger-soft-foreground: var(--color-danger-text);
+    --danger-soft-hover: color-mix(in oklab, var(--danger) 20%, transparent);
+
+    /* Borders, separators, focus, links */
+    --border: var(--color-border);
+    --border-secondary: color-mix(
+      in oklab,
+      var(--color-background) 80%,
+      var(--color-foreground) 20%
+    );
+    --border-tertiary: color-mix(
+      in oklab,
+      var(--color-background) 70%,
+      var(--color-foreground) 30%
+    );
+    --separator: var(--color-border);
+    --separator-secondary: var(--border-secondary);
+    --separator-tertiary: var(--border-tertiary);
+    --focus: var(--color-ring);
+    --link: var(--color-primary-text);
+
+    /* Form fields (inputs, textareas, selects): filled, like the app's --color-input */
+    --field-background: var(--color-input);
+    --field-foreground: var(--color-foreground);
+    --field-placeholder: var(--color-foreground-muted);
+    --field-border: var(--border);
+    --field-border-hover: color-mix(
+      in oklab,
+      var(--field-border) 88%,
+      var(--field-foreground) 10%
+    );
+    --field-border-focus: var(--focus);
+    --field-hover: color-mix(
+      in oklab,
+      var(--field-background) 92%,
+      var(--field-foreground) 8%
+    );
+    --field-focus: var(--field-background);
+    --field-shadow: none;
+
+    /* Scrollbars (used by the scrollbar utilities) */
+    --scrollbar-thumb: color-mix(
+      in oklch,
+      var(--color-foreground) 15%,
+      transparent
+    );
+    --scrollbar-track: transparent;
+    --scrollbar-gutter: auto;
+    --scrollbar-width: thin;
+    --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    --scrollbar: var(--scrollbar-thumb);
+
+    /* Component-level colors referenced by HeroUI CSS */
+    --color-field-border-invalid: var(--color-danger);
+    --color-area-background: var(--color-card);
+    --color-area-thumb-color: #fff;
+    --color-swatch-current: var(--color-foreground);
+  }
+}
+
+/*
+ * HeroUI utilities that share a name with an app token. HeroUI compiles `text-muted`, `bg-muted`,
+ * `decoration-muted`, `bg-accent` and `text-accent` to the app values (--color-muted, --color-accent),
+ * which mean surface tones in the app. These rules restore the HeroUI meaning on the same element only,
+ * so app utilities elsewhere are unaffected. Generated from the HeroUI component CSS @apply lines;
+ * regenerate when @heroui/styles is upgraded.
+ */
+@layer components {
+  .accordion__body-inner {
+    color: var(--muted);
+  }
+  .accordion__indicator {
+    color: var(--muted);
+  }
+  .alert-dialog__body {
+    color: var(--muted);
+  }
+  .alert__description {
+    color: var(--muted);
+  }
+  .autocomplete__clear-button {
+    color: var(--muted);
+  }
+  .breadcrumbs .breadcrumbs__link {
+    color: var(--muted);
+  }
+  .breadcrumbs .breadcrumbs__separator {
+    color: var(--muted);
+  }
+  .calendar-year-picker__year-cell[aria-selected='true'] {
+    background-color: var(--accent);
+  }
+  .calendar__header-cell {
+    color: var(--muted);
+  }
+  .calendar__cell[data-selected='true'] {
+    background-color: var(--accent);
+  }
+  .calendar__cell[data-outside-month='true'] {
+    color: var(--muted);
+  }
+  .calendar__cell-indicator {
+    background-color: var(--muted);
+  }
+  .card__description {
+    color: var(--muted);
+  }
+  .checkbox > [data-slot='field-error'] {
+    color: var(--muted);
+  }
+  .checkbox__control::before {
+    background-color: var(--accent);
+  }
+  .checkbox--secondary[data-indeterminate='true'] .checkbox__control::before {
+    background-color: var(--accent);
+  }
+  .close-button--default {
+    color: var(--muted);
+  }
+  .date-input-group__segment[data-type='literal'] {
+    color: var(--muted);
+  }
+  .description {
+    color: var(--muted);
+  }
+  .drawer__body {
+    color: var(--muted);
+  }
+  .empty-state {
+    color: var(--muted);
+  }
+  .radio > [data-slot='field-error'] {
+    color: var(--muted);
+  }
+  .header {
+    color: var(--muted);
+  }
+  .kbd {
+    color: var(--muted);
+  }
+  .link[data-hovered='true'] {
+    text-decoration-color: var(--muted);
+  }
+  .link[data-pressed='true'] {
+    text-decoration-color: var(--muted);
+  }
+  .menu-item__indicator {
+    color: var(--muted);
+  }
+  .menu-item__indicator--submenu {
+    color: var(--muted);
+  }
+  .modal__body {
+    color: var(--muted);
+  }
+  .pagination__summary {
+    color: var(--muted);
+  }
+  .pagination__ellipsis {
+    color: var(--muted);
+  }
+  .radio:has(input:checked) .radio__control {
+    background-color: var(--accent);
+  }
+  .range-calendar__header-cell {
+    color: var(--muted);
+  }
+  .range-calendar__cell[data-selection-end='true']:not(
+      [data-outside-month='true']
+    )
+    .range-calendar__cell-button {
+    background-color: var(--accent);
+  }
+  .range-calendar__cell[data-outside-month='true'] {
+    color: var(--muted);
+  }
+  .range-calendar__cell-indicator {
+    background-color: var(--muted);
+  }
+  .select__clear-button {
+    color: var(--muted);
+  }
+  .sheet__close-trigger {
+    color: var(--muted);
+  }
+  .slider .slider__fill {
+    background-color: var(--accent);
+  }
+  .slider .slider__step {
+    background-color: var(--muted);
+  }
+  .slider .slider__mark {
+    color: var(--muted);
+  }
+  .slider .slider__thumb {
+    background-color: var(--accent);
+  }
+  .switch > [data-slot='field-error'] {
+    color: var(--muted);
+  }
+  .switch[data-selected='true'] .switch__thumb {
+    color: var(--accent);
+  }
+  .table__column {
+    color: var(--muted);
+  }
+  .table__column-resizer[data-resizing='true']::before {
+    background-color: var(--accent);
+  }
+  .tabs__tab {
+    color: var(--muted);
+  }
+  .tabs__separator {
+    background-color: var(--muted);
+  }
+  .tabs--secondary > .tabs__list-container .tabs__indicator {
+    background-color: var(--accent);
+  }
+  .toast__description {
+    color: var(--muted);
+  }
+  .typography-prose blockquote {
+    color: var(--muted);
+  }
+  .typography--color-muted {
+    color: var(--muted);
+  }
+}

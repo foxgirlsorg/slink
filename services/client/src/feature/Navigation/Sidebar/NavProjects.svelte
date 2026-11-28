@@ -32,7 +32,8 @@
           {#snippet child({ props }: { props: Props })}
             <a href={item.url} {...props}>
               <item.icon />
-              <span>{item.name}</span>
+              <span class="min-w-0 truncate" title={item.name}>{item.name}</span
+              >
             </a>
           {/snippet}
         </Sidebar.MenuButton>

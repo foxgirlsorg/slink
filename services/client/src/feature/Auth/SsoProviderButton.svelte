@@ -1,29 +1,31 @@
 <script lang="ts" module>
+  import { buttonVariants } from '@heroui/styles/components/button';
   import { tv } from 'tailwind-variants';
 
+  // Provider buttons are HeroUI outline buttons. Brand colors live on the
+  // provider icon only, so the button itself stays neutral in every theme.
   export const ssoButtonVariants = tv({
-    base: 'relative w-full inline-flex items-center justify-center select-none cursor-pointer rounded-xl transition-colors duration-200 bg-surface-inverse hover:bg-surface-inverse/90',
+    base: buttonVariants({ variant: 'outline', size: 'lg', fullWidth: true }),
     variants: {
       provider: {
-        google:
-          'bg-brand-google border border-brand-google-border hover:bg-brand-google-hover',
-        authentik: 'bg-brand-authentik hover:bg-brand-authentik-hover',
-        keycloak: 'bg-brand-keycloak hover:bg-brand-keycloak-hover',
-        authelia: 'bg-brand-authelia hover:bg-brand-authelia-hover',
-        pocketid: 'bg-brand-pocketid hover:bg-brand-pocketid-hover',
+        google: '',
+        authentik: '',
+        keycloak: '',
+        authelia: '',
+        pocketid: '',
       },
     },
   });
 
   export const ssoButtonInnerVariants = tv({
-    base: 'w-full relative flex items-center justify-center whitespace-nowrap text-sm font-medium px-5.5 py-2.5 rounded-xl bg-transparent text-on-brand',
+    base: 'inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap',
     variants: {
       provider: {
-        google: 'text-on-brand-google',
-        authentik: 'text-on-brand',
-        keycloak: 'text-on-brand',
-        authelia: 'text-on-brand',
-        pocketid: 'text-on-brand',
+        google: '',
+        authentik: '',
+        keycloak: '',
+        authelia: '',
+        pocketid: '',
       },
     },
   });
@@ -52,6 +54,7 @@
   let outerClasses = $derived(
     className(
       ssoButtonVariants({ provider: provider.slug as any }),
+      'w-full max-w-full',
       customClass,
     ),
   );
@@ -68,18 +71,20 @@
   data-sveltekit-reload
   {onclick}
 >
-  <div class={innerClasses}>
-    <span class="absolute left-4 flex items-center">
+  <span class={innerClasses}>
+    <span class="flex shrink-0 items-center">
       {#if icon}
         {@render icon()}
       {:else}
-        <ProviderIcon {provider} class="h-5 w-5" branded={false} />
+        <ProviderIcon {provider} class="size-5" branded={false} />
       {/if}
     </span>
-    {#if label}
-      {@render label()}
-    {:else}
-      Continue with {provider.name}
-    {/if}
-  </div>
+    <span class="min-w-0 truncate">
+      {#if label}
+        {@render label()}
+      {:else}
+        Continue with {provider.name}
+      {/if}
+    </span>
+  </span>
 </a>

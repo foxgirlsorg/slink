@@ -1,0 +1,10 @@
+# Files that are copied into Linux containers must keep LF line endings,
+# even on Windows checkouts with core.autocrlf=true. CRLF breaks apk
+# repository URLs, shell shebangs and s6 service scripts.
+docker/**                 text=auto eol=lf
+services/api/bin/**       text=auto eol=lf
+services/api/config/**    text=auto eol=lf
+*.sh                      text eol=lf
+Dockerfile*               text eol=lf
+docker-bake.hcl           text eol=lf
+Makefile                  text eol=lf

@@ -15,7 +15,7 @@
 <div class="w-full max-w-sm p-2 space-y-4">
   <div class="flex items-center gap-3">
     <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger/12 border border-danger-border/40 dark:border-danger-border/12 shadow-sm shrink-0"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-danger-soft"
     >
       <Icon icon="ph:folder-open" class="h-5 w-5 text-danger" />
     </div>
@@ -31,7 +31,7 @@
 
   <div class="flex gap-3 pt-2">
     <Button
-      variant="glass"
+      variant="outline"
       rounded="full"
       size="sm"
       onclick={close}
@@ -46,7 +46,7 @@
       size="sm"
       onclick={confirm}
       justify="center"
-      class="flex-1 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+      class="flex-1 font-medium"
       {loading}
     >
       {#snippet leftIcon()}

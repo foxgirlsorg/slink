@@ -1,16 +1,21 @@
+import { kbdVariants } from '@heroui/styles/components/kbd';
 import { cva } from 'class-variance-authority';
 
+// HeroUI kbd look: `kbd` (filled `--default` tone) and `kbd--light` (transparent).
+// Legacy variant keys below keep their names and map onto those two.
+const kbdFilled = kbdVariants({ variant: 'default' }).base();
+const kbdLight = kbdVariants({ variant: 'light' }).base();
+
 export const KeyboardKeyTheme = cva(
-  'inline-flex items-center justify-center font-mono border transition-colors duration-200 whitespace-nowrap',
+  'whitespace-nowrap font-mono transition-colors duration-200',
   {
     variants: {
       variant: {
-        default: 'border-border-strong bg-muted text-foreground',
-        subtle: 'border-border bg-muted-soft text-foreground-soft',
-        modern:
-          'border-border-strong bg-card text-foreground shadow-sm hover:shadow-md',
-        glass: 'border-border/50 bg-card/80 text-foreground backdrop-blur-sm',
-        minimal: 'border-border bg-transparent text-foreground-soft',
+        default: kbdFilled,
+        subtle: `${kbdFilled} border border-border`,
+        modern: `${kbdFilled} border border-border`,
+        glass: `${kbdLight} border border-border`,
+        minimal: `${kbdLight} border border-border`,
       },
       size: {
         xs: 'px-2 h-6 min-w-[1.5rem] text-xs',
@@ -36,9 +41,9 @@ export const KeyboardKeyTheme = cva(
       },
       shadow: {
         none: '',
-        sm: 'shadow-sm',
-        md: 'shadow-md',
-        lg: 'shadow-lg',
+        sm: 'shadow-surface',
+        md: 'shadow-surface',
+        lg: 'shadow-surface',
       },
     },
     defaultVariants: {

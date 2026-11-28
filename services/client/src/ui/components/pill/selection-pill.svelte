@@ -1,20 +1,24 @@
 <script lang="ts" module>
+  import { chipVariants } from '@heroui/styles/components/chip';
   import { type VariantProps, cva } from 'class-variance-authority';
 
+  // HeroUI soft chips. `indigo` and `blue` use the HeroUI accent (brand) tint;
+  // `slate` uses the neutral default tint.
+  const soft = (
+    color: 'accent' | 'success' | 'warning' | 'danger' | 'default',
+  ) => chipVariants({ color, variant: 'soft' }).base();
+
   const pillVariants = cva(
-    'inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed group',
+    'group inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
     {
       variants: {
         variant: {
-          indigo:
-            'bg-accent-wash dark:bg-accent-wash/20 text-accent-text hover:bg-accent-solid/30',
-          blue: 'bg-info-wash dark:bg-info-wash/20 text-info-text hover:bg-primary-solid/30',
-          emerald:
-            'bg-success-wash dark:bg-success-wash/20 text-success-text hover:bg-success/30',
-          amber:
-            'bg-warning-wash dark:bg-warning-wash/20 text-warning-text hover:bg-warning/30',
-          rose: 'bg-danger-wash dark:bg-danger-wash/20 text-danger-text hover:bg-danger/30',
-          slate: 'bg-muted text-foreground-soft hover:bg-muted-hover',
+          indigo: soft('accent'),
+          blue: soft('accent'),
+          emerald: soft('success'),
+          amber: soft('warning'),
+          rose: soft('danger'),
+          slate: soft('default'),
         },
       },
       defaultVariants: {
@@ -52,18 +56,18 @@
   class:cursor-not-allowed={disabled}
 >
   {#if icon}
-    <Icon {icon} class="w-3.5 h-3.5" />
+    <Icon {icon} class="w-3.5 h-3.5 shrink-0" />
   {/if}
-  <span class="font-medium">{label}</span>
+  <span class="min-w-0 truncate font-medium">{label}</span>
   <button
     type="button"
     onclick={onRemove}
     {disabled}
-    class="p-0.5 -mr-1 rounded-full hover:bg-foreground/10 transition-colors disabled:pointer-events-none"
+    class="-mr-1 shrink-0 cursor-pointer rounded-full p-0.5 transition-colors hover:bg-foreground/10 disabled:pointer-events-none"
   >
     <Icon
       icon="ph:x"
-      class="w-3 h-3 opacity-50 group-hover:opacity-100 transition-opacity"
+      class="h-3 w-3 opacity-50 transition-opacity group-hover:opacity-100"
     />
   </button>
 </span>

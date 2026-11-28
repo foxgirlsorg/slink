@@ -66,8 +66,9 @@
 
 <TooltipProvider delayDuration={500}>
   <Tooltip variant="default" size="sm" side="top" sideOffset={4}>
-    {#snippet trigger()}
+    {#snippet triggerChild({ props })}
       <button
+        {...props}
         class={`flex items-center gap-3 ${className} text-left p-1 -m-1 rounded-md hover:bg-muted/30 transition-colors cursor-pointer disabled:cursor-default disabled:hover:bg-transparent`}
         onclick={handleVersionClick}
         disabled={!isClickable}
@@ -81,21 +82,9 @@
             </span>
           {/if}
           {#if UpdateCheckState.hasUpdate}
-            <Badge
-              variant="default"
-              size="xs"
-              class="bg-accent-wash dark:bg-accent-wash/20 text-accent-text border-accent-border dark:border-accent-border/30 hover:bg-accent/25 transition-colors"
-            >
-              Update Available
-            </Badge>
+            <Badge variant="purple" size="xs">Update Available</Badge>
           {:else if isClickable}
-            <Badge
-              variant="default"
-              size="xs"
-              class="bg-success-wash dark:bg-success-wash/20 text-success-text border-success/30"
-            >
-              Latest
-            </Badge>
+            <Badge variant="success" size="xs">Latest</Badge>
           {/if}
         </div>
       </button>

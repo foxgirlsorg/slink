@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { customization } from '@slink/lib/settings';
   import { LoadMoreButton } from '@slink/feature/Action';
   import {
     EmptyState,
@@ -16,6 +15,7 @@
   import { fade } from 'svelte/transition';
 
   import { skeleton } from '@slink/lib/actions/skeleton';
+  import { customization } from '@slink/lib/settings';
   import { supportedViewModes } from '@slink/lib/settings';
   import { useUserListFeed } from '@slink/lib/state/UserListFeed.svelte';
 
@@ -58,8 +58,11 @@
   <title>Users | {customization.siteName} Admin</title>
 </svelte:head>
 
-<div class="min-h-full p-6 w-full" use:skeleton={{ feed: userFeedState }}>
-  <div class="mx-auto w-full">
+<div
+  class="min-h-full w-full min-w-0 px-4 py-6 sm:px-6"
+  use:skeleton={{ feed: userFeedState }}
+>
+  <div class="mx-auto w-full min-w-0">
     <div in:fade={{ duration: 400, delay: 100 }}>
       <PageHeader>
         {#snippet title()}Users{/snippet}
@@ -128,7 +131,7 @@
               userFeedState.nextPage({
                 debounce: 300,
               })}
-            variant="modern"
+            variant="secondary"
             rounded="full"
           />
         {/snippet}

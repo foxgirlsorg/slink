@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CircleIcon from '@lucide/svelte/icons/circle';
+  import { radioVariants } from '@heroui/styles/components/radio';
   import { RadioGroup as RadioGroupPrimitive } from 'bits-ui';
 
   import { type WithoutChildrenOrChild, cn } from '@slink/utils/ui/index.js';
@@ -9,27 +9,38 @@
     class: className,
     ...restProps
   }: WithoutChildrenOrChild<RadioGroupPrimitive.ItemProps> = $props();
+
+  const styles = radioVariants();
+
+  // bits-ui reports the selection as data-state="checked" on the item. HeroUI's
+  // radio CSS keys on data-selected, so the checked and focus styles are
+  // mirrored here with group-* variants on the item root (`group`).
+  const isDisabled = $derived(restProps.disabled === true);
 </script>
 
 <RadioGroupPrimitive.Item
   bind:ref
   data-slot="radio-group-item"
-  class={cn(
-    'border-input text-foreground-solid focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-danger/20 dark:aria-invalid:ring-danger/40 aria-invalid:border-danger dark:bg-input/30 shadow-xs aspect-square size-4 shrink-0 rounded-full border outline-none transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
-    className,
-  )}
+  data-disabled={isDisabled ? 'true' : undefined}
+  class={cn(styles.base(), 'group w-auto', className)}
   {...restProps}
 >
-  {#snippet children({ checked })}
-    <div
+  <span
+    data-slot="radio-group-control"
+    class={cn(
+      styles.control(),
+      'group-data-[state=checked]:border-transparent group-data-[state=checked]:bg-primary',
+      'group-hover:border-field-border-hover',
+      'group-focus-visible:outline-none group-focus-visible:ring-[3px] group-focus-visible:ring-focus/50',
+      'group-aria-invalid:border-danger group-aria-invalid:ring-danger/20',
+    )}
+  >
+    <span
       data-slot="radio-group-indicator"
-      class="relative flex items-center justify-center"
-    >
-      {#if checked}
-        <CircleIcon
-          class="fill-foreground-solid absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2"
-        />
-      {/if}
-    </div>
-  {/snippet}
+      class={cn(
+        styles.indicator(),
+        'group-data-[state=checked]:before:bg-accent-foreground group-data-[state=checked]:before:scale-[0.4286]',
+      )}
+    ></span>
+  </span>
 </RadioGroupPrimitive.Item>

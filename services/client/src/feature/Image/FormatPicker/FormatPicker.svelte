@@ -50,7 +50,7 @@
   };
 </script>
 
-<div class="space-y-3 w-fit">
+<div class="w-fit max-w-full space-y-3">
   <ToggleGroup
     {value}
     {options}
@@ -61,9 +61,9 @@
 
   {#if showAnimationWarning}
     <div
-      class="flex items-center gap-2 rounded-md bg-warning/10 px-3 py-2 text-xs text-warning-strong"
+      class="flex items-start gap-2 rounded-field bg-warning-soft px-3 py-2 text-xs text-warning-soft-foreground"
     >
-      <Icon icon="ph:warning" class="h-4 w-4 shrink-0" />
+      <Icon icon="ph:warning" class="mt-px h-4 w-4 shrink-0" />
       <span>Converting to {value.toUpperCase()} will remove animation</span>
     </div>
   {/if}

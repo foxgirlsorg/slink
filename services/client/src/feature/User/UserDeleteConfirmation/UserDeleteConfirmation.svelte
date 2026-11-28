@@ -19,17 +19,20 @@
   const purge = $derived(outcome === 'purge');
 </script>
 
-<div class="w-80 p-2 space-y-4">
+<div class="w-80 max-w-full space-y-4 p-2">
   <div class="flex items-center gap-3">
     <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger/12 border border-danger-border/40 dark:border-danger-border/12 shadow-sm flex-shrink-0"
+      class="flex size-10 shrink-0 items-center justify-center rounded-full bg-danger-soft"
     >
-      <Icon icon="ph:user" class="h-5 w-5 text-danger" />
+      <Icon icon="ph:user" class="size-5 text-danger-soft-foreground" />
     </div>
     <div class="min-w-0 flex-1">
       <h3 class="text-sm font-semibold text-foreground">Delete User</h3>
       <p class="text-xs text-foreground-muted">This cannot be undone.</p>
-      <p class="text-xs font-medium text-foreground truncate">
+      <p
+        class="truncate text-xs font-medium text-foreground"
+        title={user.email}
+      >
         {user.email}
       </p>
     </div>
@@ -57,9 +60,9 @@
     </RadioGroup>
   </div>
 
-  <div class="flex gap-3 pt-2">
+  <div class="flex flex-wrap gap-3 pt-2 [&>*]:min-w-0 [&>*]:flex-1">
     <Button
-      variant="glass"
+      variant="outline"
       rounded="full"
       size="sm"
       onclick={onCancel}
@@ -74,7 +77,7 @@
       size="sm"
       onclick={() => onConfirm(purge)}
       justify="center"
-      class="flex-1 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+      class="font-medium"
       {loading}
     >
       {#snippet leftIcon()}

@@ -9,7 +9,6 @@
   import { BackLink } from '@slink/ui/components/back-link';
 
   import { goto, invalidate } from '$app/navigation';
-
   import { page } from '$app/state';
 
   import type { PageData } from './$types';

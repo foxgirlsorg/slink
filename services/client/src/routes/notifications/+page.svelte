@@ -15,12 +15,11 @@
 
   import { formatShortDate } from '#lib/utils/date.svelte.js';
   import { goto } from '$app/navigation';
+  import { page } from '$app/state';
   import Icon from '@iconify/svelte';
   import { fade } from 'svelte/transition';
 
   import type { NotificationItem } from '@slink/api/Response';
-
-  import { page } from '$app/state';
 
   import { skeleton } from '@slink/lib/actions/skeleton';
   import { useNotificationFeed } from '@slink/lib/state/NotificationFeed.svelte';
@@ -78,14 +77,14 @@
   <title>Notifications | {siteName}</title>
 </svelte:head>
 
-<section>
+<section class="flex flex-1 flex-col">
   <div
-    class="flex flex-col px-4 py-6 sm:px-6 w-full max-w-xl"
+    class="flex w-full min-w-0 max-w-xl flex-1 flex-col px-4 py-6 sm:px-6"
     use:skeleton={{ feed: notificationFeed, showDelay: 30 }}
   >
-    <header class="mb-8" in:fade={{ duration: 300 }}>
-      <div class="flex items-start justify-between gap-4">
-        <div>
+    <header class="mb-8 min-w-0" in:fade={{ duration: 300 }}>
+      <div class="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+        <div class="min-w-0 flex-1">
           <Title>Notifications</Title>
           {#if notificationFeed.unreadCount > 0}
             <Subtitle>{notificationFeed.unreadCount} unread</Subtitle>
@@ -94,9 +93,9 @@
 
         {#if notificationFeed.unreadCount > 0}
           <Button
-            variant="glass"
+            variant="outline"
             size="sm"
-            rounded="full"
+            rounded="lg"
             onclick={handleMarkAllAsRead}
           >
             <Icon icon="ph:checks" class="w-4 h-4" />
@@ -118,7 +117,7 @@
         <NotificationSkeleton count={12} />
       </div>
     {:else if notificationFeed.isEmpty && notificationFeed.isFiltered}
-      <div in:fade={{ duration: 200 }}>
+      <div in:fade={{ duration: 200 }} class="flex flex-1 flex-col">
         <EmptyState
           kind="first-use"
           title="Nothing here"
@@ -130,7 +129,7 @@
         </EmptyState>
       </div>
     {:else if notificationFeed.isEmpty}
-      <div in:fade={{ duration: 200 }}>
+      <div in:fade={{ duration: 200 }} class="flex flex-1 flex-col">
         <EmptyState
           kind="first-use"
           title="All caught up"
@@ -182,7 +181,7 @@
         notificationFeed.nextPage({
           debounce: 300,
         })}
-      variant="modern"
+      variant="secondary"
       rounded="full"
     />
   </div>

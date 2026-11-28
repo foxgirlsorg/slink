@@ -18,7 +18,7 @@
     requireAllTags = false,
     onFilterChange,
     disabled = false,
-    variant = 'neon',
+    variant = 'default',
   }: Props = $props();
 
   const tagFilterState = useTagFilterState();

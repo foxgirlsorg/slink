@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { customization } from '@slink/lib/settings';
   import { LoadMoreButton } from '@slink/feature/Action';
   import {
     ExploreGridView,
@@ -26,6 +25,7 @@
   import { skeleton } from '@slink/lib/actions/skeleton';
   import { isAdmin } from '@slink/lib/auth/utils';
   import { createSearchFilterManager } from '@slink/lib/composables/useSearchFilterUrl';
+  import { customization } from '@slink/lib/settings';
   import { supportedViewModes } from '@slink/lib/settings';
   import { usePostViewerState } from '@slink/lib/state/PostViewerState.svelte';
   import { usePublicImagesFeed } from '@slink/lib/state/PublicImagesFeed.svelte';
@@ -131,24 +131,25 @@
   <title>Explore Gallery | {customization.siteName}</title>
 </svelte:head>
 
-<main in:fade={{ duration: 500 }} class="min-h-full">
+<main in:fade={{ duration: 500 }} class="flex flex-1 flex-col min-h-full">
   <div
-    class="container mx-auto px-4 sm:px-6 lg:px-8 py-8"
+    class="container mx-auto flex flex-1 flex-col px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-w-0"
     use:skeleton={{ feed: publicFeedState }}
   >
-    <div class="mb-8 flex items-center gap-3">
+    <div class="mb-8 flex flex-wrap items-center gap-3">
       <h1 class="sr-only">Explore</h1>
-      <SearchBar
-        searchTerm={urlSearch.searchTerm}
-        searchBy={urlSearch.searchBy}
-        onsearch={({ searchTerm, searchBy }) =>
-          searchFilter.updateUrl(searchTerm, searchBy)}
-        onclear={() => searchFilter.clearUrl()}
-      />
+      <div class="min-w-0 flex-1 basis-64">
+        <SearchBar
+          searchTerm={urlSearch.searchTerm}
+          searchBy={urlSearch.searchBy}
+          onsearch={({ searchTerm, searchBy }) =>
+            searchFilter.updateUrl(searchTerm, searchBy)}
+          onclear={() => searchFilter.clearUrl()}
+        />
+      </div>
       <ViewModeToggle
         value={settings.explore.viewMode}
         modes={supportedViewModes.explore}
-        size="xl"
         labelMode="active"
         on={{
           change: (mode) => {
@@ -189,7 +190,7 @@
         />
       {/snippet}
       {#snippet empty()}
-        <div in:fade={{ duration: 200 }}>
+        <div in:fade={{ duration: 200 }} class="flex flex-1 flex-col">
           {#if !publicFeedState.isSearching}
             <EmptyState
               kind="first-use"
@@ -236,7 +237,7 @@
           visible={publicFeedState.hasMore}
           loading={publicFeedState.isLoading}
           onclick={() => publicFeedState.nextPage({ debounce: 300 })}
-          variant="modern"
+          variant="secondary"
           rounded="full"
         />
       {/snippet}

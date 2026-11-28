@@ -14,7 +14,10 @@
 <span
   bind:this={ref}
   data-slot="command-shortcut"
-  class={cn('text-foreground-muted ml-auto text-xs tracking-widest', className)}
+  class={cn(
+    'ms-auto shrink-0 whitespace-nowrap text-xs tracking-widest text-foreground-muted',
+    className,
+  )}
   {...restProps}
 >
   {@render children?.()}

@@ -16,11 +16,14 @@ use Slink\Comment\Domain\Enum\CommentAccess;
 use Slink\Comment\Infrastructure\Security\Voter\CommentVoter;
 use Slink\Image\Domain\Enum\ImageAccess;
 use Slink\Image\Domain\Repository\ImageRepositoryInterface;
+use Slink\Image\Domain\ValueObject\ImageAccessContext;
 use Slink\Image\Domain\ValueObject\ImageAttributes;
 use Slink\Image\Infrastructure\ReadModel\View\ImageView;
 use Slink\Settings\Domain\Provider\ConfigurationProviderInterface;
 use Slink\Share\Application\Service\ShareAccessGuard;
 use Slink\Share\Domain\Repository\ShareRepositoryInterface;
+use Slink\Share\Domain\Service\ShareUrlBuilderInterface;
+use Slink\Share\Domain\ValueObject\TargetPath;
 use Slink\Share\Infrastructure\ReadModel\View\ShareView;
 use Slink\Shared\Domain\ValueObject\ID;
 use Slink\Shared\Infrastructure\Security\Voter\GuestAccessVoter;
@@ -48,10 +51,14 @@ final class CommentVoterTest extends TestCase {
   }
 
   private function createVoter(): CommentVoter {
+    $shareUrlBuilder = $this->createStub(ShareUrlBuilderInterface::class);
+    $shareUrlBuilder->method('buildTargetPath')->willReturn(TargetPath::fromString('/image/image-123.jpg'));
+
     return new CommentVoter(
       $this->imageRepository,
       $this->collectionItemRepository,
       $this->access,
+      $shareUrlBuilder,
     );
   }
 
@@ -352,6 +359,23 @@ final class CommentVoterTest extends TestCase {
     $voter = $this->createVoter();
 
     $result = $voter->vote($this->createToken(self::OWNER_ID), self::IMAGE_ID, [CommentAccess::Create]);
+
+    $this->assertSame(VoterInterface::ACCESS_GRANTED, $result);
+  }
+
+  #[Test]
+  public function itGrantsViewToNonOwnerWhenImageIsSharedDirectly(): void {
+    $this->stubImage(self::OWNER_ID);
+    $this->access->method('isGranted')->willReturnCallback(
+      fn (mixed $attribute, mixed $subject = null): bool =>
+        $attribute === ImageAccess::View
+        && $subject instanceof ImageAccessContext
+        && $subject->targetPath !== null
+    );
+
+    $voter = $this->createVoter();
+
+    $result = $voter->vote($this->createToken(self::NON_OWNER_ID), self::IMAGE_ID, [CommentAccess::View]);
 
     $this->assertSame(VoterInterface::ACCESS_GRANTED, $result);
   }

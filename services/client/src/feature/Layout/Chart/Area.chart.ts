@@ -8,15 +8,12 @@ export class AreaChart implements ChartNormalizer {
     return {
       ...options,
       fill: {
-        type: 'gradient',
-        gradient: {
-          opacityFrom: 0.55,
-          opacityTo: 0,
-        },
+        type: 'solid',
+        opacity: 0.18,
       },
       stroke: {
         curve: 'smooth',
-        width: 4,
+        width: 3,
       },
     };
   }

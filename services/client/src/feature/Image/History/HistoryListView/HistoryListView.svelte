@@ -4,7 +4,7 @@
     ViewCountBadge,
     VisibilityBadge,
   } from '@slink/feature/Image';
-  import { SelectableCard } from '@slink/ui/components/card';
+  import { SelectableCard, cardTheme } from '@slink/ui/components/card';
   import { SelectionCheckbox } from '@slink/ui/components/checkbox';
   import { Link } from '@slink/ui/components/link';
 
@@ -17,7 +17,6 @@
   import { PreviewUrl } from '@slink/utils/url';
 
   import ImageMetadata from '../../ImageMetadata/ImageMetadata.svelte';
-  import { imageListRowVariants } from '../../ImageView.theme';
   import HistoryItemActions from '../HistoryItemActions.svelte';
   import { HistoryItemLabels } from '../HistoryItemLabels';
   import type { HistoryViewProps } from '../HistoryView.types';
@@ -46,11 +45,9 @@
         onSelectionChange={on.selectionChange}
         cardClass={(selected) =>
           cn(
-            imageListRowVariants({
-              selected,
-              selectionMode: isSelectionMode,
-            }),
-            '@xl:min-h-28',
+            cardTheme({ elevation: 'raised' }),
+            'group relative flex w-full min-w-0 flex-col overflow-hidden rounded-2xl @xl:flex-row @xl:min-h-28',
+            selected && 'border-primary-solid ring-2 ring-primary-solid',
           )}
       >
         <div
@@ -92,10 +89,10 @@
         </div>
 
         <div class="flex flex-col flex-1 gap-2 p-3 @xl:p-4 min-w-0">
-          <div class="flex items-start justify-between gap-3">
+          <div class="flex min-w-0 items-start justify-between gap-3">
             <Link
               href={`/info/${item.id}`}
-              class="font-mono text-sm font-medium text-foreground hover:text-accent transition-colors truncate"
+              class="block min-w-0 flex-1 truncate font-mono text-sm font-medium text-foreground hover:text-accent transition-colors"
               title={item.attributes.fileName}
             >
               {item.attributes.fileName}

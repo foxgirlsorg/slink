@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { separatorVariants } from '@heroui/styles/components/separator';
   import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
 
   import { cn } from '@slink/utils/ui/index.js';
@@ -13,6 +14,10 @@
 <DropdownMenuPrimitive.Separator
   bind:ref
   data-slot="dropdown-menu-separator"
-  class={cn('bg-border/60 -mx-1 my-1 h-px', className)}
+  class={cn(
+    separatorVariants({ variant: 'default' }),
+    'mx-1 my-1 w-auto',
+    className,
+  )}
   {...restProps}
 />

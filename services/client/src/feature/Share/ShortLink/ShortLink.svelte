@@ -20,7 +20,7 @@
 
 <Copyable text={url}>
   {#snippet children({ copied, copy })}
-    <button type="button" class={theme.copy()} onclick={copy}>
+    <button type="button" class={theme.copy()} onclick={copy} title={label}>
       <span class={theme.meta()}>{label}</span>
       <span class={theme.srOnly()}>Copy link</span>
       {#if copied}

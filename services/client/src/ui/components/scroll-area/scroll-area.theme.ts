@@ -1,7 +1,7 @@
 import { type VariantProps, cva } from 'class-variance-authority';
 
 export const scrollAreaViewportTheme = cva(
-  'ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 size-full rounded-[inherit] transition-[color,box-shadow] focus-visible:outline-1 focus-visible:ring-4',
+  'size-full min-w-0 rounded-[inherit] outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-focus',
   {
     variants: {
       maxHeight: {
@@ -18,12 +18,12 @@ export const scrollAreaViewportTheme = cva(
 );
 
 export const scrollAreaScrollbarTheme = cva(
-  'flex touch-none select-none p-px transition-colors',
+  'flex touch-none select-none bg-transparent transition-colors',
   {
     variants: {
       orientation: {
-        vertical: 'h-full w-2 border-l border-l-transparent',
-        horizontal: 'h-2 flex-col border-t border-t-transparent',
+        vertical: 'h-full w-2 p-0.5',
+        horizontal: 'h-2 p-0.5 flex-col',
       },
     },
     defaultVariants: {

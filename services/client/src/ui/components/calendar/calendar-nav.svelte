@@ -11,6 +11,7 @@
   }: WithElementRef<HTMLAttributes<HTMLElement>> = $props();
 </script>
 
+<!-- Overlays the first row of the calendar so prev/next sit beside the caption (see calendar-header). -->
 <nav
   {...restProps}
   bind:this={ref}

@@ -35,7 +35,7 @@
         {#snippet child({ props })}
           <Sidebar.MenuButton
             size="lg"
-            class="data-[state=open]:bg-sidebar-hover data-[state=open]:text-on-sidebar-hover hover:bg-sidebar-hover/50 transition-colors duration-200"
+            class="data-[state=open]:bg-default data-[state=open]:text-foreground hover:bg-default transition-colors duration-200"
             tooltipContent={user.displayName}
             {...props}
           >
@@ -49,13 +49,13 @@
               >
             </div>
             <ChevronsUpDownIcon
-              class="ml-auto size-4 text-foreground-muted group-hover:text-on-sidebar-hover transition-colors duration-200 group-data-[collapsible=icon]:hidden"
+              class="ml-auto size-4 shrink-0 text-foreground-muted transition-colors duration-200 group-hover:text-foreground group-data-[collapsible=icon]:hidden"
             />
           </Sidebar.MenuButton>
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Content
-        class="w-(--bits-dropdown-menu-anchor-width) min-w-64 rounded-xl border shadow-lg"
+        class="w-(--bits-dropdown-menu-anchor-width) min-w-64 rounded-2xl border-border p-1.5 shadow-overlay"
         side={sidebar.isMobile ? 'bottom' : 'right'}
         align="end"
         sideOffset={8}
@@ -80,11 +80,11 @@
               <a
                 href="/profile"
                 {...props}
-                class="flex items-center gap-3 w-full px-2 py-1.5 text-sm font-medium rounded-md hover:bg-primary-solid/8 hover:text-info-text-strong focus:bg-primary-solid/8 focus:text-info-text-strong transition-all duration-200 group"
+                class="group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-default focus:bg-default focus:outline-none"
                 onclick={handleNavigateAndClose}
               >
                 <UserIcon
-                  class="size-4 text-foreground-muted group-hover:text-info-text-strong transition-colors duration-200"
+                  class="size-4 shrink-0 text-foreground-muted transition-colors duration-200 group-hover:text-foreground"
                 />
                 <span>Account Settings</span>
               </a>
@@ -95,11 +95,11 @@
               <a
                 href="/integrations"
                 {...props}
-                class="flex items-center gap-3 w-full px-2 py-1.5 text-sm font-medium rounded-md hover:bg-primary-solid/8 hover:text-info-text-strong focus:bg-primary-solid/8 focus:text-info-text-strong transition-all duration-200 group"
+                class="group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-default focus:bg-default focus:outline-none"
                 onclick={handleNavigateAndClose}
               >
                 <LinkIcon
-                  class="size-4 text-foreground-muted group-hover:text-info-text-strong transition-colors duration-200"
+                  class="size-4 shrink-0 text-foreground-muted transition-colors duration-200 group-hover:text-foreground"
                 />
                 <span>External Integrations</span>
               </a>
@@ -110,11 +110,11 @@
               <a
                 href="/preferences"
                 {...props}
-                class="flex items-center gap-3 w-full px-2 py-1.5 text-sm font-medium rounded-md hover:bg-primary-solid/8 hover:text-info-text-strong focus:bg-primary-solid/8 focus:text-info-text-strong transition-all duration-200 group"
+                class="group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-default focus:bg-default focus:outline-none"
                 onclick={handleNavigateAndClose}
               >
                 <SettingsIcon
-                  class="size-4 text-foreground-muted group-hover:text-info-text-strong transition-colors duration-200"
+                  class="size-4 shrink-0 text-foreground-muted transition-colors duration-200 group-hover:text-foreground"
                 />
                 <span>Preferences</span>
               </a>
@@ -133,7 +133,7 @@
               <button
                 type="submit"
                 {...props}
-                class="flex cursor-pointer items-center gap-3 w-full px-2 py-1.5 text-sm font-medium text-left rounded-md hover:bg-danger/10 hover:text-danger focus:bg-danger/10 focus:text-danger transition-all duration-200"
+                class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm font-medium text-danger transition-colors duration-200 hover:bg-danger-soft focus:bg-danger-soft focus:outline-none"
                 onclick={handleNavigateAndClose}
               >
                 <LogOutIcon class="size-4" />

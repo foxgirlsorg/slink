@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cardVariants } from '@heroui/styles/components/card';
   import { StopPropagation } from '@slink/feature/Action';
   import { CollectionActionsDropdown } from '@slink/feature/Collection';
   import { Masonry } from '@slink/feature/Layout';
@@ -15,6 +16,8 @@
   }
 
   let { items }: Props = $props();
+
+  const card = cardVariants();
 </script>
 
 <Masonry
@@ -32,16 +35,16 @@
     <div
       in:fly={{ y: 20, duration: 300, delay: Math.random() * 100 }}
       data-slot="collection-card"
-      class="group relative overflow-hidden rounded-lg border border-border bg-card transition-all duration-200 hover:border-border-strong hover:shadow-md dark:hover:shadow-surface-inverse/50"
+      class="{card.base()} group min-w-0 gap-0 overflow-hidden p-0 transition-shadow duration-200 hover:shadow-overlay"
     >
       <a href="/collection/{collection.id}" class="block">
         <div
-          class="aspect-4/3 bg-muted flex items-center justify-center relative overflow-hidden"
+          class="relative flex aspect-4/3 items-center justify-center overflow-hidden bg-muted"
         >
           <LazyImage
             src={collection.coverImage}
             alt={collection.name}
-            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             containerClass="w-full h-full"
           >
             {#snippet placeholder()}
@@ -51,30 +54,35 @@
               />
             {/snippet}
           </LazyImage>
-          <div class="absolute bottom-2 left-2">
+          <div class="absolute bottom-2 left-2 max-w-[calc(100%-6rem)]">
             <span
-              class="flex items-center gap-1 px-2 py-1 rounded-full bg-scrim/40 backdrop-blur-md text-on-surface-inverse text-xs"
+              class="flex max-w-full items-center gap-1 rounded-full bg-overlay px-2 py-1 text-xs text-foreground shadow-surface"
             >
-              <Icon icon="ph:images" class="w-3.5 h-3.5" />
+              <Icon icon="ph:images" class="h-3.5 w-3.5 shrink-0" />
               {collection.itemCount ?? 0}
             </span>
           </div>
-          <div class="absolute bottom-2 right-2">
+          <div class="absolute bottom-2 right-2 max-w-[calc(100%-6rem)]">
             <span
-              class="flex items-center gap-1 px-2 py-1 rounded-full bg-scrim/40 backdrop-blur-md text-on-surface-inverse text-xs"
+              class="flex max-w-full items-center gap-1 rounded-full bg-overlay px-2 py-1 text-xs text-foreground shadow-surface"
             >
               <FormattedDate date={collection.createdAt.timestamp} />
             </span>
           </div>
         </div>
       </a>
-      <div class="p-3 flex items-start justify-between gap-2">
-        <a href="/collection/{collection.id}" class="flex-1 min-w-0">
-          <h3 class="font-medium text-foreground truncate text-sm">
+      <div class="flex items-start justify-between gap-2 p-3">
+        <a href="/collection/{collection.id}" class="min-w-0 flex-1">
+          <h3
+            class="truncate text-sm font-medium text-foreground"
+            title={collection.name}
+          >
             {collection.name}
           </h3>
           {#if collection.description}
-            <p class="text-xs text-foreground-muted mt-1 line-clamp-2">
+            <p
+              class="mt-1 line-clamp-2 text-xs text-foreground-muted [overflow-wrap:anywhere]"
+            >
               {collection.description}
             </p>
           {/if}

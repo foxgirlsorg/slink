@@ -1,17 +1,17 @@
+import { chipVariants } from '@heroui/styles/components/chip';
 import { cva } from 'class-variance-authority';
 import type { VariantProps } from 'class-variance-authority';
 
 export const overlayBadgeBaseClass =
-  'flex items-center whitespace-nowrap transition-colors duration-300';
+  'inline-flex min-w-0 max-w-full items-center whitespace-nowrap transition-colors duration-300';
 
-export const overlayBadgeSurfaceClass =
-  'gap-1.5 rounded-full px-2.5 py-1 bg-card/95 border-border-strong/50 dark:bg-scrim/60 dark:border-border/50 backdrop-blur-md shadow-lg border';
+export const overlayBadgeSurfaceClass = `${chipVariants({ variant: 'secondary', size: 'sm' })} gap-1.5 bg-surface/95 text-foreground-soft shadow-surface`;
 
 export const overlayBadgeContainerTheme = cva(overlayBadgeBaseClass, {
   variants: {
     variant: {
       overlay: overlayBadgeSurfaceClass,
-      compact: 'gap-1.5 rounded-md px-2 py-1 bg-muted/30',
+      compact: `${chipVariants({ variant: 'tertiary', size: 'sm' })} gap-1.5 bg-surface-secondary`,
     },
   },
   defaultVariants: {
@@ -31,7 +31,7 @@ export const overlayBadgeIconTheme = cva('shrink-0', {
   },
 });
 
-export const overlayBadgeValueTheme = cva('font-medium', {
+export const overlayBadgeValueTheme = cva('min-w-0 truncate font-medium', {
   variants: {
     variant: {
       overlay: 'text-[11px] text-foreground-soft',

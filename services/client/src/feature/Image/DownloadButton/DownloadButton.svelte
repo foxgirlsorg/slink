@@ -84,14 +84,14 @@
     collisionPadding={8}
     variant={tooltipVariant}
   >
-    {#snippet trigger()}
+    {#snippet triggerChild({ props })}
       <button
+        {...mergeProps(props, { onclick: handleClick })}
         class={downloadButtonTheme({
           size,
           variant,
           loading: loadingState.active,
         })}
-        onclick={handleClick}
         disabled={loadingState.active}
         aria-label="Download image"
       >

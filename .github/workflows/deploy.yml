@@ -1,17 +1,21 @@
 name: Deploy
-run-name: Deploy ${{ github.ref == 'refs/heads/main' && 'Nightly' || 'Staging' }}
+run-name: Deploy nightly
 
+# Tests and the container image run only for main. Other branches are not
+# built; pull requests into main/develop still run the tests (ci.yml).
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
     paths:
       - "services/**"
       - "docker/**"
       - "docker-bake.hcl"
+      - ".github/**"
   workflow_dispatch:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: deploy-${{ github.ref_name }}
@@ -20,14 +24,16 @@ concurrency:
 jobs:
   ci:
     name: CI
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci.yml
     secrets: inherit
 
   build:
     name: Build
     needs: ci
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/docker-build.yml
     with:
-      tag: ${{ github.ref == 'refs/heads/main' && 'nightly' || 'staging' }}
+      tag: nightly
       latest: false
     secrets: inherit

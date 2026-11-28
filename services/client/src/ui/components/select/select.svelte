@@ -180,11 +180,13 @@
           class={cn('cursor-pointer', itemClass)}
         >
           {#snippet children()}
-            <div class="flex items-center gap-2 w-full">
+            <div class="flex min-w-0 items-center gap-2 w-full">
               {#if item.icon}
                 <Icon icon={item.icon} class="w-4 h-4 shrink-0" />
               {/if}
-              <span class="flex-1">{item.label}</span>
+              <span class="min-w-0 flex-1 truncate" title={item.label}
+                >{item.label}</span
+              >
             </div>
           {/snippet}
         </Item>
@@ -239,11 +241,13 @@
             class={cn('cursor-pointer', itemClass)}
           >
             {#snippet children()}
-              <div class="flex items-center gap-2 w-full">
+              <div class="flex min-w-0 items-center gap-2 w-full">
                 {#if item.icon}
                   <Icon icon={item.icon} class="w-4 h-4 shrink-0" />
                 {/if}
-                <span class="flex-1">{item.label}</span>
+                <span class="min-w-0 flex-1 truncate" title={item.label}
+                  >{item.label}</span
+                >
               </div>
             {/snippet}
           </Item>

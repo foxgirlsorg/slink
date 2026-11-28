@@ -52,7 +52,7 @@ export class IntegrationsPage extends BasePage {
   }
 
   card(name: string): Locator {
-    return this.page.locator('div.group', {
+    return this.page.locator('[data-slot="api-key-card"]', {
       has: this.page.getByRole('heading', { level: 5, name, exact: true }),
     });
   }

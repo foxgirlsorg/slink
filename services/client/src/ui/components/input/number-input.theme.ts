@@ -1,3 +1,4 @@
+import { inputVariants } from '@heroui/styles/components/input';
 import { cva } from 'class-variance-authority';
 import type { VariantProps } from 'class-variance-authority';
 
@@ -46,15 +47,9 @@ export const numberInputFieldVariants = cva(
           'transition-all duration-200',
         ],
         input: [
-          'border border-border',
-          'bg-background dark:bg-input/30',
-          'ring-offset-background',
-          'placeholder:text-foreground-muted',
-          'shadow-xs',
-          'text-base md:text-sm font-medium',
-          'transition-[color,box-shadow]',
-          'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-          'disabled:cursor-not-allowed disabled:opacity-50',
+          // HeroUI field: field fill, border, focus, invalid and disabled states come from `.input`.
+          inputVariants(),
+          'h-full',
         ],
       },
       size: {

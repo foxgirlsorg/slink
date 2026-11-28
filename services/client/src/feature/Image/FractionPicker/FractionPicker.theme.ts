@@ -1,7 +1,9 @@
+import { toggleButtonVariants } from '@heroui/styles/components/toggle-button';
+import { toggleButtonGroupVariants } from '@heroui/styles/components/toggle-button-group';
 import { cva } from 'class-variance-authority';
 
 export const fractionPickerContainerTheme = cva(
-  'inline-flex items-center bg-gradient-to-br from-muted/50 to-muted/40 border border-border',
+  `${toggleButtonGroupVariants().base()} max-w-full`,
   {
     variants: {
       size: {
@@ -16,7 +18,7 @@ export const fractionPickerContainerTheme = cva(
   },
 );
 
-export const fractionPickerInnerTheme = cva('flex overflow-hidden', {
+export const fractionPickerInnerTheme = cva('flex max-w-full overflow-hidden', {
   variants: {
     size: {
       sm: 'rounded-md',
@@ -30,18 +32,17 @@ export const fractionPickerInnerTheme = cva('flex overflow-hidden', {
 });
 
 export const fractionPickerItemTheme = cva(
-  'font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
+  'whitespace-nowrap rounded-md font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        active: 'bg-border-strong text-foreground',
-        inactive:
-          'text-foreground-muted hover:text-foreground-soft hover:bg-border-strong/45',
+        active: 'bg-default text-foreground',
+        inactive: 'text-foreground-muted hover:text-foreground',
       },
       size: {
-        sm: 'px-2 py-0.5 text-xs',
-        md: 'px-2.5 py-1 text-xs',
-        lg: 'px-3 py-1.5 text-sm',
+        sm: `${toggleButtonVariants({ variant: 'ghost', size: 'sm' })} px-2 py-0.5 text-xs`,
+        md: `${toggleButtonVariants({ variant: 'ghost', size: 'sm' })} px-2.5 py-1 text-xs`,
+        lg: `${toggleButtonVariants({ variant: 'ghost', size: 'md' })} px-3 py-1.5 text-sm`,
       },
     },
     defaultVariants: {

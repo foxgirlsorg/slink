@@ -9,6 +9,7 @@ use Slink\Image\Domain\Enum\ImageAccess;
 use Slink\Image\Domain\Repository\ImageRepositoryInterface;
 use Slink\Image\Domain\ValueObject\ImageAccessContext;
 use Slink\Image\Infrastructure\Resource\ImageResourceContext;
+use Slink\Share\Domain\Service\ShareUrlBuilderInterface;
 use Slink\Shared\Application\Query\QueryTrait;
 use Slink\Shared\Infrastructure\Exception\NotFoundException;
 use Slink\Shared\Infrastructure\Security\Voter\GuestAccessVoter;
@@ -29,13 +30,19 @@ final class GetPublicImageByIdController {
   public function __construct(
     private readonly ImageRepositoryInterface $imageRepository,
     private readonly AuthorizationCheckerInterface $access,
+    private readonly ShareUrlBuilderInterface $shareUrlBuilder,
   ) {
   }
 
   public function __invoke(string $id, #[CurrentUser] ?JwtUser $user = null): ApiResponse {
     $imageView = $this->imageRepository->oneById($id);
 
-    if (!$this->access->isGranted(ImageAccess::View, new ImageAccessContext(image: $imageView))) {
+    $targetPath = $this->shareUrlBuilder->buildTargetPath($id, $imageView->getFileName(), null, null, false);
+
+    $canViewByShare = $this->access->isGranted(ImageAccess::View, new ImageAccessContext($imageView, $targetPath));
+    $canViewPublic = $imageView->getAttributes()->isPublic() && $this->access->isGranted(GuestAccessVoter::GUEST_VIEW_ALLOWED);
+
+    if (!$canViewByShare && !$canViewPublic) {
       throw new NotFoundException();
     }
 

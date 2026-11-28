@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { customization } from '@slink/lib/settings';
   import { ApiClient } from '@slink/api';
   import { BannerContainer } from '@slink/feature/Layout';
   import * as Share from '@slink/feature/Share';
@@ -20,6 +19,7 @@
   import Icon from '@iconify/svelte';
   import { fade } from 'svelte/transition';
 
+  import { customization } from '@slink/lib/settings';
   import { useUploadPageState } from '@slink/lib/state/UploadPageState.svelte';
 
   import type { PageData } from './$types';
@@ -81,7 +81,7 @@
 </svelte:head>
 
 <div class="min-h-full">
-  <div class="container mx-auto p-6 pt-16">
+  <div class="container mx-auto px-4 py-6 pt-10 sm:p-6 sm:pt-16">
     <div
       in:fade={{ duration: 500, delay: 100 }}
       class="w-full max-w-2xl mx-auto"
@@ -136,9 +136,9 @@
                 {#snippet actions()}
                   {#if isCompleted && hasErrors}
                     <Button
-                      variant="soft-red"
+                      variant="danger"
                       size="sm"
-                      rounded="full"
+                      rounded="lg"
                       spacing="relaxed"
                       onclick={() => uploadState.handleRetryFailedUploads()}
                     >
@@ -149,7 +149,7 @@
 
                   {#if !isCompleted}
                     <Button
-                      variant="glass"
+                      variant="outline"
                       size="sm"
                       rounded="full"
                       spacing="relaxed"
@@ -160,7 +160,7 @@
                     </Button>
                   {:else}
                     <Button
-                      variant="glass"
+                      variant="outline"
                       size="sm"
                       rounded="full"
                       spacing="relaxed"
@@ -199,7 +199,7 @@
           >
             <div class="absolute top-4 right-4">
               <Button
-                variant="glass"
+                variant="outline"
                 size="sm"
                 rounded="full"
                 spacing="relaxed"

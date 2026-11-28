@@ -8,10 +8,13 @@ import {
 import {
   type DataTableFeatures,
   renderComponent,
+  stickyActionsColumnClass,
 } from '@slink/ui/components/data-table';
 import type { ColumnDef } from '@tanstack/table-core';
 
 import type { User } from '#lib/auth/Type/User.js';
+
+import { cn } from '@slink/utils/ui';
 
 interface UserColumnCallbacks {
   getLoggedInUser: () => User | null | undefined;
@@ -66,7 +69,7 @@ export function createUserColumns(
       id: 'actions',
       header: 'Actions',
       meta: {
-        className: 'text-right',
+        className: cn(stickyActionsColumnClass, 'text-right'),
       },
       enableHiding: false,
       cell: ({ row }) => {

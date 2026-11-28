@@ -59,11 +59,11 @@
     <span
       class="{licenseInfoLabelTheme({
         size,
-      })} text-on-surface-inverse/60"
+      })} text-foreground-muted [overflow-wrap:anywhere]"
     >
       Licensed under
       <span
-        class="underline underline-offset-2 decoration-on-surface-inverse/40 hover:decoration-on-surface-inverse/80 hover:text-on-surface-inverse/80 transition-colors cursor-pointer"
+        class="cursor-pointer text-foreground underline underline-offset-2 decoration-border-strong transition-colors hover:decoration-foreground"
       >
         {labels.title}
       </span>

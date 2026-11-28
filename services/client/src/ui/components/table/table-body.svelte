@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tableVariants } from '@heroui/styles/components/table';
+
   import type { HTMLAttributes } from 'svelte/elements';
 
   import { type WithElementRef, cn } from '@slink/utils/ui/index.js';
@@ -14,7 +16,7 @@
 <tbody
   bind:this={ref}
   data-slot="table-body"
-  class={cn('[&_tr:last-child]:border-0', className)}
+  class={cn(tableVariants().body(), '[&_tr:last-child]:border-0', className)}
   {...restProps}
 >
   {@render children?.()}

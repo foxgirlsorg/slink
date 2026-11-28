@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { cardVariants } from '@heroui/styles/components/card';
   import { ApiClient } from '@slink/api';
   import { RefreshButton } from '@slink/feature/Action';
-  import { Card } from '@slink/feature/Layout';
   import { Chart, type ChartOptions } from '@slink/feature/Layout';
   import { Select } from '@slink/ui/components';
   import { onMount } from 'svelte';
@@ -30,6 +30,7 @@
       type: 'area',
       height: '98%',
     },
+    seriesClasses: ['text-primary'],
     series: [],
   });
 
@@ -60,6 +61,7 @@
       isEmpty = item.data.length === 0;
 
       options = {
+        seriesClasses: ['text-primary'],
         series: [
           {
             name: 'Uploads',
@@ -75,10 +77,14 @@
   });
 </script>
 
-<Card class="h-full" variant="enhanced" rounded="xl" shadow="lg">
-  <div class="flex items-center justify-between">
-    <p class="text-lg font-semibold text-foreground">Uploads</p>
-    <div class="flex items-center gap-2">
+<div class={[cardVariants(), 'h-full']}>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p
+      class="min-w-0 truncate text-lg font-semibold tracking-tight text-foreground"
+    >
+      Uploads
+    </p>
+    <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
       <RefreshButton size="sm" loading={$isLoading} onclick={handleFetch} />
       {#if availableIntervals}
         <Select
@@ -101,7 +107,7 @@
       in:fade={{ duration: 200 }}
     >
       <div
-        class="w-14 h-14 bg-muted rounded-full flex items-center justify-center mb-4"
+        class="mb-4 flex size-14 items-center justify-center rounded-full bg-default"
       >
         <Icon
           icon="heroicons:chart-bar"
@@ -116,4 +122,4 @@
   {:else}
     <Chart {options} />
   {/if}
-</Card>
+</div>

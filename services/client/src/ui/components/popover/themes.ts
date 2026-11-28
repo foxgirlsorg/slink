@@ -1,26 +1,35 @@
+import { popoverVariants } from '@heroui/styles/components/popover';
 import { cva } from 'class-variance-authority';
 
+const heroPopover = popoverVariants();
+
+/**
+ * Popover panel. HeroUI `popover` supplies the overlay surface, radius and
+ * shadow. Padding and width come from `size`; the panel never exceeds the
+ * viewport on a 320px phone.
+ */
 export const PopoverContentTheme = cva(
-  'z-50 overflow-hidden border shadow-lg outline-none',
+  [
+    heroPopover.base(),
+    'z-50 max-w-[calc(100vw-1.5rem)] break-words outline-none',
+  ],
   {
     variants: {
       variant: {
-        default: 'bg-card border-border text-foreground',
-        glass: 'bg-card/95 backdrop-blur-sm border-border/60 text-foreground',
-        floating:
-          'bg-card border border-border shadow-xl hover:shadow-2xl text-foreground',
-        minimal: 'bg-card border-0 shadow-sm text-foreground',
-        modern:
-          'bg-card/90 backdrop-blur-xl border border-border/50 shadow-xl shadow-scrim/5 dark:shadow-scrim/20 text-foreground',
+        default: '',
+        glass: 'bg-overlay',
+        floating: '',
+        minimal: '',
+        modern: 'bg-overlay',
       },
       size: {
         none: '',
-        xs: 'p-2 max-w-xs',
-        sm: 'p-3 max-w-sm',
-        md: 'p-4 max-w-md',
-        lg: 'p-5 max-w-lg',
-        xl: 'p-6 max-w-xl',
-        auto: 'p-4',
+        xs: 'w-max p-2 max-w-xs',
+        sm: 'w-max p-3 max-w-sm',
+        md: 'w-max p-4 max-w-md',
+        lg: 'w-max p-5 max-w-lg',
+        xl: 'w-max p-6 max-w-xl',
+        auto: 'w-max p-4',
       },
       rounded: {
         none: 'rounded-none',
@@ -40,14 +49,14 @@ export const PopoverContentTheme = cva(
   },
 );
 
-export const PopoverArrowTheme = cva('fill-current', {
+export const PopoverArrowTheme = cva('fill-current text-overlay', {
   variants: {
     variant: {
-      default: 'text-card',
-      glass: 'text-card/95',
-      floating: 'text-card',
-      minimal: 'text-card',
-      modern: 'text-card/90',
+      default: '',
+      glass: 'text-overlay',
+      floating: '',
+      minimal: '',
+      modern: 'text-overlay',
     },
   },
   defaultVariants: {
@@ -56,15 +65,15 @@ export const PopoverArrowTheme = cva('fill-current', {
 });
 
 export const PopoverTriggerTheme = cva(
-  'inline-flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/20 transition-all duration-200',
+  'inline-flex cursor-pointer items-center justify-center outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-focus/30',
   {
     variants: {
       variant: {
         default: '',
         button:
-          'bg-card border border-border rounded-lg px-3 py-2 text-sm font-medium text-foreground-soft hover:bg-hover hover:text-foreground',
+          'min-w-0 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground hover:bg-default-hover',
         ghost:
-          'text-foreground-muted hover:text-foreground-soft hover:bg-hover/60 rounded-md p-1',
+          'rounded-md p-1 text-foreground-muted hover:bg-default-hover hover:text-foreground',
         minimal: 'hover:opacity-75',
       },
     },

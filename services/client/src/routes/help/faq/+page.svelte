@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { customization } from '@slink/lib/settings';
+  import { buttonVariants } from '@heroui/styles/components/button';
   import { InfoCard } from '@slink/feature/Feedback/InfoCard';
   import { Subtitle, Title } from '@slink/feature/Text';
   import { type Snippet, onMount } from 'svelte';
@@ -9,6 +9,8 @@
   import { page } from '$app/state';
   import Icon from '@iconify/svelte';
   import { fade, slide } from 'svelte/transition';
+
+  import { customization } from '@slink/lib/settings';
 
   let openedQuestion: string | undefined = $state();
 
@@ -46,19 +48,21 @@
 {#snippet faqItem(slug: string, title: string, content: Snippet)}
   <div
     id={slug}
-    class="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden transition-all duration-200 hover:shadow-md"
+    class="min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-surface transition-shadow duration-200"
   >
     <button
-      class="w-full px-6 py-5 text-left focus:outline-none transition-all duration-200 hover:bg-muted"
+      class="flex w-full min-w-0 items-center justify-between gap-4 px-4 py-4 text-left transition-colors duration-200 hover:bg-surface-secondary focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none sm:px-6 sm:py-5"
       onclick={() => toggleQuestion(slug)}
       aria-expanded={openedQuestion === slug}
       aria-controls={`answer-${slug}`}
     >
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-foreground pr-4">
+      <div class="flex min-w-0 flex-1 items-center justify-between gap-4">
+        <h3
+          class="min-w-0 text-base font-semibold text-foreground [overflow-wrap:anywhere] sm:text-lg"
+        >
           {title}
         </h3>
-        <div class="flex-shrink-0">
+        <div class="shrink-0">
           <div
             class="transform transition-transform duration-200 {openedQuestion ===
             slug
@@ -74,12 +78,12 @@
     {#if openedQuestion === slug}
       <div
         id={`answer-${slug}`}
-        class="px-6 pb-6"
+        class="px-4 pb-5 sm:px-6 sm:pb-6"
         transition:slide={{ duration: 300 }}
       >
-        <div class="pt-2 border-t border-border">
+        <div class="min-w-0 border-t border-border pt-2">
           <div
-            class="prose prose-slate dark:prose-invert max-w-none text-foreground-soft"
+            class="prose prose-slate dark:prose-invert max-w-none min-w-0 text-foreground-soft [overflow-wrap:anywhere]"
           >
             {@render content()}
           </div>
@@ -126,7 +130,7 @@
                   />
                 </div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 mb-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-sm font-semibold text-foreground"
                       >Public</span
                     >
@@ -152,12 +156,12 @@
                   />
                 </div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 mb-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-sm font-semibold text-foreground"
                       >Private</span
                     >
                     <span
-                      class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-raised text-foreground-soft"
+                      class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-surface-secondary text-foreground-soft"
                     >
                       Default
                     </span>
@@ -274,7 +278,7 @@
                   />
                 </div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 mb-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-sm font-semibold text-foreground"
                       >Public image</span
                     >
@@ -295,7 +299,7 @@
                   />
                 </div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 mb-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-sm font-semibold text-foreground"
                       >Shared link</span
                     >
@@ -379,7 +383,7 @@
               href="https://github.com/{GITHUB.REPO_OWNER}/{GITHUB.REPO_NAME}/issues/new"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-3 py-2 bg-info-surface hover:bg-info-surface-strong text-on-info-surface text-sm font-medium rounded-lg transition-colors"
+              class={buttonVariants({ variant: 'secondary', size: 'sm' })}
             >
               <Icon icon="ph:plus" class="w-4 h-4" />
               Create New Issue
@@ -420,35 +424,37 @@
     </div>
 
     <div class="mt-16 text-center">
-      <div class="bg-card rounded-2xl border border-border/50 p-8">
+      <div
+        class="min-w-0 rounded-2xl border border-border bg-surface p-5 text-center shadow-surface sm:p-8"
+      >
         <Icon
           icon="ph:chat-circle-text"
-          class="h-12 w-12 text-foreground-subtle mx-auto mb-4"
+          class="mx-auto mb-4 size-12 text-foreground-muted"
         />
-        <h3 class="text-xl font-semibold text-foreground mb-2">
+        <h3 class="mb-2 text-xl font-semibold text-foreground">
           Still have questions?
         </h3>
-        <p class="text-foreground-muted mb-6">
+        <p class="mb-6 text-foreground-muted [overflow-wrap:anywhere]">
           Can't find the answer you're looking for? Please get in touch with us
           for further assistance.
         </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <div class="flex flex-wrap justify-center gap-3">
           <a
             href="https://github.com/{GITHUB.REPO_OWNER}/{GITHUB.REPO_NAME}/issues"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-6 py-3 bg-foreground hover:bg-foreground/90 text-background font-medium rounded-xl transition-colors duration-200"
+            class={buttonVariants({ variant: 'primary', size: 'lg' })}
           >
-            <Icon icon="ph:github-logo" class="h-5 w-5 mr-2" />
+            <Icon icon="ph:github-logo" class="mr-2 size-5 shrink-0" />
             Report an Issue
           </a>
           <a
             href="https://docs.slinkapp.io"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-6 py-3 bg-card hover:bg-muted text-foreground font-medium rounded-xl border border-border transition-colors duration-200"
+            class={buttonVariants({ variant: 'outline', size: 'lg' })}
           >
-            <Icon icon="ph:book-open" class="h-5 w-5 mr-2" />
+            <Icon icon="ph:book-open" class="mr-2 size-5 shrink-0" />
             View Documentation
           </a>
         </div>

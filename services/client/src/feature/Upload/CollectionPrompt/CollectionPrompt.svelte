@@ -80,10 +80,13 @@
 </script>
 
 {#if !dismissed}
-  <div class={cn(cardTheme({ elevation: 'flat' }), 'p-5 space-y-4', className)}>
+  <div
+    data-slot="collection-banner"
+    class={cn(cardTheme({ elevation: 'flat' }), 'p-5 space-y-4', className)}
+  >
     <div class="flex items-start gap-4">
       <div
-        class="w-10 h-10 rounded-xl bg-muted/70 flex items-center justify-center shrink-0 border border-border/50"
+        class="w-10 h-10 rounded-xl bg-surface-secondary flex items-center justify-center shrink-0 border border-border"
       >
         {#if step === 'published'}
           <Icon icon="ph:link-simple" class="w-5 h-5 text-foreground-muted" />
@@ -160,6 +163,7 @@
                   size="xs"
                   rounded="sm"
                   spacing="tight"
+                  class="whitespace-nowrap"
                   loading={pending}
                   disabled={pending}
                   onclick={() => onCreate?.(name)}
@@ -172,20 +176,22 @@
           {:else if step === 'created'}
             <div class="flex flex-wrap items-center gap-2">
               <Button
-                variant="soft-blue"
+                variant="secondary"
                 size="sm"
                 rounded="full"
                 spacing="tight"
+                class="whitespace-nowrap"
                 onclick={onView}
               >
                 <Icon icon="ph:arrow-square-out" class="h-3.5 w-3.5" />
                 View collection
               </Button>
               <Button
-                variant="glass"
+                variant="outline"
                 size="sm"
                 rounded="full"
                 spacing="tight"
+                class="whitespace-nowrap"
                 loading={share?.isLoading}
                 disabled={share?.isLoading}
                 onclick={() => share?.load()}
@@ -200,20 +206,22 @@
 
               <div class="flex flex-wrap items-center gap-2">
                 <Button
-                  variant="soft-blue"
+                  variant="secondary"
                   size="sm"
                   rounded="full"
                   spacing="tight"
+                  class="whitespace-nowrap"
                   onclick={onView}
                 >
                   <Icon icon="ph:arrow-square-out" class="h-3.5 w-3.5" />
                   View collection
                 </Button>
                 <Button
-                  variant="glass"
+                  variant="outline"
                   size="sm"
                   rounded="full"
                   spacing="tight"
+                  class="whitespace-nowrap"
                   onclick={() => share?.unpublish()}
                 >
                   <Icon icon="ph:eye-slash" class="h-3.5 w-3.5" />

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calendarVariants } from '@heroui/styles/components/calendar';
   import { Calendar as CalendarPrimitive } from 'bits-ui';
 
   import { cn } from '@slink/utils/ui/index.js';
@@ -12,6 +13,6 @@
 
 <CalendarPrimitive.Heading
   bind:ref
-  class={cn('px-(--cell-size) text-sm font-medium', className)}
+  class={cn(calendarVariants().heading(), 'text-center', className)}
   {...restProps}
 />

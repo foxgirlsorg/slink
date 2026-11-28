@@ -33,9 +33,9 @@
   }: Props = $props();
 </script>
 
-<div class="space-y-3">
+<div class="flex min-w-0 flex-col gap-2">
   {#if label}
-    <label for={id} class="block text-sm font-medium text-foreground mb-3">
+    <label for={id} class="text-foreground block text-sm font-medium">
       {label}
       {#if required}
         <span class="text-danger ml-1">*</span>
@@ -43,35 +43,21 @@
     </label>
   {/if}
 
-  <div class="relative">
-    {#if leftIcon}
-      <div
-        class="absolute left-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
-      >
-        {@render leftIcon()}
-      </div>
-    {/if}
-
-    <DatePicker
-      bind:value
-      {placeholder}
-      {disabled}
-      {id}
-      {name}
-      {leftIcon}
-      class={cn(
-        leftIcon && 'pl-12',
-        error && 'border-danger focus-visible:ring-danger/20',
-        classNameProp,
-      )}
-      aria-describedby={error ? `${id}-error` : undefined}
-      aria-invalid={!!error}
-      {...restProps}
-    />
-  </div>
+  <DatePicker
+    bind:value
+    {placeholder}
+    {disabled}
+    {id}
+    {name}
+    {leftIcon}
+    class={cn('min-w-0', classNameProp)}
+    aria-describedby={error ? `${id}-error` : undefined}
+    aria-invalid={!!error}
+    {...restProps}
+  />
 
   {#if error}
-    <p id={error ? `${id}-error` : undefined} class="text-sm text-danger mt-2">
+    <p id={error ? `${id}-error` : undefined} class="text-danger text-sm">
       {error}
     </p>
   {/if}

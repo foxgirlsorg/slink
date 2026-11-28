@@ -4,7 +4,7 @@
 
 <div class="group/shortcut">
   <div
-    class="flex items-center gap-4 rounded-full py-[9px] pl-5 pr-2.5 bg-muted/70 dark:bg-foreground-muted/5 border border-border/60 dark:border-border/60 transition-colors duration-200"
+    class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full py-[9px] pl-5 pr-2.5 bg-surface-secondary border border-border transition-colors duration-200"
   >
     <span
       class="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-foreground-muted dark:text-foreground-subtle"

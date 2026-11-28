@@ -41,21 +41,22 @@
 
 <nav
   data-slot="navbar"
-  class="flex flex-grow h-14 items-center justify-between px-4 sm:px-6 lg:px-8"
+  class="flex h-14 min-w-0 flex-1 items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8"
 >
-  <div class="flex items-center">
+  <div class="flex min-w-0 items-center">
     {#if showLogo}
       <a
         href="/"
-        class="flex items-center gap-3 hover:opacity-80 transition-opacity duration-200 group"
+        class="group flex min-w-0 items-center gap-2 transition-opacity duration-200 hover:opacity-80 sm:gap-3"
       >
         <div
-          class="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-foreground-solid/10 to-foreground-solid/5 border border-foreground-solid/10 group-hover:border-foreground-solid/20 group-hover:scale-105 transition-all duration-200"
+          class="flex size-8 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105"
         >
-          <BrandLogo class="h-5 w-5" />
+          <BrandLogo class="size-6" />
         </div>
         <span
-          class="font-semibold text-foreground tracking-tight text-lg hidden sm:inline-block"
+          class="min-w-0 truncate text-base font-semibold tracking-tight text-foreground sm:text-lg"
+          title={customization.siteName}
         >
           {customization.siteName}</span
         >
@@ -63,7 +64,7 @@
     {/if}
   </div>
 
-  <div class="flex items-center gap-3 -ml-4">
+  <div class="flex shrink-0 items-center gap-2 sm:gap-3">
     {@render children?.()}
 
     {#if showUploadButton}
@@ -73,19 +74,20 @@
             <Button
               {...props}
               href="/upload"
-              variant="glass"
+              variant="primary"
               size="sm"
               rounded="full"
               spacing="relaxed"
               id="uploadImageLink"
+              class="shrink-0 whitespace-nowrap"
             >
-              <Icon icon="ph:upload-simple" class="h-3 w-3 sm:h-4 sm:w-4" />
-              Upload
+              <Icon icon="ph:upload-simple" class="size-4 shrink-0" />
+              <span class="sr-only sm:not-sr-only">Upload</span>
             </Button>
           {/snippet}
         </HoverCard.Trigger>
         <HoverCard.Content
-          variant="glass"
+          variant="default"
           size="sm"
           rounded="xl"
           width="auto"
@@ -96,18 +98,21 @@
         >
           <div class="flex flex-col gap-2">
             <div class="flex items-center gap-2">
-              <Icon icon="ph:cloud-arrow-up" class="h-4 w-4 text-info" />
+              <Icon
+                icon="ph:cloud-arrow-up"
+                class="size-4 shrink-0 text-accent"
+              />
               <span class="text-sm font-semibold">Upload Image</span>
             </div>
-            <p class="text-xs text-foreground-muted leading-relaxed">
+            <p class="text-xs leading-relaxed text-foreground-muted">
               Share your media with others by uploading them and organizing them
               into collections.
             </p>
             <div
-              class="flex items-center justify-between pt-1.5 border-t border-border/30"
+              class="flex items-center justify-between gap-2 border-t border-border pt-2"
             >
               <span
-                class="text-[10px] uppercase tracking-wider text-foreground-muted/60 font-medium"
+                class="text-[10px] font-medium tracking-wider text-foreground-muted uppercase"
               >
                 Shortcut
               </span>
@@ -128,12 +133,12 @@
     {#if showLoginButton}
       <Button
         href={page.data.gatewayUrl}
-        variant="glass"
+        variant="primary"
         size="sm"
         rounded="full"
-        class="flex items-center gap-2"
+        class="flex shrink-0 items-center gap-2 whitespace-nowrap"
       >
-        <Icon icon="ph:sign-in" class="h-4 w-4" />
+        <Icon icon="ph:sign-in" class="size-4 shrink-0" />
         <span>Sign In</span>
       </Button>
     {/if}

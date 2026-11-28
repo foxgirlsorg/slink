@@ -6,6 +6,8 @@
   import type { Tag } from '@slink/api/Resources/TagResource';
   import type { CollectionReference } from '@slink/api/Response/Collection/CollectionResponse';
 
+  import { cn } from '@slink/utils/ui';
+
   import CopyZoneAction from '../CopyZoneAction/CopyZoneAction.svelte';
   import DownloadZoneAction from '../DownloadZoneAction/DownloadZoneAction.svelte';
   import ImageActions from '../ImageActions/ImageActions.svelte';
@@ -38,15 +40,26 @@
   const compactAnchor = $derived(
     responsive && compactTierActive ? responsiveAnchor : undefined,
   );
+
+  // Table cells (responsive) render the bar flat: no bordered pill around it,
+  // and the actions never wrap onto a second line.
+  const groupVariant = $derived(responsive ? 'ghost' : 'default');
+  const groupPadding = $derived(responsive ? 'none' : 'sm');
+  const groupClass = $derived(
+    cn(
+      'max-w-full shrink-0 flex-nowrap items-center',
+      !responsive && 'rounded-full shadow-surface',
+    ),
+  );
 </script>
 
 {#snippet fullBar(active: boolean)}
   <ButtonGroup
-    variant="glass"
+    variant={groupVariant}
     size="md"
     gap="xs"
-    padding="sm"
-    class="rounded-full"
+    padding={groupPadding}
+    class={groupClass}
     role="toolbar"
     aria-label="Image actions"
   >
@@ -64,11 +77,11 @@
 
 {#snippet compactBar(active: boolean)}
   <ButtonGroup
-    variant="glass"
+    variant={groupVariant}
     size="md"
     gap="xs"
-    padding="sm"
-    class="rounded-full"
+    padding={groupPadding}
+    class={groupClass}
     role="toolbar"
     aria-label="Image actions"
   >

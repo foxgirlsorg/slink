@@ -1,8 +1,10 @@
+import { linkVariants } from '@heroui/styles/components/link';
 import { tv } from 'tailwind-variants';
 
+// HeroUI link, in muted text with the arrow nudging left on hover.
 export const backLinkVariants = tv({
   slots: {
-    base: 'group inline-flex items-center gap-1.5 text-sm text-foreground-muted hover:text-foreground transition-colors duration-200',
-    icon: 'w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5',
+    base: `${linkVariants().base()} group max-w-full min-w-0 gap-1.5 text-sm text-foreground-muted no-underline hover:text-foreground hover:no-underline`,
+    icon: 'size-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5',
   },
 });

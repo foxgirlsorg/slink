@@ -41,7 +41,10 @@
   };
 
   const articleProps = $derived({
-    class: cn(cardClass(isSelected), 'cursor-pointer'),
+    class: cn(
+      cardClass(isSelected),
+      'min-w-0 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    ),
     onclick: select,
     onkeydown: handleKeydown,
     role: 'button' as const,

@@ -156,7 +156,7 @@
           {:else}
             <div class="flex flex-col items-center gap-2 py-4">
               <div
-                class="bg-muted flex h-10 w-10 items-center justify-center rounded-full"
+                class="bg-default flex h-10 w-10 items-center justify-center rounded-full"
               >
                 <Icon
                   icon="ph:magnifying-glass"

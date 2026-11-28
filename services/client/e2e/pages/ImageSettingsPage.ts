@@ -26,7 +26,7 @@ export class ImageSettingsPage extends BasePage {
 
   get maxSizeItem(): Locator {
     return this.page
-      .locator('div.relative.flex-col', { has: this.maxSizeInput })
+      .locator('[data-slot="setting-item"]', { has: this.maxSizeInput })
       .last();
   }
 

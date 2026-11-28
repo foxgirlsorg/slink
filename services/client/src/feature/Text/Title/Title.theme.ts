@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 export const TitleTheme = cva(
-  'bg-gradient-to-r from-foreground-soft to-foreground dark:to-foreground-muted bg-clip-text text-transparent',
+  'text-foreground tracking-tight [overflow-wrap:anywhere]',
   {
     variants: {
       size: {

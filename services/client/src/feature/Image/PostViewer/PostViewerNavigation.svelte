@@ -18,7 +18,7 @@
 
 <div class={cn('flex flex-col gap-2', className)}>
   <Button
-    variant="glass-dark"
+    variant="secondary"
     size="icon"
     rounded="full"
     motion={hasPrev ? 'subtle' : 'none'}
@@ -30,7 +30,7 @@
   </Button>
 
   <Button
-    variant="glass-dark"
+    variant="secondary"
     size="icon"
     rounded="full"
     motion={hasNext ? 'subtle' : 'none'}

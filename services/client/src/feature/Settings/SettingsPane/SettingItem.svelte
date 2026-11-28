@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Button } from '@slink/ui/components/button';
   import { Tooltip } from '@slink/ui/components/tooltip';
+  import { mergeProps } from 'bits-ui';
   import type { Snippet } from 'svelte';
   import { type VariantProps, tv } from 'tailwind-variants';
 
@@ -12,20 +13,21 @@
 
   const settingItem = tv({
     slots: {
-      container: 'px-4 py-4 flex-1 min-w-0',
-      labelArea: 'min-w-0',
-      control: '',
+      container: 'min-w-0 px-5 py-4',
+      labelArea: 'min-w-0 flex-1',
+      control: 'min-w-0',
     },
     variants: {
       layout: {
         row: {
-          container: 'flex items-center justify-between gap-4 sm:gap-6',
-          labelArea: 'flex-1',
-          control: 'shrink-0',
+          container:
+            'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6',
+          labelArea: 'min-w-0 flex-1',
+          control: 'w-full sm:w-auto sm:max-w-xs sm:shrink-0',
         },
         stacked: {
-          container: 'flex flex-col items-stretch gap-3',
-          labelArea: 'w-full',
+          container: 'flex flex-col gap-3',
+          labelArea: 'w-full min-w-0',
           control: 'w-full',
         },
       },
@@ -93,18 +95,15 @@
   );
 </script>
 
-<button
-  bind:this={triggerRef}
-  class="hidden"
-  type="submit"
-  aria-hidden="true"
-  aria-label="Reset Setting"
-></button>
+<div data-slot="setting-item" class="relative flex flex-col overflow-hidden">
+  <button
+    bind:this={triggerRef}
+    class="hidden"
+    type="submit"
+    aria-hidden="true"
+    aria-label="Reset Setting"
+  ></button>
 
-<div
-  data-slot="setting-item"
-  class="relative flex flex-col hover:bg-muted/50 dark:hover:bg-muted/30 transition-colors duration-150 overflow-hidden"
->
   {#if header}
     {@render header?.()}
   {/if}
@@ -113,24 +112,28 @@
     <div class={labelArea()}>
       {#if label}
         <div class="flex items-center gap-2">
-          <h3 class="text-sm font-medium text-foreground">
+          <h3
+            class="min-w-0 break-words text-sm font-medium text-foreground [overflow-wrap:anywhere]"
+          >
             {@render label?.()}
           </h3>
 
           <div
-            class="flex items-center w-5 h-5 transition-opacity duration-150"
+            class="flex items-center size-6 transition-opacity duration-150"
             class:opacity-0={!shouldShowResetButton || showConfirm}
             class:pointer-events-none={!shouldShowResetButton || showConfirm}
           >
             <Tooltip side="top" size="xs">
-              {#snippet trigger()}
+              {#snippet triggerChild({ props })}
                 <button
+                  {...mergeProps(props, {
+                    onclick: () => (showConfirm = true),
+                  })}
                   type="button"
-                  onclick={() => (showConfirm = true)}
-                  class="inline-flex items-center justify-center w-5 h-5 rounded text-foreground-subtle hover:text-foreground-soft hover:bg-hover transition-colors duration-150"
+                  class="inline-flex items-center justify-center size-6 rounded-lg text-foreground-muted transition-colors duration-150 hover:bg-default hover:text-foreground"
                   aria-label="Reset to default value"
                 >
-                  <Icon icon="lucide:rotate-ccw" class="w-3 h-3" />
+                  <Icon icon="lucide:rotate-ccw" class="size-3.5" />
                 </button>
               {/snippet}
               Reset to {displayValue}
@@ -139,7 +142,9 @@
         </div>
 
         {#if hint}
-          <p class="text-xs text-foreground-muted mt-0.5">
+          <p
+            class="mt-0.5 min-w-0 text-xs/5 text-foreground-muted [overflow-wrap:anywhere]"
+          >
             {@render hint?.()}
           </p>
         {/if}
@@ -154,14 +159,19 @@
   </div>
 
   {#if footer}
-    {@render footer?.()}
+    <!-- Plain helper text under the row: no tinted band. -->
+    <div class="px-5 pb-4 text-xs/5 text-foreground-muted">
+      {@render footer?.()}
+    </div>
   {/if}
 
   {#if showConfirm}
     <div
-      class="absolute inset-0 flex items-center justify-between gap-3 px-4 bg-card animate-in fade-in duration-100 z-10"
+      class="absolute inset-0 z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 overflow-hidden bg-surface px-5 py-2 animate-in fade-in duration-100"
     >
-      <div class="flex items-center gap-2 text-sm text-foreground-muted">
+      <div
+        class="flex min-w-0 items-center gap-2 text-sm text-foreground-muted"
+      >
         <Icon icon="lucide:rotate-ccw" class="w-4 h-4 text-foreground-subtle" />
         <span>
           Reset to <span class="font-medium text-foreground"
@@ -173,12 +183,7 @@
         <Button variant="ghost" size="xs" rounded="lg" onclick={cancelReset}>
           Cancel
         </Button>
-        <Button
-          variant="soft-green"
-          size="xs"
-          rounded="lg"
-          onclick={confirmReset}
-        >
+        <Button variant="primary" size="xs" rounded="lg" onclick={confirmReset}>
           <Icon icon="lucide:check" class="w-3.5 h-3.5 mr-1" />
           Confirm
         </Button>

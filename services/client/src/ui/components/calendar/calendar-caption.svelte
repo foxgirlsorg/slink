@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calendarVariants } from '@heroui/styles/components/calendar';
   import {
     DateFormatter,
     type DateValue,
@@ -31,6 +32,8 @@
     locale: string;
     monthIndex: number;
   } = $props();
+
+  const heading = calendarVariants().heading();
 
   function formatYear(date: DateValue) {
     const dateObj = date.toDate(getLocalTimeZone());
@@ -65,19 +68,21 @@
   <CalendarYearSelect {years} {yearFormat} value={month.year} />
 {/snippet}
 
-{#if captionLayout === 'dropdown'}
-  {@render MonthSelect()}
-  {@render YearSelect()}
-{:else if captionLayout === 'dropdown-months'}
-  {@render MonthSelect()}
-  {#if placeholder}
-    {formatYear(placeholder)}
+<div class={`${heading} flex min-w-0 items-center justify-center gap-1`}>
+  {#if captionLayout === 'dropdown'}
+    {@render MonthSelect()}
+    {@render YearSelect()}
+  {:else if captionLayout === 'dropdown-months'}
+    {@render MonthSelect()}
+    {#if placeholder}
+      <span class="truncate">{formatYear(placeholder)}</span>
+    {/if}
+  {:else if captionLayout === 'dropdown-years'}
+    {#if placeholder}
+      <span class="truncate">{formatMonth(placeholder)}</span>
+    {/if}
+    {@render YearSelect()}
+  {:else}
+    <span class="truncate">{formatMonth(month)} {formatYear(month)}</span>
   {/if}
-{:else if captionLayout === 'dropdown-years'}
-  {#if placeholder}
-    {formatMonth(placeholder)}
-  {/if}
-  {@render YearSelect()}
-{:else}
-  {formatMonth(month)} {formatYear(month)}
-{/if}
+</div>

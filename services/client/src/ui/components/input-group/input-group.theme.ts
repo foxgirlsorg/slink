@@ -1,14 +1,20 @@
+import { inputGroupVariants } from '@heroui/styles/components/input-group';
 import { cva } from 'class-variance-authority';
 
+const group = (variant: 'primary' | 'secondary', fullWidth = false) =>
+  inputGroupVariants({ variant, fullWidth }).base();
+
+// Shell of an input group (field surface, border, focus ring). Maps the legacy
+// variants onto HeroUI's input-group variants: default -> primary field,
+// success -> secondary (muted) field with a success border.
 export const InputGroupShell = cva(
-  'group relative flex w-full items-center overflow-hidden rounded-lg border transition-all duration-200 focus-within:ring-2 focus-within:ring-ring/20',
+  // Focus ring on the whole shell, for inputs that do not carry HeroUI's data-slot.
+  'focus-within:ring-[3px] focus-within:ring-focus/20 w-full items-center',
   {
     variants: {
       variant: {
-        default:
-          'border-border/50 bg-muted/50 hover:bg-muted/70 focus-within:border-border/50',
-        success:
-          'border-success-border/50 dark:border-success-border/15 bg-success-wash/80 dark:bg-success-wash/16 hover:bg-success-wash/50 dark:hover:bg-success-wash/10 focus-within:border-success-border/50 dark:focus-within:border-success-border/15 focus-within:ring-success/20',
+        default: group('primary'),
+        success: `${group('secondary')} border-success/60 focus-within:border-success`,
       },
       size: {
         sm: 'max-w-xs text-xs',
@@ -28,17 +34,19 @@ export const InputGroupShell = cva(
   },
 );
 
+// Text field inside an input group. HeroUI's input-group__input is already
+// borderless and transparent, so only the size and font adjustments remain.
 export const InputGroupField = cva(
-  'w-full bg-transparent border-0 focus:outline-none focus:ring-0 placeholder-foreground-subtle dark:placeholder-foreground-muted',
+  `${inputGroupVariants().input()} min-w-0 placeholder:text-field-placeholder`,
   {
     variants: {
       variant: {
-        default: 'text-foreground-soft',
-        success: 'text-success-text',
+        default: 'text-field-foreground',
+        success: 'text-success-foreground',
       },
       size: {
         sm: 'px-3 py-2 text-xs',
-        md: 'px-4 py-2.5 text-sm',
+        md: 'px-3 py-2 text-sm',
         lg: 'px-4 py-3 text-base',
       },
       mono: {

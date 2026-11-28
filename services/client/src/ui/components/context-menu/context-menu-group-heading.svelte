@@ -3,6 +3,8 @@
 
   import { cn } from '@slink/utils/ui/index.js';
 
+  import { contextMenuSectionClass } from './context-menu-item.theme';
+
   let {
     ref = $bindable(null),
     class: className,
@@ -18,7 +20,8 @@
   data-slot="context-menu-group-heading"
   data-inset={inset}
   class={cn(
-    'text-foreground px-2 py-1.5 text-sm font-medium data-[inset]:pl-8',
+    contextMenuSectionClass,
+    'min-w-0 truncate px-2 pt-1.5 pb-1 text-xs font-medium text-foreground-muted data-[inset]:ps-8',
     className,
   )}
   {...restProps}

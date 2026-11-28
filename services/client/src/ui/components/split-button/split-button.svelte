@@ -33,10 +33,10 @@
 </script>
 
 <Button
-  variant="toggle"
+  variant="outline"
   size="xs"
   {rounded}
-  class="group p-0.5 [&>div]:!p-0 active:scale-[0.97] transition-all duration-150 {customClass}"
+  class="group h-auto max-w-full p-0.5 active:scale-[0.97] transition-all duration-150 {customClass}"
   {onclick}
 >
   <div class={wrapper()}>

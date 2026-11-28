@@ -53,10 +53,10 @@
 </script>
 
 <div class="relative">
-  <Filter.Container variant="neon">
+  <Filter.Container variant="default">
     <Filter.Group direction="responsive" breakpoint="lg" gap="md" grow>
       <Filter.Group grow>
-        <Filter.Icon icon="lucide:search" variant="neon" />
+        <Filter.Icon icon="lucide:search" variant="default" />
         <Filter.Field
           value={feed.filters.search.value}
           onValueChange={(value) => feed.applyFilters({ search: value })}

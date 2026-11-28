@@ -21,6 +21,7 @@
     onFilterChange?: (filter: ImageFilter) => void;
     resizeParams?: Partial<ImageParams>;
     onPublished?: (shareId: string) => void | Promise<void>;
+    variant?: 'card' | 'plain';
   }
 
   let {
@@ -30,6 +31,7 @@
     onFilterChange,
     resizeParams = {},
     onPublished,
+    variant = 'card',
   }: Props = $props();
 
   const state = new ShareCardState({
@@ -40,11 +42,13 @@
   });
 </script>
 
-<Share.Panel state={state.share} variant="card">
+<Share.Panel state={state.share} {variant}>
   {#snippet body()}
     {#if image.supportsFormatConversion}
       <div class="mb-8">
-        <h2 class="text-lg font-semibold text-foreground mb-3">Format</h2>
+        <h2 class="text-lg font-semibold tracking-tight text-foreground mb-3">
+          Format
+        </h2>
         <FormatPicker
           value={state.selectedFormat}
           originalFormat={state.originalFormat}
@@ -54,7 +58,9 @@
       </div>
     {/if}
 
-    <h2 class="text-lg font-semibold text-foreground mb-3">Share</h2>
+    <h2 class="text-lg font-semibold tracking-tight text-foreground mb-3">
+      Share
+    </h2>
 
     <div class="mb-4">
       <Share.AttributeChips>
@@ -70,23 +76,23 @@
       </Share.AttributeChips>
     </div>
 
-    <ShareLinkCopy
-      value={state.directLink}
-      shareUrl={state.shareUrl}
-      imageAlt={image.id}
-      isLoading={state.isLoading}
-      onBeforeCopy={state.ensurePublished}
-    />
+    <div class="min-w-0 max-w-full [overflow-wrap:anywhere]">
+      <ShareLinkCopy
+        value={state.directLink}
+        shareUrl={state.shareUrl}
+        imageAlt={image.id}
+        isLoading={state.isLoading}
+        onBeforeCopy={state.ensurePublished}
+      />
+    </div>
 
     <Notice variant="info" size="xs" class="mt-4">
-      <span class="flex items-center justify-between">
-        <span class="flex items-center gap-2">
+      <span class="flex flex-wrap items-center justify-between gap-2">
+        <span class="flex min-w-0 items-center gap-2">
           <Icon icon="lucide:clipboard-copy" class="h-3.5 w-3.5 shrink-0" />
           <span>Select option to copy</span>
         </span>
-        <span
-          class="flex items-center gap-1.5 pl-3 border-l border-accent-border dark:border-accent"
-        >
+        <span class="flex items-center gap-1.5 pl-3 border-l border-border">
           <span class="text-[10px] uppercase tracking-wide opacity-60"
             >Quick</span
           >

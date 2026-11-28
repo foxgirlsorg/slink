@@ -42,9 +42,10 @@
     {#snippet child({ props })}
       <Button
         {...props}
-        variant="soft-accent"
+        variant="outline"
         rounded="full"
         size="sm"
+        class="whitespace-nowrap"
         {disabled}
       >
         <Icon icon="ph:folder-simple" class="w-3.5 h-3.5" />
@@ -64,7 +65,7 @@
       {selectedIds}
       isLoading={picker.catalog.isLoading}
       {disabled}
-      variant="glass"
+      variant="popover"
       onToggle={picker.toggle}
       create={picker.create}
       onSearch={(term) => picker.catalog.search(term)}

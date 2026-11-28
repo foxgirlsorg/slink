@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { Button } from '@slink/ui/components/button';
+
   import { bytesToSize } from '#lib/utils/bytesConverter.js';
   import Icon from '@iconify/svelte';
 
@@ -15,21 +17,17 @@
 
 {#if progress.isCompleted && onViewAll}
   <div
-    class="mt-3 pt-3 flex items-center justify-between border-t border-border/50"
+    class="mt-3 pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border"
   >
-    <span class="text-xs text-foreground-muted">
+    <span class="text-xs text-foreground-muted whitespace-nowrap">
       {bytesToSize(progress.totalBytes)}
     </span>
-    <button
-      type="button"
-      onclick={onViewAll}
-      class="group/link inline-flex items-center gap-1.5 text-xs font-medium text-foreground-muted hover:text-foreground-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded"
-    >
+    <Button type="button" variant="ghost" size="sm" onclick={onViewAll}>
       View all
       <Icon
         icon="ph:arrow-right"
-        class="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5"
+        class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
       />
-    </button>
+    </Button>
   </div>
 {/if}

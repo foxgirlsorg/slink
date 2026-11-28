@@ -22,13 +22,13 @@
 
   const sortableList = tv({
     slots: {
-      base: '',
-      item: '',
+      base: 'flex min-w-0 flex-col',
+      item: 'min-w-0 rounded-xl transition-[opacity,box-shadow] duration-150 motion-reduce:transition-none',
     },
     variants: {
       dragging: {
         true: {
-          item: 'opacity-50',
+          item: 'opacity-60 shadow-overlay',
         },
       },
     },

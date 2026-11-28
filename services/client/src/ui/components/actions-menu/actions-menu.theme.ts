@@ -1,12 +1,13 @@
+import { buttonVariants as heroButtonVariants } from '@heroui/styles/components/button';
 import { type VariantProps, tv } from 'tailwind-variants';
 
+// HeroUI ghost icon-only button, compact 32px square for row actions.
 export const actionsMenuTriggerTheme = tv({
-  base: 'inline-flex items-center justify-center rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
+  base: `${heroButtonVariants({ variant: 'ghost', isIconOnly: true })} h-8 w-8 rounded-md`,
   variants: {
     tone: {
-      ghost:
-        'p-1.5 text-foreground-subtle hover:text-foreground-soft hover:bg-muted',
-      dark: 'p-1 text-on-surface-inverse/40 hover:text-on-surface-inverse/70 hover:bg-on-surface-inverse/5 focus-visible:ring-on-surface-inverse/30',
+      ghost: 'text-foreground-subtle hover:bg-muted hover:text-foreground-soft',
+      dark: 'text-on-surface-inverse/40 hover:bg-on-surface-inverse/5 hover:text-on-surface-inverse/70 focus-visible:ring-on-surface-inverse/30',
     },
   },
   defaultVariants: {

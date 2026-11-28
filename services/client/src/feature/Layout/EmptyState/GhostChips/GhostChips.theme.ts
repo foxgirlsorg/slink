@@ -1,3 +1,4 @@
+import { skeletonVariants } from '@heroui/styles/components/skeleton';
 import { cva } from 'class-variance-authority';
 
 export const ghostChipsVariants = cva(
@@ -5,7 +6,7 @@ export const ghostChipsVariants = cva(
 );
 
 export const ghostChipVariants = cva(
-  'h-7 rounded-full border border-border/80 dark:border-border-strong/50 bg-muted dark:bg-muted/50',
+  `${skeletonVariants({ animationType: 'pulse' })} h-7 rounded-full`,
   {
     variants: {
       width: {
