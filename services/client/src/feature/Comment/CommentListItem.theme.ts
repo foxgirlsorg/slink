@@ -2,16 +2,16 @@ import { cva } from 'class-variance-authority';
 import type { VariantProps } from 'class-variance-authority';
 
 export const commentListItemTheme = cva(
-  'group flex gap-3 p-2 transition-colors',
+  'group flex min-w-0 gap-3 rounded-xl p-3 transition-colors',
   {
     variants: {
       deleted: {
-        true: 'opacity-50',
+        true: 'opacity-60',
         false: '',
       },
       editing: {
-        true: 'bg-on-surface-inverse/5 border-l-2 border-on-surface-inverse/40',
-        false: 'hover:bg-on-surface-inverse/5 rounded-lg',
+        true: 'border-l-2 border-primary bg-accent-soft',
+        false: 'hover:bg-surface-secondary',
       },
     },
     defaultVariants: {

@@ -6,6 +6,7 @@
     DropdownSimpleGroup,
     DropdownSimpleItem,
   } from '@slink/ui/components';
+  import { Button } from '@slink/ui/components/button';
   import * as HoverCard from '@slink/ui/components/hover-card';
   import { Tooltip } from '@slink/ui/components/tooltip';
 
@@ -89,7 +90,7 @@
   })}
 >
   <HoverCard.Root openDelay={300} closeDelay={100}>
-    <HoverCard.Trigger class="shrink-0 pt-0.5 cursor-pointer">
+    <HoverCard.Trigger class="shrink-0 cursor-pointer pt-0.5">
       <UserAvatar
         size="sm"
         user={{
@@ -97,7 +98,11 @@
         }}
       />
     </HoverCard.Trigger>
-    <HoverCard.Content side="top" align="start" class="w-64 p-3">
+    <HoverCard.Content
+      side="top"
+      align="start"
+      class="w-64 max-w-[calc(100vw-2rem)] p-3"
+    >
       <div class="flex items-center gap-3">
         <UserAvatar
           size="md"
@@ -105,8 +110,8 @@
             displayName: comment.author?.displayName ?? '',
           }}
         />
-        <div class="flex-1 min-w-0">
-          <p class="font-medium text-sm text-on-surface-inverse">
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-medium text-foreground">
             {@render authorName()}
           </p>
         </div>
@@ -114,50 +119,50 @@
     </HoverCard.Content>
   </HoverCard.Root>
 
-  <div class="flex-1 min-w-0">
-    <div class="flex items-center gap-2 mb-1">
-      <span class="text-sm font-medium text-on-surface-inverse/90 truncate">
+  <div class="flex min-w-0 flex-1 flex-col gap-1">
+    <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+      <span
+        class="min-w-0 max-w-full truncate text-sm font-medium text-foreground"
+      >
         {@render authorName()}
       </span>
-      <span class="text-xs text-on-surface-inverse/40 shrink-0">
+      <span class="shrink-0 whitespace-nowrap text-xs text-foreground-muted">
         <FormattedDate date={comment.createdAt.timestamp} />
       </span>
       {#if comment.isEdited}
-        <span class="text-xs text-on-surface-inverse/30 shrink-0">(edited)</span
+        <span class="shrink-0 whitespace-nowrap text-xs text-foreground-muted"
+          >(edited)</span
         >
       {/if}
 
-      <div class="ml-auto shrink-0 flex items-center gap-1">
+      <div class="ml-auto flex shrink-0 items-center gap-1">
         {#if !comment.isDeleted && !isEditing}
-          <Tooltip side="top" size="xs" variant="dark">
+          <Tooltip side="top" size="xs">
             {#snippet trigger()}
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Reply"
                 onclick={onReply}
-                class="p-1 text-on-surface-inverse/40 hover:text-on-surface-inverse/70 rounded transition-colors"
               >
-                <Icon icon="ph:arrow-bend-up-left" class="w-4 h-4" />
-              </button>
+                <Icon icon="ph:arrow-bend-up-left" class="size-4" />
+              </Button>
             {/snippet}
             Reply
           </Tooltip>
         {/if}
 
         {#if showDropdown}
-          <ActionsMenu
-            tone="dark"
-            contentVariant="dark"
-            label="Comment actions"
-          >
+          <ActionsMenu label="Comment actions">
             {#if !deleteConfirmOpen}
               {#if isAuthor}
                 <DropdownSimpleGroup>
                   <DropdownSimpleItem
-                    variant="dark"
                     on={{ click: onEdit }}
                     disabled={!canEdit}
                   >
                     {#snippet icon()}
-                      <Icon icon="heroicons:pencil" class="w-4 h-4" />
+                      <Icon icon="heroicons:pencil" class="size-4" />
                     {/snippet}
                     Edit
                   </DropdownSimpleItem>
@@ -167,13 +172,12 @@
               {#if canDelete}
                 <DropdownSimpleGroup>
                   <DropdownSimpleItem
-                    variant="dark"
                     danger
                     on={{ click: handleDeleteClick }}
                     closeOnSelect={false}
                   >
                     {#snippet icon()}
-                      <Icon icon="heroicons:trash" class="w-4 h-4" />
+                      <Icon icon="heroicons:trash" class="size-4" />
                     {/snippet}
                     Delete
                   </DropdownSimpleItem>
@@ -194,9 +198,9 @@
 
     {#if comment.referencedComment}
       <div
-        class="mb-2 pl-2 border-l-2 border-on-surface-inverse/20 text-xs text-on-surface-inverse/50"
+        class="mb-1 min-w-0 border-l-2 border-separator pl-3 text-xs text-foreground-muted"
       >
-        <span class="font-medium">
+        <span class="font-medium [overflow-wrap:anywhere]">
           {#if comment.referencedComment.author}
             @{comment.referencedComment.author.displayName}
           {:else}
@@ -206,10 +210,10 @@
         {#if comment.referencedComment.isDeleted}
           <span class="ml-1 italic">[deleted]</span>
         {:else}
-          <p class="mt-0.5 line-clamp-1">
+          <p class="mt-0.5 line-clamp-1 [overflow-wrap:anywhere]">
             <HashtagText
               text={comment.referencedComment.displayContent}
-              variant="glass"
+              variant="secondary"
               size="sm"
               onBeforeNavigate={onHashtagClick}
             />
@@ -219,22 +223,22 @@
     {/if}
 
     {#if comment.isDeleted}
-      <p class="text-sm text-on-surface-inverse/80">
+      <p class="text-sm italic text-foreground-muted [overflow-wrap:anywhere]">
         <CommentText
           content={comment.displayContent}
           isDeleted={true}
-          variant="glass"
+          variant="secondary"
           size="sm"
-          deletedClass="text-on-surface-inverse/40 italic"
+          deletedClass="text-foreground-muted italic"
         />
       </p>
     {:else}
       <p
-        class="text-sm text-on-surface-inverse/80 whitespace-pre-wrap wrap-break-word"
+        class="whitespace-pre-wrap text-sm text-foreground [overflow-wrap:anywhere]"
       >
         <CommentText
           content={comment.displayContent}
-          variant="glass"
+          variant="secondary"
           size="sm"
           onBeforeNavigate={onHashtagClick}
         />

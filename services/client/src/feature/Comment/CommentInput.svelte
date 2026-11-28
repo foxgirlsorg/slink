@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { textAreaVariants } from '@heroui/styles/components/textarea';
   import { Button } from '@slink/ui/components/button';
 
   import Icon from '@iconify/svelte';
@@ -92,85 +93,92 @@
   {/if}
 {/snippet}
 
-<div class="mt-4 pt-4 border-t border-on-surface-inverse/10">
+<div class="flex min-w-0 flex-col gap-2 border-t border-separator pt-3">
   {#if activeRef}
-    <div class="mb-2 px-3 py-2 bg-on-surface-inverse/5 rounded-lg">
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-xs text-on-surface-inverse/60">
+    <div
+      class="flex min-w-0 flex-col gap-1 rounded-xl bg-surface-secondary px-3 py-2"
+    >
+      <div class="flex min-w-0 items-start justify-between gap-2">
+        <span
+          class="min-w-0 text-xs text-foreground-muted [overflow-wrap:anywhere]"
+        >
           {#if isEditing}
-            Editing reply to <span
-              class="font-medium text-on-surface-inverse/80"
-            >
+            Editing reply to <span class="font-medium text-foreground">
               {@render refAuthorName()}
             </span>
           {:else}
-            Replying to <span class="font-medium text-on-surface-inverse/80">
+            Replying to <span class="font-medium text-foreground">
               {@render refAuthorName()}
             </span>
           {/if}
         </span>
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
+          class="shrink-0"
+          aria-label="Cancel"
           onclick={handleCancel}
-          class="p-1 text-on-surface-inverse/40 hover:text-on-surface-inverse/80 transition-colors"
         >
-          <Icon icon="heroicons:x-mark" class="w-3 h-3" />
-        </button>
+          <Icon icon="heroicons:x-mark" class="size-4" />
+        </Button>
       </div>
-      <p class="text-xs text-on-surface-inverse/50 line-clamp-2">
+      <p
+        class="line-clamp-2 text-xs text-foreground-muted [overflow-wrap:anywhere]"
+      >
         {@html activeRef.displayContent.toFormattedHtml()}
       </p>
     </div>
   {/if}
 
+  <textarea
+    bind:this={textArea}
+    bind:value={content}
+    onkeydown={handleKeyDown}
+    class={textAreaVariants({ fullWidth: true, variant: 'primary' }) +
+      ' min-h-20 w-full min-w-0 resize-y [overflow-wrap:anywhere]'}
+    rows="2"
+    placeholder={isEditing
+      ? 'Edit your comment...'
+      : activeRef
+        ? activeRef.author
+          ? `Reply to @${activeRef.author.displayName}...`
+          : 'Reply...'
+        : 'Write a comment...'}
+    disabled={isSubmitting}></textarea>
+
   <div
-    class="relative flex items-center bg-on-surface-inverse/10 border border-on-surface-inverse/20 rounded-full transition-all duration-200 focus-within:ring-1 focus-within:ring-on-surface-inverse/30 focus-within:border-on-surface-inverse/30"
+    class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2"
   >
-    <textarea
-      bind:this={textArea}
-      bind:value={content}
-      onkeydown={handleKeyDown}
-      class="flex-1 px-4 py-2.5 pr-12 text-sm bg-transparent text-on-surface-inverse/90 placeholder-on-surface-inverse/40 resize-none focus:outline-none"
-      rows="1"
-      placeholder={isEditing
-        ? 'Edit your comment...'
-        : activeRef
-          ? activeRef.author
-            ? `Reply to @${activeRef.author.displayName}...`
-            : 'Reply...'
-          : 'Write a comment...'}
-      disabled={isSubmitting}></textarea>
-    <div class="absolute right-1.5 flex items-center gap-1">
+    <p class="min-w-0 text-xs text-foreground-muted [overflow-wrap:anywhere]">
+      Use **bold** and *italic* for formatting • ⌘+Enter to submit
+    </p>
+    <div class="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2">
       {#if isEditing}
         <Button
-          variant="ghost"
+          variant="outline"
           size="icon"
-          rounded="full"
+          aria-label="Cancel edit"
           onclick={handleCancel}
           disabled={isSubmitting}
-          class="size-8! text-on-surface-inverse/40 hover:text-on-surface-inverse/80 hover:bg-on-surface-inverse/10"
         >
-          <Icon icon="heroicons:x-mark" class="w-4 h-4" />
+          <Icon icon="heroicons:x-mark" class="size-4" />
         </Button>
       {/if}
       <Button
-        variant="primary-dark"
+        variant="primary"
         size="icon"
-        rounded="full"
+        aria-label={isEditing ? 'Save comment' : 'Post comment'}
         onclick={handleSubmit}
         disabled={!content.trim() || isSubmitting}
-        class="size-8!"
       >
         {#if isSubmitting}
-          <Icon icon="heroicons:arrow-path" class="w-4 h-4 animate-spin" />
+          <Icon icon="heroicons:arrow-path" class="size-4 animate-spin" />
         {:else if isEditing}
-          <Icon icon="heroicons:check" class="w-4 h-4" />
+          <Icon icon="heroicons:check" class="size-4" />
         {:else}
-          <Icon icon="heroicons:paper-airplane" class="w-4 h-4" />
+          <Icon icon="heroicons:paper-airplane" class="size-4" />
         {/if}
       </Button>
     </div>
   </div>
-  <p class="text-xs text-on-surface-inverse/30 mt-2 pl-4">
-    Use **bold** and *italic* for formatting • ⌘+Enter to submit
-  </p>
 </div>
