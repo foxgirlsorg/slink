@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { avatarVariants } from '@heroui/styles/components/avatar';
   import { Avatar as AvatarPrimitive } from 'bits-ui';
 
   import { cn } from '@slink/utils/ui/index.js';
@@ -13,6 +14,6 @@
 <AvatarPrimitive.Image
   bind:ref
   data-slot="avatar-image"
-  class={cn('aspect-square size-full', className)}
+  class={cn(avatarVariants().image(), 'aspect-square size-full', className)}
   {...restProps}
 />

@@ -42,24 +42,24 @@
   }
 </script>
 
-<DropdownMenu.Item {...props} onSelect={handleClick}>
-  <span
-    class={dropdownSimpleItemTheme({
-      variant,
-      danger,
-      disabled,
-      state: loading ? 'loading' : 'normal',
-    })}
-  >
-    <div class={dropdownSimpleItemIconTheme()}>
-      {#if loading}
-        <Loader variant="minimal" size="xs" />
-      {:else}
-        {@render icon?.()}
-      {/if}
-    </div>
-    <span class={dropdownSimpleItemTextTheme()}>
-      {@render children?.()}
-    </span>
+<DropdownMenu.Item
+  {...props}
+  onSelect={handleClick}
+  class={dropdownSimpleItemTheme({
+    variant,
+    danger,
+    disabled,
+    state: loading ? 'loading' : 'normal',
+  })}
+>
+  <div class={dropdownSimpleItemIconTheme()}>
+    {#if loading}
+      <Loader variant="minimal" size="xs" />
+    {:else}
+      {@render icon?.()}
+    {/if}
+  </div>
+  <span class={dropdownSimpleItemTextTheme()}>
+    {@render children?.()}
   </span>
 </DropdownMenu.Item>

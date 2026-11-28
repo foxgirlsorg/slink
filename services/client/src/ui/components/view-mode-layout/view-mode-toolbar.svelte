@@ -41,15 +41,17 @@
   const hasTrailing = $derived(showPageSize || activeTable !== undefined);
 </script>
 
-<div class="flex flex-col gap-4 lg:flex-row lg:items-center">
+<div class="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-center">
   {#if toolbar}
-    <div class="order-2 lg:order-1 flex-1 min-w-0">
+    <div class="order-2 min-w-0 flex-1 lg:order-1">
       {@render toolbar(toolbarContext)}
     </div>
   {/if}
 
   {#if activeTable}
-    <div class="order-2 lg:order-1 flex items-center gap-4">
+    <div
+      class="order-2 flex min-w-0 max-w-full flex-wrap items-center gap-4 lg:order-1"
+    >
       <TablePagination
         currentPageIndex={pagination.currentPage - 1}
         totalPages={pagination.totalPages}
@@ -66,7 +68,7 @@
 
   {#if hasTrailing}
     <div
-      class="order-1 lg:order-2 lg:ml-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end"
+      class="order-1 flex min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end lg:order-2 lg:ml-auto"
     >
       {#if showPageSize}
         <PageSizeSelect

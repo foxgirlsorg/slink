@@ -24,6 +24,6 @@
   {@render children?.()}
   <ScrollAreaPrimitive.Thumb
     data-slot="scroll-area-thumb"
-    class="bg-border relative flex-1 rounded-full"
+    class="relative flex-1 rounded-full bg-foreground/15 transition-colors hover:bg-foreground/30"
   />
 </ScrollAreaPrimitive.Scrollbar>

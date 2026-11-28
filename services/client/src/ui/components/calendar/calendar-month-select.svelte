@@ -15,7 +15,7 @@
 
 <span
   class={cn(
-    'has-focus:border-ring border-input shadow-xs has-focus:ring-ring/50 has-focus:ring-[3px] relative flex rounded-md border',
+    'calendar-select relative inline-flex rounded-field transition-colors hover:bg-default focus-within:ring-focus focus-within:ring-2',
     className,
   )}
 >
@@ -38,12 +38,12 @@
         {/each}
       </select>
       <span
-        class="[&>svg]:text-foreground-muted flex h-8 select-none items-center gap-1 rounded-md pl-2 pr-1 text-sm font-medium [&>svg]:size-3.5"
+        class="text-foreground flex h-7 select-none items-center gap-1 rounded-field pr-1 pl-2 text-sm font-medium"
         aria-hidden="true"
       >
         {monthItems.find((item) => item.value === value)?.label ||
           selectedMonthItem.label}
-        <ChevronDownIcon class="size-4" />
+        <ChevronDownIcon class="text-foreground-muted size-4 shrink-0" />
       </span>
     {/snippet}
   </CalendarPrimitive.MonthSelect>

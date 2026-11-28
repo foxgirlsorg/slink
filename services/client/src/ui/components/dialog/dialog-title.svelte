@@ -3,6 +3,8 @@
 
   import { cn } from '@slink/utils/ui/index.js';
 
+  import { modalHeadingClass } from './modal.theme.js';
+
   let {
     ref = $bindable(null),
     class: className,
@@ -13,6 +15,10 @@
 <DialogPrimitive.Title
   bind:ref
   data-slot="dialog-title"
-  class={cn('text-lg font-semibold leading-none', className)}
+  class={cn(
+    modalHeadingClass,
+    'min-w-0 text-lg font-semibold leading-tight break-words [overflow-wrap:anywhere]',
+    className,
+  )}
   {...restProps}
 />

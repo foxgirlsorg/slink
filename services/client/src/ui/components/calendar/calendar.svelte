@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { calendarVariants } from '@heroui/styles/components/calendar';
   import { type DateValue, isEqualMonth } from '@internationalized/date';
   import { Calendar as CalendarPrimitive } from 'bits-ui';
   import type { Snippet } from 'svelte';
@@ -16,7 +17,8 @@
     placeholder = $bindable(),
     class: className,
     weekdayFormat = 'short',
-    buttonVariant = 'ghost',
+    // Legacy prop. Kept so existing callers still compile. All nav buttons use HeroUI's calendar nav style.
+    buttonVariant: _buttonVariant = 'ghost',
     captionLayout = 'label',
     locale = getLocale(),
     months: monthsProp,
@@ -53,10 +55,7 @@ get along, so we shut typescript up by casting `value` to `never`.
   bind:placeholder
   {weekdayFormat}
   {disableDaysOutsideMonth}
-  class={cn(
-    'bg-background group/calendar p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',
-    className,
-  )}
+  class={cn(calendarVariants().base(), 'max-w-full', className)}
   {locale}
   {monthFormat}
   {yearFormat}
@@ -65,8 +64,8 @@ get along, so we shut typescript up by casting `value` to `never`.
   {#snippet children({ months, weekdays })}
     <Calendar.Months>
       <Calendar.Nav>
-        <Calendar.PrevButton variant={buttonVariant} />
-        <Calendar.NextButton variant={buttonVariant} />
+        <Calendar.PrevButton />
+        <Calendar.NextButton />
       </Calendar.Nav>
       {#each months as month, monthIndex (month)}
         <Calendar.Month>
@@ -95,7 +94,7 @@ get along, so we shut typescript up by casting `value` to `never`.
             </Calendar.GridHead>
             <Calendar.GridBody>
               {#each month.weeks as weekDates (weekDates)}
-                <Calendar.GridRow class="mt-2 w-full">
+                <Calendar.GridRow>
                   {#each weekDates as date (date)}
                     <Calendar.Cell {date} month={month.value}>
                       {#if day}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { menuSectionVariants } from '@heroui/styles/components/menu-section';
   import { DropdownMenu as DropdownMenuPrimitive } from 'bits-ui';
   import type { ComponentProps } from 'svelte';
 
@@ -18,6 +19,10 @@
   bind:ref
   data-slot="dropdown-menu-group-heading"
   data-inset={inset}
-  class={cn('px-2 py-1.5 text-sm font-semibold data-[inset]:pl-8', className)}
+  class={cn(
+    menuSectionVariants(),
+    'min-w-0 truncate px-2 pt-1.5 pb-1 text-xs font-medium text-foreground-muted data-[inset]:ps-8',
+    className,
+  )}
   {...restProps}
 />

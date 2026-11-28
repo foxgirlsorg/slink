@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { comboBoxVariants } from '@heroui/styles/components/combo-box';
+  import { inputVariants } from '@heroui/styles/components/input';
+  import { listboxItemVariants } from '@heroui/styles/components/list-box-item';
   import CheckIcon from '@lucide/svelte/icons/check';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
@@ -46,6 +49,15 @@
     itemRenderer,
     size = 'md',
   }: Props = $props();
+
+  const combo = comboBoxVariants({ fullWidth: true });
+  const option = listboxItemVariants({ variant: 'default' });
+
+  const sizeClass = {
+    sm: 'h-8 py-1 text-xs',
+    md: 'h-9 text-sm',
+    lg: 'h-11 px-4 text-base',
+  } as const;
 
   let searchValue = $state('');
 
@@ -95,7 +107,7 @@
   };
 </script>
 
-<div class={cn('relative', className)}>
+<div class={cn(combo.base(), 'relative', className)}>
   <Combobox.Root
     type="single"
     {value}
@@ -108,33 +120,39 @@
     onOpenChange={handleOpenChange}
     {disabled}
   >
-    <div class="relative">
+    <div class={combo.inputGroup()}>
       <Combobox.Input
+        data-slot="input"
+        data-invalid={error ? 'true' : undefined}
         oninput={(e) => handleSearchInput(e.currentTarget.value)}
         {placeholder}
         data-size={size}
         class={cn(
-          "border-border data-[placeholder]:text-foreground-muted [&_svg:not([class*='text-'])]:text-foreground-muted focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-danger/20 dark:aria-invalid:ring-danger/40 aria-invalid:border-danger dark:bg-input/30 dark:hover:bg-input/50 shadow-xs flex w-full select-none items-center justify-between gap-2 whitespace-nowrap rounded-lg border bg-transparent pr-12 text-sm outline-none transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=sm]:h-8 data-[size=sm]:px-3 data-[size=md]:h-9 data-[size=md]:px-3 data-[size=lg]:h-11 data-[size=lg]:px-4",
+          inputVariants({ fullWidth: true }),
+          'min-w-0 pe-10',
+          sizeClass[size],
         )}
       />
       <div
-        class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1"
+        class="absolute end-2 top-1/2 flex -translate-y-1/2 items-center gap-1"
       >
         {#if selectedItem && clearable}
           <button
             type="button"
             onclick={handleClear}
-            class="p-0.5 hover:bg-muted rounded transition-colors cursor-pointer"
+            class="cursor-pointer rounded-md p-0.5 text-foreground-muted transition-colors hover:bg-default"
             aria-label="Clear selection"
           >
-            <XIcon class="h-3 w-3 opacity-50" />
+            <XIcon class="h-3 w-3" />
           </button>
         {/if}
-        <Combobox.Trigger class="flex items-center">
+        <Combobox.Trigger class="group flex items-center text-foreground-muted">
           {#if loading}
-            <LoaderCircleIcon class="size-4 opacity-50 animate-spin" />
+            <LoaderCircleIcon class="size-4 animate-spin" />
           {:else}
-            <ChevronDownIcon class="size-4 opacity-50" />
+            <ChevronDownIcon
+              class="size-4 transition-transform duration-150 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+            />
           {/if}
         </Combobox.Trigger>
       </div>
@@ -143,33 +161,50 @@
       <Combobox.Content
         sideOffset={4}
         class={cn(
-          'popover-panel bg-popover text-on-popover max-h-[var(--bits-combobox-content-available-height)] origin-[var(--bits-combobox-content-transform-origin)] relative min-w-[8rem] w-[var(--bits-combobox-anchor-width)] overflow-y-auto overflow-x-hidden data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
+          combo.popover(),
+          'z-50 w-(--bits-combobox-anchor-width) min-w-[8rem] max-w-[min(28rem,calc(100vw-1rem))] max-h-[var(--bits-combobox-content-available-height)] origin-[var(--bits-combobox-content-transform-origin)]',
         )}
       >
-        <Combobox.Viewport class="p-1">
+        <Combobox.Viewport
+          data-slot="list-box"
+          class="min-h-0 overflow-y-auto p-1.5"
+        >
           {#each filteredItems as item (item.value)}
             <Combobox.Item
+              data-slot="list-box-item"
               value={item.value}
               label={item.label}
               disabled={item.disabled}
               class={cn(
-                'data-highlighted:bg-info-wash dark:data-highlighted:bg-info-wash/20 data-highlighted:text-info-text outline-hidden relative flex w-full cursor-default select-none items-center gap-2 rounded-lg py-2.5 pl-3 pr-8 text-sm font-medium text-foreground-soft transition-all duration-150 hover:bg-info-wash dark:hover:bg-info-wash/20 hover:text-info-text data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+                option.item(),
+                'data-[highlighted]:bg-default data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+                'min-w-0 max-w-full cursor-default text-sm font-medium text-foreground-soft',
               )}
             >
               {#snippet children({ selected })}
-                <span
-                  class="absolute right-2 flex size-3.5 items-center justify-center"
-                >
-                  {#if selected}
-                    <CheckIcon class="size-4 text-info" />
-                  {/if}
-                </span>
+                {#if selected}
+                  <span
+                    data-slot="list-box-item-indicator"
+                    class={cn(option.indicator(), 'size-4')}
+                  >
+                    <CheckIcon
+                      data-slot="list-box-item-indicator--checkmark"
+                      class="size-4"
+                    />
+                  </span>
+                {/if}
                 {#if itemRenderer}
-                  {@render itemRenderer({ item, selected })}
+                  <span class="min-w-0 flex-1 truncate">
+                    {@render itemRenderer({ item, selected })}
+                  </span>
                 {:else}
-                  <span class="truncate">{item.label}</span>
+                  <span class="min-w-0 flex-1 truncate" title={item.label}>
+                    {item.label}
+                  </span>
                   {#if item.description}
-                    <span class="text-xs text-foreground-subtle truncate ml-1">
+                    <span
+                      class="ms-1 min-w-0 shrink truncate text-xs text-foreground-subtle"
+                    >
                       ({item.description})
                     </span>
                   {/if}
@@ -187,7 +222,7 @@
   </Combobox.Root>
 
   {#if error}
-    <p class="text-sm text-danger mt-1">
+    <p class="mt-1 px-1 text-xs text-danger">
       {error}
     </p>
   {/if}

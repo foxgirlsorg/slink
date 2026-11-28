@@ -1,5 +1,3 @@
-import { cva } from 'class-variance-authority';
-
 export const ALERT_TYPES = [
   'note',
   'tip',
@@ -10,92 +8,17 @@ export const ALERT_TYPES = [
 
 export type AlertType = (typeof ALERT_TYPES)[number];
 
-export const alertContainer = cva(
-  [
-    'relative rounded-xl p-4 my-3',
-    'backdrop-blur-sm ring-1 ring-on-surface-inverse/[0.08]',
-  ],
-  {
-    variants: {
-      type: {
-        note: 'bg-info/[0.06]',
-        tip: 'bg-success/[0.06]',
-        important: 'bg-accent/[0.06]',
-        warning: 'bg-warning/[0.06]',
-        caution: 'bg-danger/[0.06]',
-      },
-    },
-    defaultVariants: {
-      type: 'note',
-    },
-  },
-);
+export type AlertStatus =
+  'accent' | 'danger' | 'default' | 'success' | 'warning';
 
-export const alertIconContainer = cva(
-  [
-    'w-8 h-8 rounded-lg flex items-center justify-center',
-    'backdrop-blur-sm ring-1 ring-on-surface-inverse/[0.08]',
-  ],
-  {
-    variants: {
-      type: {
-        note: 'bg-info/10',
-        tip: 'bg-success/10',
-        important: 'bg-accent/10',
-        warning: 'bg-warning/10',
-        caution: 'bg-danger/10',
-      },
-    },
-    defaultVariants: {
-      type: 'note',
-    },
-  },
-);
-
-export const alertIcon = cva(['[&>svg]:h-4 [&>svg]:w-4'], {
-  variants: {
-    type: {
-      note: 'text-info',
-      tip: 'text-success',
-      important: 'text-accent',
-      warning: 'text-warning',
-      caution: 'text-danger',
-    },
-  },
-  defaultVariants: {
-    type: 'note',
-  },
-});
-
-export const alertTitle = cva(['text-sm font-semibold leading-tight mb-1'], {
-  variants: {
-    type: {
-      note: 'text-info-text',
-      tip: 'text-success-text',
-      important: 'text-accent-text',
-      warning: 'text-warning-text',
-      caution: 'text-danger-text',
-    },
-  },
-  defaultVariants: {
-    type: 'note',
-  },
-});
-
-export const alertText = cva(['text-sm leading-relaxed whitespace-pre-line'], {
-  variants: {
-    type: {
-      note: 'text-info-text/80 dark:text-info-text/70',
-      tip: 'text-success-text/80 dark:text-success-text/70',
-      important: 'text-accent-text/80 dark:text-accent-text/70',
-      warning: 'text-warning-text/80 dark:text-warning-text/70',
-      caution: 'text-danger-text/80 dark:text-danger-text/70',
-    },
-  },
-  defaultVariants: {
-    type: 'note',
-  },
-});
+/** HeroUI alert status for each GitHub-style alert type. */
+export const ALERT_STATUS: Record<AlertType, AlertStatus> = {
+  note: 'default',
+  tip: 'success',
+  important: 'accent',
+  warning: 'warning',
+  caution: 'danger',
+};
 
 export const ALERT_META: Record<AlertType, { label: string; icon: string }> = {
   note: { label: 'Note', icon: 'ph:info' },

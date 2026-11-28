@@ -28,7 +28,7 @@
 {#if collapsible === 'none'}
   <div
     class={cn(
-      'sidebar-integrated text-on-sidebar w-(--sidebar-width) flex h-full flex-col',
+      'sidebar-integrated bg-sidebar text-on-sidebar w-(--sidebar-width) flex h-full flex-col',
       className,
     )}
     bind:this={ref}
@@ -45,7 +45,7 @@
       data-sidebar="sidebar"
       data-slot="sidebar"
       data-mobile="true"
-      class="sidebar-integrated text-on-sidebar w-(--sidebar-width) p-0 [&>button]:hidden"
+      class="sidebar-integrated bg-sidebar text-on-sidebar w-(--sidebar-width) p-0 [&>button]:hidden"
       style="--sidebar-width: {SIDEBAR_WIDTH_MOBILE};"
       {side}
     >
@@ -98,7 +98,7 @@
       <div
         data-sidebar="sidebar"
         data-slot="sidebar-inner"
-        class="sidebar-integrated text-on-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+        class="sidebar-integrated bg-sidebar text-on-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full min-w-0 flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
       >
         {@render children?.()}
       </div>

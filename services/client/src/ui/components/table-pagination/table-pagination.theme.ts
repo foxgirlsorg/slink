@@ -1,11 +1,14 @@
 import { tv } from 'tailwind-variants';
 
+// Built on HeroUI's pagination recipe (`pagination__*` classes from @heroui/styles).
+// Export names are kept so existing imports keep working.
+
 export const tablePaginationContainerTheme = tv({
-  base: 'flex items-center gap-1 rounded-lg border',
+  base: 'pagination__content max-w-full flex-wrap',
   variants: {
     variant: {
-      default: 'bg-card/80 border-border/60',
-      neutral: 'bg-card/50 dark:bg-card/20 border-border/70',
+      default: '',
+      neutral: 'rounded-xl bg-surface-secondary px-1 py-0.5',
     },
   },
   defaultVariants: {
@@ -14,25 +17,17 @@ export const tablePaginationContainerTheme = tv({
 });
 
 export const tablePaginationPageInputTheme = tv({
-  base: 'h-7 w-8 text-xs font-medium text-center rounded-md border outline-none transition-all duration-200 focus:outline-none hover:border-border-strong',
+  base: 'h-8 w-12 rounded-lg border border-border bg-surface text-center text-sm tabular-nums text-foreground outline-none transition-colors hover:border-border-strong focus-visible:ring-2 focus-visible:ring-focus',
   variants: {
     variant: {
-      default: 'bg-muted/80',
-      neutral: 'bg-muted/70 dark:bg-muted/50',
+      default: '',
+      neutral: 'bg-surface',
     },
     status: {
-      default:
-        'border-border/60 text-foreground placeholder:text-foreground-subtle',
+      default: '',
       error: 'border-danger text-danger placeholder:text-danger/70',
     },
   },
-  compoundVariants: [
-    {
-      variant: 'neutral',
-      status: 'default',
-      class: 'border-border/70',
-    },
-  ],
   defaultVariants: {
     variant: 'default',
     status: 'default',
@@ -40,30 +35,17 @@ export const tablePaginationPageInputTheme = tv({
 });
 
 export const tablePaginationPageButtonTheme = tv({
-  base: 'text-xs sm:text-sm font-medium transition-all duration-200 w-8 h-7 flex items-center justify-center rounded-md tabular-nums',
+  base: 'pagination__link w-auto min-w-8 px-2 tabular-nums',
   variants: {
     variant: {
       default: '',
       neutral: '',
     },
     status: {
-      interactive:
-        'cursor-pointer hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring/50 active:scale-95 transform',
-      static: 'cursor-default text-foreground-subtle',
+      interactive: 'cursor-pointer',
+      static: 'cursor-default text-foreground disabled:opacity-100',
     },
   },
-  compoundVariants: [
-    {
-      variant: 'neutral',
-      status: 'interactive',
-      class: 'hover:bg-muted-soft/80 focus:ring-ring/40',
-    },
-    {
-      variant: 'neutral',
-      status: 'static',
-      class: 'text-foreground-muted',
-    },
-  ],
   defaultVariants: {
     variant: 'default',
     status: 'static',

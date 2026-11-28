@@ -8,7 +8,7 @@
   import OverlayCheckbox from './overlay-checkbox.svelte';
 
   const selectionCheckboxVariants = cva(
-    'absolute top-2 left-2 z-20 transition-opacity duration-150',
+    'absolute top-2 left-2 z-20 rounded-sm transition-opacity duration-150 outline-none focus-visible:ring-2 focus-visible:ring-focus',
     {
       variants: {
         selectionMode: {

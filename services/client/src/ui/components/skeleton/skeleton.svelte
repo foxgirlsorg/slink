@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { skeletonVariants } from '@heroui/styles/components/skeleton';
+
   import type { HTMLAttributes } from 'svelte/elements';
 
   import {
@@ -17,6 +19,6 @@
 <div
   bind:this={ref}
   data-slot="skeleton"
-  class={cn('bg-accent animate-pulse rounded-md', className)}
+  class={cn(skeletonVariants({ animationType: 'shimmer' }), className)}
   {...restProps}
 ></div>

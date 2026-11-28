@@ -17,7 +17,7 @@
   role="link"
   aria-disabled="true"
   aria-current="page"
-  class={cn('text-foreground font-normal', className)}
+  class={cn('text-foreground min-w-0 truncate font-normal', className)}
   {...restProps}
 >
   {@render children?.()}

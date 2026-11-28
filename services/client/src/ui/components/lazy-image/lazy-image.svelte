@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { skeletonVariants } from '@heroui/styles/components/skeleton';
   import type { Snippet } from 'svelte';
   import { tv } from 'tailwind-variants';
 
@@ -60,6 +61,11 @@
     <div class="absolute inset-0 flex items-center justify-center">
       {#if placeholder}
         {@render placeholder()}
+      {:else if status === 'loading'}
+        <div
+          data-slot="lazy-image-skeleton"
+          class={cn(skeletonVariants(), 'size-full rounded-none')}
+        ></div>
       {/if}
     </div>
   {/if}

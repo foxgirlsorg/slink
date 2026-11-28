@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { listboxItemVariants } from '@heroui/styles/components/list-box-item';
   import CheckIcon from '@lucide/svelte/icons/check';
   import { Select as SelectPrimitive } from 'bits-ui';
 
@@ -12,6 +13,8 @@
     children: childrenProp,
     ...restProps
   }: WithoutChild<SelectPrimitive.ItemProps> = $props();
+
+  const styles = listboxItemVariants({ variant: 'default' });
 </script>
 
 <SelectPrimitive.Item
@@ -19,21 +22,34 @@
   {value}
   data-slot="select-item"
   class={cn(
-    "data-highlighted:bg-info-wash dark:data-highlighted:bg-info-wash/20 data-highlighted:text-info-text [&_svg:not([class*='text-'])]:text-info data-highlighted:[&_svg:not([class*='text-'])]:text-info-text outline-hidden *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 relative flex w-full cursor-default select-none items-center gap-2 rounded-lg py-2.5 pl-3 pr-8 text-sm font-medium text-foreground-soft transition-all duration-150 hover:bg-info-wash dark:hover:bg-info-wash/20 hover:text-info-text data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    styles.item(),
+    // bits-ui marks the keyboard/pointer-highlighted option with data-highlighted.
+    'data-[highlighted]:bg-default data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+    'min-w-0 max-w-full cursor-default text-sm font-medium text-foreground-soft',
     className,
   )}
   {...restProps}
 >
   {#snippet children({ selected, highlighted })}
-    <span class="absolute right-2 flex size-3.5 items-center justify-center">
-      {#if selected}
-        <CheckIcon class="size-4" />
-      {/if}
-    </span>
+    {#if selected}
+      <span
+        data-slot="list-box-item-indicator"
+        class={cn(styles.indicator(), 'size-4')}
+      >
+        <CheckIcon
+          data-slot="list-box-item-indicator--checkmark"
+          class="size-4"
+        />
+      </span>
+    {/if}
     {#if childrenProp}
-      {@render childrenProp({ selected, highlighted })}
+      <span class="flex min-w-0 flex-1 items-center gap-2 truncate">
+        {@render childrenProp({ selected, highlighted })}
+      </span>
     {:else}
-      {label || value}
+      <span class="min-w-0 flex-1 truncate" title={label || value}>
+        {label || value}
+      </span>
     {/if}
   {/snippet}
 </SelectPrimitive.Item>

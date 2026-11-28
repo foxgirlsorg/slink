@@ -1,13 +1,22 @@
+import { menuVariants } from '@heroui/styles/components/menu';
+import { menuItemVariants } from '@heroui/styles/components/menu-item';
+import { popoverVariants } from '@heroui/styles/components/popover';
 import { cva } from 'class-variance-authority';
 
+const heroItem = menuItemVariants();
+
+/** Panel: HeroUI popover surface with the HeroUI menu layout. Never wider than the viewport. */
 export const dropdownSimpleContentTheme = cva(
-  'z-50 p-1 flex flex-col w-fit min-w-48 origin-top rounded-xl shadow-xl backdrop-blur-sm',
+  [
+    popoverVariants().base(),
+    menuVariants(),
+    'z-50 flex w-fit min-w-48 max-w-[calc(100vw-1rem)] origin-top flex-col overflow-x-hidden overflow-y-auto break-words p-1',
+  ],
   {
     variants: {
       variant: {
-        default:
-          'bg-popover shadow-scrim/10 dark:shadow-scrim/25 border border-border/80',
-        dark: 'bg-surface-inverse shadow-scrim/30 border border-on-surface-inverse/10',
+        default: 'bg-overlay text-overlay-foreground',
+        dark: 'bg-foreground text-background',
       },
     },
     defaultVariants: {
@@ -16,51 +25,35 @@ export const dropdownSimpleContentTheme = cva(
   },
 );
 
+/**
+ * Row. HeroUI `menu-item` for layout, radius and focus. Hover, disabled and
+ * loading states are bridged from the attributes and classes used here.
+ */
 export const dropdownSimpleItemTheme = cva(
-  'flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-all duration-150',
+  [
+    heroItem.item(),
+    'min-w-0 w-full max-w-full cursor-pointer gap-3 px-2 py-1.5 text-start text-sm font-normal',
+  ],
   {
     variants: {
       variant: {
-        default: 'text-foreground-soft',
-        dark: 'text-on-surface-inverse/80',
+        default:
+          'text-foreground data-highlighted:bg-default data-highlighted:text-foreground hover:bg-default hover:text-foreground',
+        dark: 'text-background/80 data-highlighted:bg-background/10 data-highlighted:text-background hover:bg-background/10 hover:text-background',
       },
       danger: {
-        true: '',
+        true: 'text-danger hover:bg-danger-soft hover:text-danger-soft-foreground',
         false: '',
       },
       disabled: {
-        true: 'opacity-50 cursor-not-allowed pointer-events-none',
+        true: 'pointer-events-none cursor-not-allowed opacity-50',
         false: '',
       },
       state: {
         normal: '',
-        loading: 'opacity-70 pointer-events-none',
+        loading: 'pointer-events-none opacity-70',
       },
     },
-    compoundVariants: [
-      {
-        variant: 'default',
-        danger: false,
-        class:
-          'hover:bg-info-wash dark:hover:bg-info-wash/20 hover:text-info-text',
-      },
-      {
-        variant: 'default',
-        danger: true,
-        class:
-          'hover:bg-danger-wash dark:hover:bg-danger-wash/20 hover:text-danger-text',
-      },
-      {
-        variant: 'dark',
-        danger: false,
-        class: 'hover:bg-on-surface-inverse/10 hover:text-on-surface-inverse',
-      },
-      {
-        variant: 'dark',
-        danger: true,
-        class: 'hover:bg-danger/20 hover:text-surface-inverse-danger',
-      },
-    ],
     defaultVariants: {
       variant: 'default',
       danger: false,
@@ -71,10 +64,11 @@ export const dropdownSimpleItemTheme = cva(
 );
 
 export const dropdownSimpleItemIconTheme = cva(
-  'shrink-0 w-4 h-4 flex items-center justify-center',
+  'flex h-4 w-4 shrink-0 items-center justify-center',
 );
 
-export const dropdownSimpleItemTextTheme = cva('flex-1 min-w-0 truncate');
+/** Label: takes the spare width and truncates. */
+export const dropdownSimpleItemTextTheme = cva('min-w-0 flex-1 truncate');
 
 export type DropdownSimpleContentVariant = NonNullable<
   Parameters<typeof dropdownSimpleContentTheme>[0]

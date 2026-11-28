@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cva } from 'class-variance-authority';
+  import { progressBarVariants } from '@heroui/styles/components/progress-bar';
 
   import { className as cn } from '#lib/utils/ui/className.js';
 
@@ -21,49 +21,30 @@
     showPercentage = false,
   }: Props = $props();
 
-  const progressVariants = cva('w-full rounded-full overflow-hidden bg-muted', {
-    variants: {
-      size: {
-        sm: 'h-1',
-        md: 'h-2',
-        lg: 'h-3',
-      },
-    },
-    defaultVariants: {
-      size: 'md',
-    },
-  });
+  // Legacy variant names map onto HeroUI progress-bar colors.
+  const color = {
+    default: 'accent',
+    success: 'success',
+    error: 'danger',
+    warning: 'warning',
+    subtle: 'default',
+  } as const;
 
-  const progressBarVariants = cva(
-    'h-full transition-all duration-300 ease-out rounded-full',
-    {
-      variants: {
-        variant: {
-          default: 'bg-primary-solid',
-          success: 'bg-success',
-          error: 'bg-danger-solid',
-          warning: 'bg-warning',
-          subtle: 'bg-foreground-soft',
-        },
-      },
-      defaultVariants: {
-        variant: 'default',
-      },
-    },
-  );
+  const styles = $derived(progressBarVariants({ color: color[variant], size }));
 
   let percentage = $derived(Math.min(Math.max((value / max) * 100, 0), 100));
 </script>
 
-<div class={cn(progressVariants({ size }), className)}>
-  <div
-    class={progressBarVariants({ variant })}
-    style="width: {percentage}%"
-    role="progressbar"
-    aria-valuenow={value}
-    aria-valuemin="0"
-    aria-valuemax={max}
-  ></div>
+<div
+  class={cn(styles.base(), className)}
+  role="progressbar"
+  aria-valuenow={value}
+  aria-valuemin="0"
+  aria-valuemax={max}
+>
+  <div class={styles.track()}>
+    <div class={styles.fill()} style="width: {percentage}%"></div>
+  </div>
 </div>
 
 {#if showPercentage}

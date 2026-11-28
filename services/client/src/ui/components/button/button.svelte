@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import { buttonVariants as heroButtonVariants } from '@heroui/styles/components/button';
   import type { Snippet } from 'svelte';
   import { type VariantProps, tv } from 'tailwind-variants';
 
@@ -9,58 +10,106 @@
 
   import { type WithElementRef } from '@slink/utils/ui/index.js';
 
+  type HeroButtonVariant =
+    | 'primary'
+    | 'secondary'
+    | 'tertiary'
+    | 'outline'
+    | 'ghost'
+    | 'danger'
+    | 'danger-soft';
+
+  // HeroUI recipe class string (`button button--<variant>`) plus optional
+  // tint classes built from HeroUI and app tokens.
+  const hero = (variant: HeroButtonVariant, tint?: string): string =>
+    tint
+      ? `${heroButtonVariants({ variant })} ${tint}`
+      : heroButtonVariants({ variant });
+
+  const inverse =
+    'bg-surface-inverse text-on-surface-inverse hover:bg-surface-inverse/90';
+
+  // Legacy variant keys are kept so every existing call site keeps working.
+  // Each one maps to a HeroUI look; tinted legacy colors use HeroUI tokens
+  // (accent-soft, success-soft, warning-soft, danger-soft) where they exist.
   export const buttonVariants = tv({
-    base: 'inline-flex items-center justify-center select-none cursor-pointer focus:outline-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50',
+    base: '',
     variants: {
       variant: {
-        default: 'border border-border',
-        primary: 'bg-primary-solid/80 hover:bg-primary-solid/100',
-        secondary:
-          'border border-muted hover:bg-primary-solid hover:border-primary-solid',
-        dark: 'bg-surface-inverse/80 hover:bg-surface-inverse/100',
-        cta: 'bg-surface-inverse/80 hover:bg-surface-inverse/100 dark:bg-primary-solid/80 dark:hover:bg-primary-solid/100',
-        invisible: 'bg-none hover:bg-foreground-muted/25',
-        outline: 'border border-muted hover:bg-surface-raised',
-        link: 'bg-transparent dark:bg-transparent hover:bg-transparent',
-        danger:
-          'bg-danger-solid/80 hover:bg-danger-solid focus:ring-3 focus:ring-danger/40',
-        modern:
-          'bg-card border border-border rounded-full shadow-sm hover:shadow-md transition-all duration-200',
-        glass:
-          'bg-card/80 border border-border/60 hover:bg-card dark:hover:bg-muted hover:border-border-strong hover:shadow-lg hover:shadow-border/40 dark:hover:shadow-card/40 transition-all duration-200',
-        'glass-dark':
-          'bg-on-surface-inverse/10 backdrop-blur-sm border border-on-surface-inverse/20 hover:bg-on-surface-inverse/20 transition-all duration-200',
-        'primary-dark':
-          'bg-primary-solid border-transparent hover:bg-primary-surface dark:hover:bg-primary-surface-strong transition-all duration-200',
-        'soft-violet':
-          'text-decor-violet-text bg-decor-violet/10 dark:bg-decor-violet/15 hover:bg-decor-violet/20 dark:hover:bg-decor-violet/25 border border-decor-violet/20 hover:border-decor-violet/30 transition-all duration-200',
-        'soft-accent':
-          'text-accent-text bg-accent-solid/10 dark:bg-accent-solid/15 hover:bg-accent-solid/20 dark:hover:bg-accent-solid/25 border border-accent/20 hover:border-accent/30 transition-all duration-200',
-        'soft-blue':
-          'text-info-text bg-primary-solid/10 dark:bg-primary-solid/15 hover:bg-primary-solid/20 dark:hover:bg-primary-solid/25 border border-info/20 hover:border-info/30 transition-all duration-200',
-        'soft-green':
-          'text-success-text bg-success/10 dark:bg-success/15 hover:bg-success/20 dark:hover:bg-success/25 border border-success/20 hover:border-success/30 transition-all duration-200',
-        'soft-red':
-          'text-danger-text bg-danger/10 dark:bg-danger/15 hover:bg-danger/20 dark:hover:bg-danger/25 border border-danger/20 hover:border-danger/30 transition-all duration-200',
-        'soft-amber':
-          'text-warning-text bg-warning/10 dark:bg-warning/15 hover:bg-warning/20 dark:hover:bg-warning/25 border border-warning/20 hover:border-warning/30 transition-all duration-200',
-        'outline-blue':
-          'bg-transparent border border-info hover:bg-info-wash dark:hover:bg-info-wash/20 transition-all duration-200',
-        'outline-green':
-          'bg-transparent border border-success hover:bg-success-wash dark:hover:bg-success-wash/20 transition-all duration-200',
-        'outline-accent':
-          'bg-transparent border border-accent hover:bg-accent-wash dark:hover:bg-accent-wash/20 transition-all duration-200',
-        'outline-amber':
-          'bg-transparent border border-warning hover:bg-warning-wash dark:hover:bg-warning-wash/20 transition-all duration-200',
-        'outline-danger':
-          'bg-transparent border border-danger hover:bg-danger-wash dark:hover:bg-danger-wash/20 transition-all duration-200',
-        destructive:
-          'bg-danger shadow-xs hover:bg-danger/90 focus-visible:ring-danger/20 dark:focus-visible:ring-danger/40 dark:bg-danger/60',
-        ghost: 'hover:bg-hover',
-        transparent:
-          'bg-transparent text-foreground-muted hover:text-foreground-soft hover:bg-hover/50 dark:hover:bg-hover/30 focus:text-foreground focus:bg-hover/50 transition-all duration-200',
-        toggle:
-          'bg-gradient-to-br from-muted-soft to-muted/50 dark:from-muted-soft/50 dark:to-muted/30 border border-border hover:border-border-strong transition-all duration-200',
+        default: hero('outline'),
+        primary: hero('primary'),
+        secondary: hero('secondary'),
+        dark: hero('primary', inverse),
+        cta: hero('primary', inverse),
+        invisible: hero('ghost'),
+        outline: hero('outline'),
+        link: hero('ghost', 'text-link underline-offset-4 hover:underline'),
+        danger: hero('danger'),
+        // Legacy decorative looks (glass, modern, toggle) are plain HeroUI
+        // outline/secondary/tertiary buttons: no blur, gradients or shadows.
+        modern: hero('outline'),
+        glass: hero('outline'),
+        'glass-dark': hero('secondary', 'text-on-surface-inverse'),
+        'primary-dark': hero('primary'),
+        'soft-violet': hero(
+          'tertiary',
+          'border border-decor-violet/20 bg-decor-violet/10 text-decor-violet-text hover:bg-decor-violet/20 hover:border-decor-violet/30',
+        ),
+        'soft-accent': hero(
+          'tertiary',
+          'border border-transparent bg-accent-soft text-accent-soft-foreground hover:bg-accent-soft-hover',
+        ),
+        'soft-blue': hero(
+          'tertiary',
+          'border border-transparent bg-accent-soft text-accent-soft-foreground hover:bg-accent-soft-hover',
+        ),
+        'soft-green': hero(
+          'tertiary',
+          'border border-transparent bg-success-soft text-success-soft-foreground hover:bg-success-soft-hover',
+        ),
+        'soft-red': hero('danger-soft'),
+        'soft-amber': hero(
+          'tertiary',
+          'border border-transparent bg-warning-soft text-warning-soft-foreground hover:bg-warning-soft-hover',
+        ),
+        'outline-blue': hero(
+          'outline',
+          'border-info text-info-text hover:bg-info-wash',
+        ),
+        'outline-green': hero(
+          'outline',
+          'border-success text-success-text hover:bg-success-wash',
+        ),
+        'outline-accent': hero(
+          'outline',
+          'border-accent text-accent-text hover:bg-accent-wash',
+        ),
+        'outline-amber': hero(
+          'outline',
+          'border-warning text-warning-text hover:bg-warning-wash',
+        ),
+        'outline-danger': hero(
+          'outline',
+          'border-danger text-danger-text hover:bg-danger-wash',
+        ),
+        destructive: hero('danger'),
+        ghost: hero('ghost'),
+        transparent: hero(
+          'ghost',
+          'text-foreground-muted hover:bg-hover/50 hover:text-foreground-soft',
+        ),
+        toggle: hero('tertiary'),
+      },
+      // Size modifiers are literal HeroUI modifier classes: calling the
+      // recipe with only a size would also add its default `button--primary`.
+      size: {
+        xs: 'button--sm h-7 px-2 text-xs',
+        sm: 'button--sm',
+        md: 'button--md',
+        lg: 'button--lg',
+        default: 'button--md',
+        xl: 'button--lg h-12 px-6 text-base',
+        icon: 'button--icon-only',
       },
       rounded: {
         none: 'rounded-none',
@@ -76,7 +125,7 @@
         bold: 'font-bold',
       },
       motion: {
-        none: 'transition-none',
+        none: '',
         subtle: 'hover:scale-105 active:scale-95',
         'hover:opacity':
           'transition-opacity duration-300 ease-in-out opacity-75 hover:opacity-100',
@@ -95,29 +144,21 @@
         lg: 'p-2',
       },
       status: {
-        active: 'active',
+        active: '',
         disabled: 'cursor-not-allowed pointer-events-none opacity-70',
       },
     },
-    compoundVariants: [
-      {
-        variant: 'primary-dark',
-        status: 'disabled',
-        class: 'bg-transparent opacity-100',
-      },
-    ],
     defaultVariants: {
       variant: 'default',
-      rounded: 'lg',
-      fontWeight: 'medium',
       motion: 'none',
-      padding: 'xs',
+      fontWeight: 'medium',
       status: 'active',
     },
   });
 
+  // Inner wrapper: lays out icon and label, never wraps the label.
   export const buttonInnerVariants = tv({
-    base: 'w-full h-full flex items-center justify-center text-center whitespace-nowrap transition-all [&_svg:not([class*="size-"])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+    base: 'flex h-full w-full min-w-0 items-center justify-center whitespace-nowrap',
     variants: {
       spacing: {
         tight: 'gap-1',
@@ -125,83 +166,14 @@
         relaxed: 'gap-3',
         wide: 'gap-4',
       },
-      variant: {
-        default:
-          'bg-transparent dark:text-foreground-soft dark:hover:text-foreground',
-        primary: 'bg-transparent text-on-primary-solid',
-        secondary: 'bg-transparent hover:text-on-primary-solid',
-        dark: 'bg-transparent text-on-surface-inverse',
-        cta: 'bg-transparent text-on-surface-inverse',
-        invisible: 'bg-transparent',
-        outline: 'bg-transparent',
-        link: 'bg-transparent underline-offset-4 hover:underline',
-        danger: 'bg-transparent text-on-danger-solid',
-        modern:
-          'bg-transparent font-medium text-foreground-soft hover:text-foreground',
-        glass: 'bg-transparent text-foreground-muted hover:text-foreground',
-        'glass-dark': 'bg-transparent text-on-surface-inverse',
-        'primary-dark': 'bg-transparent text-on-primary-solid',
-        'soft-violet': 'bg-transparent',
-        'soft-accent': 'bg-transparent',
-        'soft-blue': 'bg-transparent',
-        'soft-green': 'bg-transparent',
-        'soft-red': 'bg-transparent',
-        'soft-amber': 'bg-transparent',
-        'outline-blue': 'bg-transparent text-info-text dark:text-info',
-        'outline-green': 'bg-transparent text-success-text dark:text-success',
-        'outline-accent': 'bg-transparent text-accent-text dark:text-accent',
-        'outline-amber': 'bg-transparent text-warning-text dark:text-warning',
-        'outline-danger': 'bg-transparent text-danger-text dark:text-danger',
-        destructive: 'bg-transparent text-on-danger-solid',
-        ghost: 'bg-transparent text-foreground hover:text-foreground',
-        transparent: 'bg-transparent',
-        toggle:
-          'bg-transparent text-foreground-muted hover:text-foreground-soft',
-      },
-      size: {
-        xs: 'text-xs px-2.5 py-1 has-[>svg]:px-1.5',
-        sm: 'text-xs px-3 py-1.5 has-[>svg]:px-2',
-        md: 'text-sm px-4.5 py-2 has-[>svg]:px-3',
-        lg: 'text-base px-5.5 py-2.5 has-[>svg]:px-3.5',
-        default: 'text-sm px-4.5 py-2 has-[>svg]:px-3',
-        icon: 'size-9',
-      },
-      rounded: {
-        none: 'rounded-none',
-        sm: 'rounded-sm',
-        md: 'rounded-md',
-        lg: 'rounded-lg',
-        xl: 'rounded-xl',
-        full: 'rounded-full',
-      },
-      status: {
-        active: '',
-        disabled: '',
-      },
     },
-    compoundVariants: [
-      {
-        variant: 'primary-dark',
-        status: 'disabled',
-        class: 'text-on-primary-solid/30',
-      },
-      {
-        variant: 'toggle',
-        size: 'xs',
-        class: 'has-[>svg]:px-2.5',
-      },
-    ],
     defaultVariants: {
-      variant: 'default',
-      size: 'default',
-      rounded: 'lg',
-      status: 'active',
       spacing: 'normal',
     },
   });
 
   export type ButtonVariant = VariantProps<typeof buttonVariants>['variant'];
-  export type ButtonSize = VariantProps<typeof buttonInnerVariants>['size'];
+  export type ButtonSize = VariantProps<typeof buttonVariants>['size'];
   export type ButtonSpacing = VariantProps<
     typeof buttonInnerVariants
   >['spacing'];
@@ -242,10 +214,10 @@
     variant = 'default',
     size = 'default',
     spacing = 'normal',
-    rounded = 'lg',
+    rounded,
     fontWeight = 'medium',
     motion = 'none',
-    padding = 'xs',
+    padding,
     status = 'active',
     loading = false,
     loadingVariant,
@@ -268,26 +240,20 @@
 
   let classes = $derived(
     className(
-      `${buttonVariants({
+      buttonVariants({
         variant,
+        size,
         rounded,
         fontWeight,
         motion,
         padding,
         status: currentStatus,
-      })} ${customClass || ''}`,
+      }),
+      customClass,
     ),
   );
 
-  let innerClasses = $derived(
-    buttonInnerVariants({
-      variant,
-      size,
-      spacing,
-      rounded,
-      status: currentStatus,
-    }),
-  );
+  let innerClasses = $derived(buttonInnerVariants({ spacing }));
 
   const handleClick = (e: any) => {
     if (isButtonDisabled) {

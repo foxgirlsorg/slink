@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements';
 
-  import type { WithElementRef } from '@slink/utils/ui/index.js';
+  import { type WithElementRef, cn } from '@slink/utils/ui/index.js';
 
   let {
     ref = $bindable(null),
@@ -14,7 +14,7 @@
 <nav
   bind:this={ref}
   data-slot="breadcrumb"
-  class={className}
+  class={cn('min-w-0 max-w-full', className)}
   aria-label="breadcrumb"
   {...restProps}
 >

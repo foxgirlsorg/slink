@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { calendarVariants } from '@heroui/styles/components/calendar';
+  import { dateInputGroupVariants } from '@heroui/styles/components/date-input-group';
+  import { datePickerVariants } from '@heroui/styles/components/date-picker';
   import {
     DateFormatter,
     getLocalTimeZone,
@@ -18,6 +21,8 @@
   import Icon from '@iconify/svelte';
 
   import { cn } from '@slink/utils/ui/index.js';
+
+  import * as Calendar from '../calendar/index.js';
 
   interface Props {
     value?: Date | null;
@@ -94,45 +99,59 @@
   );
 
   const minValue = today(getLocalTimeZone());
+
+  const picker = datePickerVariants();
+  const inputGroup = dateInputGroupVariants({
+    variant: 'primary',
+    fullWidth: true,
+  });
+  const calendar = calendarVariants();
 </script>
 
 <Popover bind:open>
-  <PopoverTrigger class="w-full">
+  <PopoverTrigger class="block w-full min-w-0">
     <button
       type="button"
       class={cn(
-        'border-border bg-background selection:bg-foreground-solid dark:bg-input/30 selection:text-on-foreground-solid ring-offset-background placeholder:text-foreground-muted shadow-xs flex h-11 w-full min-w-0 rounded-md border px-4 py-2.5 text-sm outline-none transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50',
-        'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        open && 'border-ring ring-ring/50 ring-[3px]',
-        ariaInvalid &&
-          'aria-invalid:ring-danger/20 dark:aria-invalid:ring-danger/40 aria-invalid:border-danger',
-        'justify-start items-center text-left font-normal cursor-pointer hover:bg-input/50 dark:hover:bg-input/50',
-        !calendarValue && 'text-foreground-muted',
+        picker.trigger(),
+        inputGroup.base(),
+        'h-auto min-h-9 w-full min-w-0 justify-start gap-2 px-3 py-1.5 text-left font-normal',
+        'cursor-pointer disabled:cursor-not-allowed',
         className,
       )}
+      data-invalid={ariaInvalid ? 'true' : undefined}
+      data-disabled={disabled ? 'true' : undefined}
       {disabled}
       {id}
       aria-describedby={ariaDescribedby}
       {...restProps}
     >
-      {#if leftIcon}
-        <span class="mr-2 text-foreground-muted flex-shrink-0">
+      <span class={cn(inputGroup.prefix(), 'text-foreground-muted')}>
+        {#if leftIcon}
           {@render leftIcon()}
-        </span>
-      {:else}
-        <Icon
-          icon="lucide:calendar"
-          class="mr-2 h-4 w-4 text-foreground-muted flex-shrink-0"
-        />
-      {/if}
-      <span class="truncate">
+        {:else}
+          <Icon icon="lucide:calendar" class="size-4" />
+        {/if}
+      </span>
+      <span
+        class={cn(
+          'min-w-0 flex-1 truncate text-sm',
+          calendarValue ? 'text-foreground' : 'text-foreground-muted',
+        )}
+      >
         {calendarValue
           ? df.format(calendarValue.toDate(getLocalTimeZone()))
           : placeholder}
       </span>
+      <span class={cn(picker.triggerIndicator(), 'text-foreground-muted')}>
+        <Icon icon="lucide:chevron-down" class="size-4" />
+      </span>
     </button>
   </PopoverTrigger>
-  <PopoverContent class="w-auto p-0" align="start">
+  <PopoverContent
+    class={cn(picker.popover(), 'w-auto max-w-full')}
+    align="start"
+  >
     <DatePickerPrimitive.Root
       bind:value={calendarValue}
       weekdayFormat="short"
@@ -142,74 +161,42 @@
       {locale}
       onValueChange={handleValueChange}
     >
-      <DatePickerPrimitive.Calendar
-        class="bg-popover text-foreground backdrop-blur-sm border border-border/40 rounded-xl shadow-xl shadow-scrim/10 dark:shadow-scrim/25 p-4"
-      >
+      <DatePickerPrimitive.Calendar class={calendar.base()}>
         {#snippet children({ months, weekdays })}
-          <DatePickerPrimitive.Header
-            class="flex items-center justify-between mb-6"
-          >
-            <DatePickerPrimitive.PrevButton
-              class={cn(
-                'inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors text-foreground-muted',
-                'hover:bg-hover/50 hover:text-foreground focus:bg-hover/50 outline-none',
-              )}
-            >
-              <Icon icon="lucide:chevron-left" class="h-4 w-4" />
+          <DatePickerPrimitive.Header class={calendar.header()}>
+            <DatePickerPrimitive.PrevButton class={calendar.navButton()}>
+              <Icon
+                icon="lucide:chevron-left"
+                class={calendar.navButtonIcon()}
+              />
             </DatePickerPrimitive.PrevButton>
-            <DatePickerPrimitive.Heading
-              class="text-sm font-semibold text-foreground"
-            />
-            <DatePickerPrimitive.NextButton
-              class={cn(
-                'inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors text-foreground-muted',
-                'hover:bg-hover/50 hover:text-foreground focus:bg-hover/50 outline-none',
-              )}
-            >
-              <Icon icon="lucide:chevron-right" class="h-4 w-4" />
+            <DatePickerPrimitive.Heading class={calendar.heading()} />
+            <DatePickerPrimitive.NextButton class={calendar.navButton()}>
+              <Icon
+                icon="lucide:chevron-right"
+                class={calendar.navButtonIcon()}
+              />
             </DatePickerPrimitive.NextButton>
           </DatePickerPrimitive.Header>
 
           {#each months as month (month.value)}
-            <DatePickerPrimitive.Grid
-              class="w-full border-collapse select-none space-y-1.5"
-            >
-              <DatePickerPrimitive.GridHead>
-                <DatePickerPrimitive.GridRow
-                  class="mb-3 flex w-full justify-between"
-                >
+            <DatePickerPrimitive.Grid class={calendar.grid()}>
+              <DatePickerPrimitive.GridHead class={calendar.gridHeader()}>
+                <DatePickerPrimitive.GridRow class={calendar.gridRow()}>
                   {#each weekdays as day (day)}
-                    <DatePickerPrimitive.HeadCell
-                      class="text-foreground-muted font-medium w-9 rounded-md text-xs text-center uppercase tracking-wider"
-                    >
+                    <Calendar.HeadCell>
                       <div>{day.slice(0, 2)}</div>
-                    </DatePickerPrimitive.HeadCell>
+                    </Calendar.HeadCell>
                   {/each}
                 </DatePickerPrimitive.GridRow>
               </DatePickerPrimitive.GridHead>
-              <DatePickerPrimitive.GridBody>
+              <DatePickerPrimitive.GridBody class={calendar.gridBody()}>
                 {#each month.weeks as weekDates (weekDates)}
-                  <DatePickerPrimitive.GridRow class="flex w-full gap-1">
+                  <DatePickerPrimitive.GridRow class={calendar.gridRow()}>
                     {#each weekDates as date (date)}
-                      <DatePickerPrimitive.Cell
-                        {date}
-                        month={month.value}
-                        class="p-0 relative h-9 w-9 text-center text-sm"
-                      >
-                        <DatePickerPrimitive.Day
-                          class={cn(
-                            'relative inline-flex h-9 w-9 items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200',
-                            'hover:bg-hover/50 hover:text-foreground',
-                            'data-[selected]:bg-primary-surface data-[selected]:text-on-primary-surface data-[selected]:hover:bg-primary-surface-strong data-[selected]:shadow-sm',
-                            'data-[today]:bg-info-wash dark:data-[today]:bg-info-wash/20 data-[today]:text-info data-[today]:font-semibold data-[today]:ring-1 data-[today]:ring-info-border dark:data-[today]:ring-info-border/30',
-                            'data-[outside-month]:text-foreground-muted data-[outside-month]:opacity-40',
-                            'data-[disabled]:text-foreground-muted data-[disabled]:opacity-40 data-[disabled]:cursor-not-allowed',
-                            'data-[unavailable]:line-through',
-                          )}
-                        >
-                          {date.day}
-                        </DatePickerPrimitive.Day>
-                      </DatePickerPrimitive.Cell>
+                      <Calendar.Cell {date} month={month.value}>
+                        <Calendar.Day />
+                      </Calendar.Cell>
                     {/each}
                   </DatePickerPrimitive.GridRow>
                 {/each}

@@ -48,14 +48,22 @@
     <div class={statDisclosureIconTileTheme({ variant })}>
       <Icon {icon} class={statDisclosureIconTheme()} />
     </div>
-    <div class="flex flex-col min-w-0 flex-1 text-left">
-      <span class={statDisclosureLabelTheme({ variant })}>{label}</span>
-      <span class={statDisclosureValueTheme()}>{value}</span>
+    <div class="flex min-w-0 flex-1 flex-col text-left">
+      <span class={statDisclosureLabelTheme({ variant })} title={label}>
+        {label}
+      </span>
+      <span class={statDisclosureValueTheme()} title={value}>{value}</span>
     </div>
     {#if trailing}
       {@render trailing()}
     {/if}
-    <Icon icon="lucide:chevron-down" class={statDisclosureChevronTheme()} />
+    <span
+      class={statDisclosureChevronTheme()}
+      data-expanded={open ? 'true' : undefined}
+      aria-hidden="true"
+    >
+      <Icon icon="lucide:chevron-down" class="size-full" />
+    </span>
   </Collapsible.Trigger>
   <Collapsible.Content class={statDisclosureContentTheme()}>
     {@render children()}

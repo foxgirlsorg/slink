@@ -1,35 +1,51 @@
-import { type VariantProps, cva } from 'class-variance-authority';
+import { cardVariants } from '@heroui/styles/components/card';
 
-export const cardTheme = cva(
-  'rounded-xl bg-card/80 dark:bg-muted/50 border border-border/70 backdrop-blur-sm',
-  {
-    variants: {
-      elevation: {
-        raised:
-          'relative overflow-hidden shadow-lg shadow-scrim/5 dark:shadow-scrim/10',
-        flat: 'shadow-sm',
-      },
-    },
-    defaultVariants: {
-      elevation: 'raised',
-    },
-  },
-);
+export type CardElevation = 'raised' | 'flat';
 
-export const cardTitleTheme = cva(
-  'font-semibold bg-gradient-to-r from-foreground-soft to-foreground dark:to-foreground-muted bg-clip-text text-transparent',
-  {
-    variants: {
-      size: {
-        lg: 'text-xl sm:text-2xl',
-        md: 'block text-base sm:text-lg',
-      },
-    },
-    defaultVariants: {
-      size: 'lg',
-    },
-  },
-);
+export interface CardVariants {
+  elevation?: CardElevation | null;
+}
 
-export type CardVariants = VariantProps<typeof cardTheme>;
-export type CardTitleVariants = VariantProps<typeof cardTitleTheme>;
+export interface CardTitleVariants {
+  size?: 'lg' | 'md' | null;
+}
+
+const card = cardVariants({ variant: 'default' });
+
+/**
+ * HeroUI card surface. `raised` uses the HeroUI surface shadow, `flat` drops
+ * the shadow and draws a hairline border instead.
+ */
+export function cardTheme({ elevation }: CardVariants = {}): string {
+  return card.base({
+    class:
+      elevation === 'flat' ? 'border border-border shadow-none' : undefined,
+  });
+}
+
+/**
+ * Card title. Wraps long titles inside the card instead of pushing the layout.
+ */
+export function cardTitleTheme({ size }: CardTitleVariants = {}): string {
+  return card.title({
+    class: [
+      'min-w-0 font-semibold leading-tight [overflow-wrap:anywhere]',
+      size === 'md' ? 'block text-base sm:text-lg' : 'text-lg sm:text-xl',
+    ].join(' '),
+  });
+}
+
+/** Card header row. Lets its children shrink so titles can wrap. */
+export function cardHeaderTheme(): string {
+  return card.header({ class: 'min-w-0 gap-1' });
+}
+
+/**
+ * Card footer for actions. Items wrap as whole units on narrow screens and
+ * right-align from `sm` up.
+ */
+export function cardFooterTheme(): string {
+  return card.footer({
+    class: 'min-w-0 flex-wrap justify-end gap-2 [&>*]:min-w-0',
+  });
+}

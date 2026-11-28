@@ -1,17 +1,20 @@
 <script lang="ts" module>
+  import { menuItemVariants } from '@heroui/styles/components/menu-item';
   import { type VariantProps, tv } from 'tailwind-variants';
 
+  // HeroUI menu-item styling supplies the hover, pressed, focus and disabled states
+  // (`menu-item` class). The rules below add the sidebar layout and the active (selected) look.
   export const sidebarMenuButtonVariants = tv({
-    base: 'peer/menu-button outline-hidden ring-sidebar-ring text-foreground-muted hover:text-foreground group-has-data-[sidebar=menu-action]/menu-item:pr-8 data-[active=true]:text-accent-text data-[active=true]:bg-accent-wash/80 dark:data-[active=true]:bg-accent-wash/16 data-[active=true]:shadow-sm group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:data-[active=true]:pl-2 flex w-full items-center gap-2 overflow-hidden rounded-md p-2 pl-3 text-left text-sm transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:ring-accent/20 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
+    base: 'peer/menu-button ring-sidebar-ring text-foreground-muted hover:text-foreground group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:justify-center data-[active=true]:bg-accent-soft data-[active=true]:text-accent-soft-foreground data-[active=true]:font-medium flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg px-2 text-left text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:min-w-0 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
     variants: {
       variant: {
         default: '',
         outline: 'bg-background shadow-[0_0_0_1px_var(--color-sidebar-border)]',
       },
       size: {
-        default: 'h-8 text-sm',
-        sm: 'h-7 text-xs',
-        lg: 'group-data-[collapsible=icon]:p-0! h-12 text-sm',
+        default: 'h-8 min-h-8 text-sm',
+        sm: 'h-7 min-h-7 text-xs',
+        lg: 'h-12 min-h-12 text-sm group-data-[collapsible=icon]:p-0!',
       },
     },
     defaultVariants: {
@@ -26,6 +29,8 @@
   export type SidebarMenuButtonSize = VariantProps<
     typeof sidebarMenuButtonVariants
   >['size'];
+
+  export const sidebarMenuItemClass = menuItemVariants().item();
 </script>
 
 <script lang="ts">
@@ -70,11 +75,16 @@
   const sidebar = useSidebar();
 
   const buttonProps = $derived({
-    class: cn(sidebarMenuButtonVariants({ variant, size }), className),
+    class: cn(
+      sidebarMenuItemClass,
+      sidebarMenuButtonVariants({ variant, size }),
+      className,
+    ),
     'data-slot': 'sidebar-menu-button',
     'data-sidebar': 'menu-button',
     'data-size': size,
     'data-active': isActive,
+    'data-selected': isActive ? 'true' : undefined,
     ...restProps,
   });
 </script>

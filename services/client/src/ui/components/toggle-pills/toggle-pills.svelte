@@ -46,6 +46,7 @@
     <ToggleGroupPrimitive.Item
       value={option.value}
       disabled={option.disabled || lockedValues.has(option.value)}
+      data-selected={value.includes(option.value) ? 'true' : undefined}
       class={togglePillsItemTheme({ size })}
     >
       {#snippet children({ pressed })}

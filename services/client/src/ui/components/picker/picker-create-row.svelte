@@ -45,7 +45,7 @@
     <Icon icon="ph:plus" class="w-3.5 h-3.5 shrink-0" />
   {/if}
 
-  <span class="flex-1 truncate text-[13px]">
+  <span class="min-w-0 flex-1 truncate text-[13px]">
     {@render (label ?? defaultLabel)(term)}
   </span>
 

@@ -3,6 +3,8 @@
 
   import { type WithElementRef, cn } from '@slink/utils/ui/index.js';
 
+  import { dropdownMenuShortcutClass } from './dropdown-menu-item.theme';
+
   let {
     ref = $bindable(null),
     class: className,
@@ -14,7 +16,7 @@
 <span
   bind:this={ref}
   data-slot="dropdown-menu-shortcut"
-  class={cn('text-foreground-muted ml-auto text-xs tracking-widest', className)}
+  class={cn(dropdownMenuShortcutClass, className)}
   {...restProps}
 >
   {@render children?.()}

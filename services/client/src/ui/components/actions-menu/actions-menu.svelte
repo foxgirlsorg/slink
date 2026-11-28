@@ -44,7 +44,7 @@
   {#snippet trigger(triggerProps)}
     {#if tone === 'surface'}
       <Button
-        variant="glass"
+        variant="outline"
         size="icon"
         padding="none"
         rounded="md"

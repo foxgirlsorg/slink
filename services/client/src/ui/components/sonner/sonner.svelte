@@ -12,7 +12,7 @@
 <Sonner
   theme={customization.mode}
   class="toaster group"
-  style="--normal-bg: var(--color-popover); --normal-text: var(--color-on-popover); --normal-border: var(--color-border); --width: auto;"
+  style="--normal-bg: var(--color-popover); --normal-text: var(--color-on-popover); --normal-border: var(--color-border); --width: min(380px, calc(100vw - 2rem));"
   toastOptions={{
     unstyled: true,
     class: 'w-full sm:min-w-[380px] sm:w-auto',

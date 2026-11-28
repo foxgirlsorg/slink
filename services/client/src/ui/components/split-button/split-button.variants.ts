@@ -3,10 +3,11 @@ import { type VariantProps, tv } from 'tailwind-variants';
 export const splitButtonVariants = tv({
   slots: {
     wrapper:
-      'flex items-center overflow-hidden duration-200 bg-transparent dark:bg-transparent text-foreground-soft dark:text-foreground group-hover:bg-hover',
-    label: 'flex items-center font-medium transition-colors',
+      'flex min-w-0 items-center overflow-hidden bg-transparent text-foreground-soft transition-colors duration-200 group-hover:bg-hover',
+    label:
+      'flex min-w-0 items-center whitespace-nowrap font-medium transition-colors',
     aside:
-      'flex items-center justify-center transition-all duration-200 bg-border-strong dark:bg-muted text-foreground-soft dark:group-hover:bg-border-strong',
+      'flex shrink-0 items-center justify-center whitespace-nowrap bg-muted text-foreground-soft transition-all duration-200 group-hover:bg-accent-soft group-hover:text-accent-soft-foreground',
   },
   variants: {
     asidePosition: {

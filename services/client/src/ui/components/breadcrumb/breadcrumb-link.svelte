@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { breadcrumbsVariants } from '@heroui/styles/components/breadcrumbs';
   import type { Snippet } from 'svelte';
 
   import type { HTMLAnchorAttributes } from 'svelte/elements';
@@ -16,9 +17,15 @@
     child?: Snippet<[{ props: HTMLAnchorAttributes }]>;
   } = $props();
 
+  const slots = breadcrumbsVariants();
+
   const attrs = $derived({
     'data-slot': 'breadcrumb-link',
-    class: cn('hover:text-foreground transition-colors', className),
+    class: cn(
+      slots.link(),
+      'min-w-0 truncate transition-colors hover:text-foreground',
+      className,
+    ),
     href,
     ...restProps,
   });

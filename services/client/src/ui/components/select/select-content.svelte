@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { selectVariants } from '@heroui/styles/components/select';
   import { Select as SelectPrimitive } from 'bits-ui';
 
   import { type WithoutChild, cn } from '@slink/utils/ui/index.js';
@@ -16,6 +17,8 @@
   }: WithoutChild<SelectPrimitive.ContentProps> & {
     portalProps?: SelectPrimitive.PortalProps;
   } = $props();
+
+  const styles = selectVariants({ variant: 'primary' });
 </script>
 
 <SelectPrimitive.Portal {...portalProps}>
@@ -24,15 +27,19 @@
     {sideOffset}
     data-slot="select-content"
     class={cn(
-      'popover-panel bg-popover text-on-popover max-h-(--bits-select-content-available-height) origin-(--bits-select-content-transform-origin) relative min-w-[8rem] overflow-y-auto overflow-x-hidden data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
+      styles.popover(),
+      // Same width as the trigger, never narrower than 8rem, and never wider than the viewport.
+      'w-(--bits-select-anchor-width) min-w-[8rem] max-w-[min(28rem,calc(100vw-1rem))]',
+      'max-h-(--bits-select-content-available-height) origin-(--bits-select-content-transform-origin) z-50',
       className,
     )}
     {...restProps}
   >
     <SelectScrollUpButton />
     <SelectPrimitive.Viewport
+      data-slot="list-box"
       class={cn(
-        'h-(--bits-select-anchor-height) min-w-(--bits-select-anchor-width) w-full scroll-my-1 p-1',
+        'h-(--bits-select-anchor-height) min-w-(--bits-select-anchor-width) w-full scroll-my-1 p-1.5',
       )}
     >
       {@render children?.()}

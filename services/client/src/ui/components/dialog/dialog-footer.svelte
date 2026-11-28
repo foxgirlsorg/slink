@@ -3,6 +3,8 @@
 
   import { type WithElementRef, cn } from '@slink/utils/ui/index.js';
 
+  import { modalFooterClass } from './modal.theme.js';
+
   let {
     ref = $bindable(null),
     class: className,
@@ -15,7 +17,8 @@
   bind:this={ref}
   data-slot="dialog-footer"
   class={cn(
-    'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
+    modalFooterClass,
+    'flex-col-reverse gap-2 sm:flex-row sm:justify-end [&>*]:min-w-0 [&>*]:max-w-full',
     className,
   )}
   {...restProps}

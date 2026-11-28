@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { selectVariants } from '@heroui/styles/components/select';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import { Select as SelectPrimitive } from 'bits-ui';
 
@@ -13,6 +14,13 @@
   }: WithoutChild<SelectPrimitive.TriggerProps> & {
     size?: 'sm' | 'default';
   } = $props();
+
+  const styles = selectVariants({ variant: 'primary' });
+  // HeroUI's trigger is a field: min-h-9, field fill and border, indicator inset.
+  // `min-w-0 max-w-full` lets it shrink in flex rows; the value truncates.
+  const sizing = $derived(
+    size === 'sm' ? 'min-h-8 py-1 text-xs' : 'min-h-9 text-sm',
+  );
 </script>
 
 <SelectPrimitive.Trigger
@@ -20,11 +28,18 @@
   data-slot="select-trigger"
   data-size={size}
   class={cn(
-    "border-border data-[placeholder]:text-foreground-muted [&_svg:not([class*='text-'])]:text-foreground-muted focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-danger/20 dark:aria-invalid:ring-danger/40 aria-invalid:border-danger dark:bg-input/30 dark:hover:bg-input/50 shadow-xs flex w-fit select-none items-center justify-between gap-2 whitespace-nowrap rounded-md border bg-transparent px-3 py-2 text-sm outline-none transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    styles.trigger(),
+    'group w-fit max-w-full min-w-0 items-center justify-between gap-2 whitespace-nowrap',
+    'data-[placeholder]:text-foreground-muted',
+    'aria-invalid:border-danger aria-invalid:ring-[3px] aria-invalid:ring-danger/20',
+    sizing,
     className,
   )}
   {...restProps}
 >
   {@render children?.()}
-  <ChevronDownIcon class="size-4 opacity-50" />
+  <ChevronDownIcon
+    data-slot="select-indicator"
+    class={cn(styles.indicator(), 'size-4 group-data-[state=open]:rotate-180')}
+  />
 </SelectPrimitive.Trigger>

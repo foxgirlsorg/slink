@@ -1,7 +1,7 @@
 import { type VariantProps, tv } from 'tailwind-variants';
 
 export const viewModeLayoutVariants = tv({
-  base: 'flex flex-col',
+  base: 'flex w-full min-w-0 flex-1 flex-col',
   variants: {
     spacing: {
       xs: 'gap-1',

@@ -1,9 +1,6 @@
 <script lang="ts">
+  import { calendarVariants } from '@heroui/styles/components/calendar';
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
-  import {
-    type ButtonVariant,
-    buttonVariants,
-  } from '@slink/ui/components/button/index.js';
   import { Calendar as CalendarPrimitive } from 'bits-ui';
 
   import { cn } from '@slink/utils/ui/index.js';
@@ -12,24 +9,23 @@
     ref = $bindable(null),
     class: className,
     children,
-    variant = 'ghost',
+    // Legacy prop kept for API compatibility. HeroUI draws every calendar nav button the same way.
+    variant: _variant,
     ...restProps
   }: CalendarPrimitive.PrevButtonProps & {
-    variant?: ButtonVariant;
+    variant?: string;
   } = $props();
+
+  const nav = calendarVariants();
 </script>
 
 {#snippet Fallback()}
-  <ChevronLeftIcon class="size-4" />
+  <ChevronLeftIcon class={nav.navButtonIcon()} />
 {/snippet}
 
 <CalendarPrimitive.PrevButton
   bind:ref
-  class={cn(
-    buttonVariants({ variant }),
-    'size-(--cell-size) select-none bg-transparent p-0 disabled:opacity-50 rtl:rotate-180',
-    className,
-  )}
+  class={cn(nav.navButton(), 'select-none', className)}
   children={children || Fallback}
   {...restProps}
 />

@@ -67,6 +67,8 @@
   class={pickerItemTheme({ variant, color, selected: isSelected, highlighted })}
   onclick={handleClick}
   aria-pressed={pressed}
+  data-selected={isSelected ? 'true' : undefined}
+  data-focus={highlighted ? 'true' : undefined}
   data-highlighted={highlighted || undefined}
   {disabled}
 >
@@ -79,7 +81,7 @@
       <Icon icon="ph:minus-bold" class={pickerCheckIconTheme({ variant })} />
     {/if}
   </span>
-  <span class="flex-1 min-w-0 flex flex-col">
+  <span class="flex min-w-0 flex-1 flex-col">
     <span class={pickerNameTheme({ variant, color, selected: isSelected })}>
       {@render children()}
     </span>

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { inputVariants } from '@heroui/styles/components/input';
+
   import type {
     HTMLInputAttributes,
     HTMLInputTypeAttribute,
@@ -24,18 +26,29 @@
     class: className,
     ...restProps
   }: Props = $props();
+
+  // HeroUI styles key on data-invalid, so bridge aria-invalid to it.
+  const invalid = $derived(
+    restProps['aria-invalid'] === true || restProps['aria-invalid'] === 'true',
+  );
+
+  const fieldClass = $derived(
+    cn(
+      inputVariants(),
+      'w-full min-w-0',
+      type === 'file' &&
+        'file:mr-3 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground',
+      className,
+    ),
+  );
 </script>
 
 {#if type === 'file'}
   <input
     bind:this={ref}
     data-slot="input"
-    class={cn(
-      'selection:bg-foreground-solid dark:bg-input/30 selection:text-on-foreground-solid border-border ring-offset-background placeholder:text-foreground-muted shadow-xs flex h-11 w-full min-w-0 rounded-md border bg-transparent px-4 py-2.5 text-sm font-medium outline-none transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
-      'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-      'aria-invalid:ring-danger/20 dark:aria-invalid:ring-danger/40 aria-invalid:border-danger',
-      className,
-    )}
+    data-invalid={invalid ? 'true' : undefined}
+    class={fieldClass}
     type="file"
     bind:files
     bind:value
@@ -45,12 +58,8 @@
   <input
     bind:this={ref}
     data-slot="input"
-    class={cn(
-      'border-border bg-background selection:bg-foreground-solid dark:bg-input/30 selection:text-on-foreground-solid ring-offset-background placeholder:text-foreground-muted shadow-xs flex h-11 w-full min-w-0 rounded-md border px-4 py-2.5 text-base outline-none transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
-      'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-      'aria-invalid:ring-danger/20 dark:aria-invalid:ring-danger/40 aria-invalid:border-danger',
-      className,
-    )}
+    data-invalid={invalid ? 'true' : undefined}
+    class={fieldClass}
     {type}
     bind:value
     {...restProps}

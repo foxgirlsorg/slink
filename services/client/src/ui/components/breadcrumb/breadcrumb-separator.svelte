@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { breadcrumbsVariants } from '@heroui/styles/components/breadcrumbs';
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 
   import type { HTMLLiAttributes } from 'svelte/elements';
@@ -11,6 +12,8 @@
     children,
     ...restProps
   }: WithElementRef<HTMLLiAttributes> = $props();
+
+  const slots = breadcrumbsVariants();
 </script>
 
 <li
@@ -18,7 +21,7 @@
   data-slot="breadcrumb-separator"
   role="presentation"
   aria-hidden="true"
-  class={cn('[&>svg]:size-3.5', className)}
+  class={cn(slots.separator(), 'shrink-0 [&>svg]:size-3.5', className)}
   {...restProps}
 >
   {#if children}

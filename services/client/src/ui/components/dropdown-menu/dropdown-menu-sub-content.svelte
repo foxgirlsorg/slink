@@ -3,6 +3,8 @@
 
   import { cn } from '@slink/utils/ui/index.js';
 
+  import { dropdownMenuContentClass } from './dropdown-menu-item.theme';
+
   let {
     ref = $bindable(null),
     class: className,
@@ -14,7 +16,8 @@
   bind:ref
   data-slot="dropdown-menu-sub-content"
   class={cn(
-    'popover-panel bg-popover text-on-popover origin-(--bits-dropdown-menu-content-transform-origin) min-w-[8rem] overflow-hidden p-1',
+    dropdownMenuContentClass,
+    'max-w-[calc(100vw-1rem)] min-w-[8rem] origin-(--bits-dropdown-menu-content-transform-origin) overflow-hidden break-words p-1 text-overlay-foreground',
     className,
   )}
   {...restProps}

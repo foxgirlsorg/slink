@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { checkboxVariants } from '@heroui/styles/components/checkbox';
   import CheckIcon from '@lucide/svelte/icons/check';
   import MinusIcon from '@lucide/svelte/icons/minus';
   import { Checkbox as CheckboxPrimitive } from 'bits-ui';
@@ -12,26 +13,38 @@
     class: className,
     ...restProps
   }: WithoutChildrenOrChild<CheckboxPrimitive.RootProps> = $props();
+
+  const styles = checkboxVariants();
+
+  // HeroUI styles key on data-selected / data-indeterminate / data-invalid /
+  // data-disabled (set to "true"), not on bits-ui's data-state.
+  const isInvalid = $derived(
+    restProps['aria-invalid'] === true || restProps['aria-invalid'] === 'true',
+  );
+  const isDisabled = $derived(restProps.disabled === true);
 </script>
 
 <CheckboxPrimitive.Root
   bind:ref
   data-slot="checkbox"
-  class={cn(
-    'border-input dark:bg-input/30 data-[state=checked]:bg-foreground-solid data-[state=checked]:text-on-foreground-solid dark:data-[state=checked]:bg-foreground-solid data-[state=checked]:border-foreground-solid focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-danger/20 dark:aria-invalid:ring-danger/40 aria-invalid:border-danger shadow-xs peer flex size-4 shrink-0 items-center justify-center rounded-[4px] border outline-none transition-shadow focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
-    className,
-  )}
+  data-selected={checked ? 'true' : undefined}
+  data-indeterminate={indeterminate ? 'true' : undefined}
+  data-invalid={isInvalid ? 'true' : undefined}
+  data-disabled={isDisabled ? 'true' : undefined}
+  class={cn(styles.base(), 'w-auto', className)}
   bind:checked
   bind:indeterminate
   {...restProps}
 >
-  {#snippet children({ checked, indeterminate })}
-    <div data-slot="checkbox-indicator" class="text-current transition-none">
+  <span data-slot="checkbox-control" class={styles.control()}>
+    <span data-slot="checkbox-indicator" class={styles.indicator()}>
       {#if checked}
-        <CheckIcon class="size-3.5" />
-      {:else if indeterminate}
-        <MinusIcon class="size-3.5" />
+        <CheckIcon
+          data-slot="checkbox-default-indicator--checkmark"
+          class="size-2.5 stroke-[2.5px]"
+        />
       {/if}
-    </div>
-  {/snippet}
+      <MinusIcon data-slot="checkbox-default-indicator--indeterminate" />
+    </span>
+  </span>
 </CheckboxPrimitive.Root>

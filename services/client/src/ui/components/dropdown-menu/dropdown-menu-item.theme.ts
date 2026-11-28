@@ -1,17 +1,44 @@
+import { menuVariants } from '@heroui/styles/components/menu';
+import { menuItemVariants } from '@heroui/styles/components/menu-item';
+import { menuSectionVariants } from '@heroui/styles/components/menu-section';
+import { popoverVariants } from '@heroui/styles/components/popover';
 import { cva } from 'class-variance-authority';
 
+const heroMenuItem = menuItemVariants();
+
+/** Menu panel: HeroUI popover surface plus HeroUI menu layout. */
+export const dropdownMenuContentClass = [
+  popoverVariants().base(),
+  menuVariants(),
+].join(' ');
+
+export const dropdownMenuSectionClass = menuSectionVariants();
+
+/**
+ * Menu row. HeroUI `menu-item` supplies height, radius, focus ring and the
+ * hover/selected/disabled look. bits-ui sets `data-highlighted` (keyboard and
+ * pointer highlight) and `data-disabled`, so those are bridged to utilities here.
+ * Labels truncate (the label wrapper is `min-w-0 truncate`); shortcuts and icons never shrink.
+ */
 export const dropdownMenuItemTheme = cva(
-  'outline-hidden relative flex cursor-default select-none items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg:not([class*="size-"])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  [
+    heroMenuItem.item(),
+    'min-w-0 max-w-full gap-2 px-2 py-1.5 text-sm font-normal text-foreground',
+    'data-highlighted:bg-default data-highlighted:text-foreground',
+    'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+    '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
+  ],
   {
     variants: {
       variant: {
-        default:
-          'text-foreground-soft data-highlighted:bg-info-wash dark:data-highlighted:bg-info-wash/20 data-highlighted:text-info-text hover:bg-info-wash dark:hover:bg-info-wash/20 hover:text-info-text',
-        destructive:
-          'text-foreground-soft data-highlighted:bg-danger-wash dark:data-highlighted:bg-danger-wash/20 data-highlighted:text-danger-text hover:bg-danger-wash dark:hover:bg-danger-wash/20 hover:text-danger-text data-[variant=destructive]:*:[svg]:!text-danger-text',
+        default: menuItemVariants({ variant: 'default' }).item(),
+        destructive: [
+          menuItemVariants({ variant: 'danger' }).item(),
+          'data-highlighted:bg-danger-soft data-highlighted:text-danger-soft-foreground',
+        ],
       },
       inset: {
-        true: 'data-[inset]:pl-8',
+        true: 'data-[inset]:ps-8',
         false: '',
       },
     },
@@ -22,15 +49,24 @@ export const dropdownMenuItemTheme = cva(
   },
 );
 
-export const dropdownMenuItemIconTheme = cva('transition-colors duration-150', {
-  variants: {
-    variant: {
-      default: 'text-foreground-muted',
-      destructive:
-        'text-foreground-muted group-hover:text-danger-text group-data-[highlighted]:text-danger-text',
+/** Label wrapper inside a menu row: takes the spare width and truncates. */
+export const dropdownMenuLabelClass = 'min-w-0 flex-1 truncate text-start';
+
+/** Shortcut text: never shrinks, sits at the end of the row. */
+export const dropdownMenuShortcutClass =
+  'ms-auto shrink-0 whitespace-nowrap text-xs tracking-widest text-foreground-muted';
+
+export const dropdownMenuItemIconTheme = cva(
+  'shrink-0 transition-colors duration-150',
+  {
+    variants: {
+      variant: {
+        default: 'text-foreground-muted',
+        destructive: 'text-danger',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
     },
   },
-  defaultVariants: {
-    variant: 'default',
-  },
-});
+);

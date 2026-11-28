@@ -1,124 +1,99 @@
-import { cva } from 'class-variance-authority';
-import type { VariantProps } from 'class-variance-authority';
-import { tv } from 'tailwind-variants';
+import { buttonVariants } from '@heroui/styles/components/button';
+import { chipVariants } from '@heroui/styles/components/chip';
+import { closeButtonVariants } from '@heroui/styles/components/close-button';
+import { inputGroupVariants } from '@heroui/styles/components/input-group';
+import { listboxItemVariants } from '@heroui/styles/components/list-box-item';
+import { popoverVariants } from '@heroui/styles/components/popover';
+import { separatorVariants } from '@heroui/styles/components/separator';
+import { surfaceVariants } from '@heroui/styles/components/surface';
+import { type VariantProps, tv } from 'tailwind-variants';
 
-export const filterContainerVariants = cva(
-  'flex items-center gap-2 transition-all duration-200 relative',
-  {
-    variants: {
-      variant: {
-        default: [
-          'filter-glass',
-          'border border-border/80',
-          'hover:bg-hover',
-          'field-focus:border-border-strong dark:field-focus:border-border',
-          'field-focus:bg-card',
-        ],
-        neon: [
-          'filter-glass',
-          'border border-border/60',
-          'shadow-sm',
-          'hover:border-info/25',
-          'hover:shadow-info-border/20 dark:hover:shadow-info-border/6 hover:shadow-sm',
-          'hover:bg-primary-solid/6',
-          'field-focus:border-info/40',
-          'field-focus:shadow-info-border/30 dark:field-focus:shadow-info-border/9 field-focus:shadow-md',
-          'field-focus:bg-primary-solid/10',
-          'field-focus:ring-info/15 field-focus:ring-1',
-        ],
-        minimal: [
-          'filter-glass',
-          'border border-border/60',
-          'hover:bg-hover',
-          'field-focus:border-border-strong/80 dark:field-focus:border-border',
-        ],
-        subtle: [
-          'bg-muted-soft backdrop-blur-sm',
-          'border border-border/60',
-          'hover:bg-hover',
-          'field-focus:border-border-strong dark:field-focus:border-border',
-          'field-focus:bg-card',
-        ],
-        pill: [
-          'bg-card/80',
-          'border border-border/60',
-          'text-foreground-muted shadow-sm',
-          'hover:text-foreground',
-          'hover:bg-card dark:hover:bg-muted',
-          'hover:border-border-strong',
-          'hover:shadow-border/40 hover:shadow-lg dark:hover:shadow-card/40',
-        ],
-      },
-      size: {
-        sm: 'text-xs min-h-8 px-3',
-        md: 'text-sm min-h-11 px-3 py-2',
-        lg: 'text-base min-h-12 px-4 py-2.5',
-      },
-      rounded: {
-        md: 'rounded-md',
-        lg: 'rounded-lg',
-        xl: 'rounded-xl',
-        full: 'rounded-full',
-      },
-      disabled: {
-        true: 'opacity-50 cursor-not-allowed',
-        false: '',
-      },
-      open: {
-        true: '',
-        false: '',
-      },
-      wrap: {
-        true: 'flex-wrap',
-        false: 'flex-nowrap',
-      },
-      hasActiveSummary: {
-        true: 'rounded-b-none border-b-0',
-        false: '',
-      },
+// HeroUI input group frame. `primary` is the default field fill, `secondary` the tonal fill.
+const fieldFrame = (variant: 'primary' | 'secondary') =>
+  inputGroupVariants({ variant }).base();
+
+// Container: a HeroUI input group that can also wrap its chips onto new lines.
+export const filterContainerVariants = tv({
+  base: 'relative flex min-w-0 max-w-full items-center gap-2 transition-colors duration-200',
+  variants: {
+    variant: {
+      default: fieldFrame('primary'),
+      neon: [
+        fieldFrame('primary'),
+        'focus-within:ring-2 focus-within:ring-focus/30',
+      ],
+      minimal: fieldFrame('primary'),
+      subtle: fieldFrame('secondary'),
+      pill: fieldFrame('primary'),
     },
-    compoundVariants: [
-      {
-        variant: 'pill',
-        open: true,
-        class: 'ring-info/20 border-info/40 shadow-md ring-2',
-      },
-    ],
-    defaultVariants: {
-      variant: 'default',
-      size: 'md',
-      rounded: 'lg',
-      disabled: false,
-      open: false,
-      wrap: false,
-      hasActiveSummary: false,
+    size: {
+      sm: 'min-h-8 px-2 text-xs',
+      md: 'min-h-9 px-3 text-sm',
+      lg: 'min-h-11 px-4 text-base',
+    },
+    rounded: {
+      md: 'rounded-md',
+      lg: 'rounded-field',
+      xl: 'rounded-xl',
+      full: 'rounded-full',
+    },
+    disabled: {
+      true: 'cursor-not-allowed opacity-50',
+      false: '',
+    },
+    open: {
+      true: '',
+      false: '',
+    },
+    wrap: {
+      true: 'h-auto flex-wrap py-1.5',
+      false: 'flex-nowrap',
+    },
+    hasActiveSummary: {
+      true: 'rounded-b-none border-b-0',
+      false: '',
     },
   },
-);
-
-export const filterIconBoxVariants = cva(
-  'shrink-0 w-7 h-7 rounded-lg flex items-center justify-center',
-  {
-    variants: {
-      variant: {
-        default: ['bg-muted', 'text-foreground-muted'],
-        neon: ['bg-primary-solid/20', 'border border-info/30', 'text-info'],
-        minimal: ['bg-muted/80', 'text-foreground-muted'],
-        subtle: ['bg-transparent', 'text-foreground-subtle'],
-        pill: ['bg-muted', 'text-foreground-muted'],
-      },
+  compoundVariants: [
+    {
+      variant: 'pill',
+      open: true,
+      class: 'ring-2 ring-focus/30',
     },
-    defaultVariants: {
-      variant: 'neon',
+  ],
+  defaultVariants: {
+    variant: 'default',
+    size: 'md',
+    rounded: 'lg',
+    disabled: false,
+    open: false,
+    wrap: false,
+    hasActiveSummary: false,
+  },
+});
+
+export const filterIconBoxVariants = tv({
+  base: 'flex size-7 shrink-0 items-center justify-center rounded-lg',
+  variants: {
+    variant: {
+      default: 'bg-default text-foreground-muted',
+      neon: 'bg-accent-soft text-accent-soft-foreground',
+      minimal: 'bg-default text-foreground-muted',
+      subtle: 'bg-transparent text-foreground-muted',
+      pill: 'bg-default text-foreground-muted',
     },
   },
-);
+  defaultVariants: {
+    variant: 'neon',
+  },
+});
 
-export const filterIconGlyphVariants = cva('h-3.5 w-3.5 transition-colors', {
+export const filterIconGlyphVariants = tv({
+  base: 'size-3.5 transition-colors',
   variants: {
     variant: {
       default: 'text-foreground-muted',
-      neon: 'text-info',
+      neon: 'text-accent-soft-foreground',
       minimal: 'text-foreground-muted',
       subtle: 'text-foreground-subtle',
       pill: 'text-foreground-muted',
@@ -129,19 +104,20 @@ export const filterIconGlyphVariants = cva('h-3.5 w-3.5 transition-colors', {
   },
 });
 
-export const filterLeadingIconVariants = cva('shrink-0 transition-colors', {
+export const filterLeadingIconVariants = tv({
+  base: 'shrink-0 transition-colors',
   variants: {
     variant: {
       default: 'text-foreground-muted',
-      neon: 'text-info',
+      neon: 'text-accent-soft-foreground',
       minimal: 'text-foreground-muted',
       subtle: 'text-foreground-subtle',
       pill: 'text-foreground-subtle',
     },
     size: {
-      sm: 'w-3.5 h-3.5',
-      md: 'w-4 h-4',
-      lg: 'w-5 h-5',
+      sm: 'size-3.5',
+      md: 'size-4',
+      lg: 'size-5',
     },
   },
   defaultVariants: {
@@ -150,60 +126,61 @@ export const filterLeadingIconVariants = cva('shrink-0 transition-colors', {
   },
 });
 
-export const filterFieldVariants = cva(
-  'flex-1 bg-transparent border-0 outline-none min-w-0 text-foreground-soft dark:text-foreground placeholder:text-foreground-subtle placeholder:transition-colors',
-  {
-    variants: {
-      size: {
-        sm: 'text-xs',
-        md: 'text-sm',
-        lg: 'text-base',
-      },
-      variant: {
-        default: '',
-        neon: '',
-        minimal:
-          'placeholder:text-foreground-muted dark:placeholder:text-foreground-subtle',
-        subtle: '',
-        pill: 'text-foreground-soft placeholder:text-foreground-subtle',
-      },
+export const filterFieldVariants = tv({
+  base: 'min-w-0 flex-1 border-0 bg-transparent text-foreground outline-none placeholder:text-foreground-muted',
+  variants: {
+    size: {
+      sm: 'text-xs',
+      md: 'text-sm',
+      lg: 'text-base',
     },
-    defaultVariants: {
-      variant: 'default',
-      size: 'md',
+    variant: {
+      default: '',
+      neon: '',
+      minimal: '',
+      subtle: '',
+      pill: 'text-foreground-soft',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+    size: 'md',
+  },
+});
 
-export const filterClearButtonVariants = cva(
-  'shrink-0 rounded-full transition-colors duration-150 flex items-center justify-center',
-  {
-    variants: {
-      size: {
-        sm: 'p-0.5 w-4 h-4',
-        md: 'p-1 w-5 h-5',
-        lg: 'p-1 w-6 h-6',
-      },
-      variant: {
-        default: 'filter-clear-neutral',
-        neon: 'text-info/70 hover:text-info-text hover:bg-primary-solid/10',
-        minimal: 'filter-clear-neutral',
-        subtle: 'filter-clear-neutral',
-        pill: 'text-foreground-subtle hover:text-foreground-soft hover:bg-hover-strong dark:text-foreground-muted',
-      },
+export const filterClearButtonVariants = tv({
+  base: [closeButtonVariants({ variant: 'default' }), 'shrink-0'],
+  variants: {
+    size: {
+      sm: 'size-4',
+      md: 'size-5',
+      lg: 'size-6',
     },
-    defaultVariants: {
-      variant: 'default',
-      size: 'md',
+    variant: {
+      default: '',
+      neon: 'text-accent-soft-foreground/70 hover:text-accent-soft-foreground',
+      minimal: '',
+      subtle: '',
+      pill: 'text-foreground-subtle hover:text-foreground-soft',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+    size: 'md',
+  },
+});
 
-export const filterDividerVariants = cva('shrink-0 bg-border', {
+export const filterDividerVariants = tv({
   variants: {
     orientation: {
-      vertical: 'w-px h-4',
-      horizontal: 'h-px w-full',
+      vertical: [
+        separatorVariants({ orientation: 'vertical' }),
+        'mx-0.5 h-4 shrink-0',
+      ],
+      horizontal: [
+        separatorVariants({ orientation: 'horizontal' }),
+        'w-full shrink-0',
+      ],
     },
   },
   defaultVariants: {
@@ -211,12 +188,14 @@ export const filterDividerVariants = cva('shrink-0 bg-border', {
   },
 });
 
-export const filterGroupVariants = cva('flex min-w-0', {
+// Groups wrap their items, so each item keeps its own width on narrow screens.
+export const filterGroupVariants = tv({
+  base: 'flex min-w-0 max-w-full flex-wrap items-center',
   variants: {
     direction: {
       row: 'flex-row',
-      col: 'flex-col w-full',
-      responsive: 'flex-col w-full',
+      col: 'w-full flex-col',
+      responsive: 'w-full flex-col',
     },
     breakpoint: {
       sm: '',
@@ -267,98 +246,89 @@ export const filterGroupVariants = cva('flex min-w-0', {
   },
 });
 
-export const filterChipVariants = cva(
-  'inline-flex items-center gap-1 text-xs',
-  {
-    variants: {
-      tone: {
-        muted: 'text-foreground-muted',
-        accent: 'text-info',
-      },
-    },
-    defaultVariants: {
-      tone: 'muted',
-    },
-  },
-);
-
-export const filterChipValueVariants = cva(
-  'truncate font-medium text-foreground-soft',
-  {
-    variants: {
-      maxWidth: {
-        sm: 'max-w-[120px]',
-        md: 'max-w-[160px]',
-        lg: 'max-w-[240px]',
-        none: '',
-      },
-    },
-    defaultVariants: {
-      maxWidth: 'md',
+export const filterChipVariants = tv({
+  base: 'min-w-0 max-w-full text-xs',
+  variants: {
+    tone: {
+      muted: chipVariants({
+        variant: 'tertiary',
+        color: 'default',
+        size: 'sm',
+      }).base(),
+      accent: chipVariants({
+        variant: 'soft',
+        color: 'accent',
+        size: 'sm',
+      }).base(),
     },
   },
-);
+  defaultVariants: {
+    tone: 'muted',
+  },
+});
 
-export const filterContentVariants = cva(
-  [
-    'z-50 w-[var(--bits-popover-anchor-width)] overflow-hidden',
-    'filter-glass-popover',
-    'data-[state=open]:animate-in data-[state=closed]:animate-out',
-    'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-    'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-    'data-[side=bottom]:slide-in-from-top-2',
+export const filterChipValueVariants = tv({
+  base: 'min-w-0 truncate font-medium',
+  variants: {
+    maxWidth: {
+      sm: 'max-w-[120px]',
+      md: 'max-w-[160px]',
+      lg: 'max-w-[240px]',
+      none: '',
+    },
+  },
+  defaultVariants: {
+    maxWidth: 'md',
+  },
+});
+
+export const filterContentVariants = tv({
+  base: [
+    popoverVariants().base(),
+    'z-50 w-(--bits-popover-anchor-width) max-w-[calc(100vw-1.5rem)] overflow-hidden p-1',
   ],
-  {
-    variants: {
-      variant: {
-        default:
-          'border-border/80 shadow-border/50 dark:shadow-scrim/60 border shadow-xl',
-        neon: 'border-border/60 shadow-foreground-muted/5 ring-muted/20 dark:shadow-scrim/50 dark:ring-border/50 border shadow-2xl ring-1',
-        minimal:
-          'border-border/60 shadow-border/40 dark:shadow-scrim/50 border shadow-lg',
-        subtle:
-          'border-border/60 shadow-border/50 dark:shadow-scrim/60 border shadow-xl',
-        pill: 'border-border/60 shadow-border/50 dark:shadow-scrim/60 border shadow-xl',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+  variants: {
+    variant: {
+      default: 'border border-border/80',
+      neon: 'border border-border/60 ring-1 ring-focus/20',
+      minimal: 'border border-border/60',
+      subtle: 'border border-border/60',
+      pill: 'rounded-3xl border border-border/60',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+  },
+});
 
-export const filterItemVariants = cva(
-  'group relative flex w-full cursor-pointer select-none items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg outline-none transition-all duration-200',
-  {
-    variants: {
-      variant: {
-        default: 'filter-item-info',
-        neon: 'filter-item-info',
-        minimal: [
-          'text-foreground-soft dark:text-foreground',
-          'hover:bg-hover',
-          'aria-selected:bg-hover',
-          'aria-selected:text-foreground',
-        ],
-        subtle: [
-          'text-foreground-soft dark:text-foreground',
-          'hover:bg-hover',
-          'aria-selected:bg-hover',
-        ],
-        pill: 'filter-item-info',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+export const filterItemVariants = tv({
+  base: [
+    listboxItemVariants({ variant: 'default' }).item(),
+    'w-full cursor-pointer select-none text-sm font-medium',
+  ],
+  variants: {
+    variant: {
+      default:
+        'data-[selected]:bg-accent-soft data-[selected]:text-accent-soft-foreground',
+      neon: 'data-[selected]:bg-accent-soft data-[selected]:text-accent-soft-foreground',
+      minimal:
+        'text-foreground-soft data-[selected]:bg-default data-[selected]:text-foreground',
+      subtle:
+        'text-foreground-soft data-[selected]:bg-default data-[selected]:text-foreground',
+      pill: 'data-[selected]:bg-accent-soft data-[selected]:text-accent-soft-foreground',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+  },
+});
 
-export const filterItemIconVariants = cva('h-4 w-4 shrink-0', {
+export const filterItemIconVariants = tv({
+  base: 'size-4 shrink-0',
   variants: {
     variant: {
       default: 'text-foreground-muted',
-      neon: 'text-info group-hover:text-info-text group-aria-selected:text-info-text',
+      neon: 'text-accent-soft-foreground',
       minimal: 'text-foreground-muted',
       subtle: 'text-foreground-subtle',
       pill: 'text-foreground-muted',
@@ -369,30 +339,25 @@ export const filterItemIconVariants = cva('h-4 w-4 shrink-0', {
   },
 });
 
-export const filterItemCountVariants = cva(
-  'text-xs font-medium px-2 py-0.5 rounded-md shrink-0 transition-all duration-200',
-  {
-    variants: {
-      variant: {
-        default: 'filter-item-count-info',
-        neon: 'filter-item-count-info',
-        minimal: [
-          'text-foreground-muted bg-muted/80',
-          'border border-border/50',
-        ],
-        subtle: ['text-foreground-subtle'],
-        pill: 'filter-item-count-info',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+export const filterItemCountVariants = tv({
+  base: 'shrink-0 rounded-md px-2 py-0.5 text-xs font-medium',
+  variants: {
+    variant: {
+      default: 'bg-accent-soft text-accent-soft-foreground',
+      neon: 'bg-accent-soft text-accent-soft-foreground',
+      minimal: 'border border-border/50 bg-default text-foreground-muted',
+      subtle: 'text-foreground-subtle',
+      pill: 'bg-accent-soft text-accent-soft-foreground',
     },
   },
-);
+  defaultVariants: {
+    variant: 'default',
+  },
+});
 
-export const filterScrollVariants = cva(
-  [
-    'overflow-y-auto overflow-x-hidden',
+export const filterScrollVariants = tv({
+  base: [
+    'overflow-x-hidden overflow-y-auto',
     '[scrollbar-width:thin]',
     '[scrollbar-color:var(--color-border-strong)_transparent]',
     '[&::-webkit-scrollbar]:w-1.5',
@@ -401,44 +366,32 @@ export const filterScrollVariants = cva(
     '[&::-webkit-scrollbar-thumb]:bg-border-strong',
     'hover:[&::-webkit-scrollbar-thumb]:bg-ring',
   ],
-  {
-    variants: {
-      maxHeight: {
-        sm: 'max-h-[240px]',
-        md: 'max-h-[320px]',
-        lg: 'max-h-[400px]',
-        xl: 'max-h-[520px]',
-      },
-    },
-    defaultVariants: {
-      maxHeight: 'lg',
+  variants: {
+    maxHeight: {
+      sm: 'max-h-[240px]',
+      md: 'max-h-[320px]',
+      lg: 'max-h-[400px]',
+      xl: 'max-h-[520px]',
     },
   },
-);
+  defaultVariants: {
+    maxHeight: 'lg',
+  },
+});
 
 export const filterSummaryVariants = tv({
   slots: {
     root: [
-      'mx-auto w-[calc(100%-1.5rem)]',
-      'flex flex-wrap items-center gap-x-2 gap-y-1.5',
-      'px-3 py-2 rounded-b-lg',
-      'bg-card',
-      'border border-t-0 border-border/60',
-      'shadow-sm text-sm',
+      surfaceVariants({ variant: 'secondary' }),
+      'flex min-w-0 max-w-full flex-wrap items-center gap-x-2 gap-y-1.5 rounded-b-lg border border-t-0 border-border/60 px-3 py-2 text-sm',
     ],
-    leadIcon: 'w-3.5 h-3.5 text-info shrink-0',
-    summary: 'text-foreground-soft',
+    leadIcon: 'size-3.5 shrink-0 text-primary',
+    summary: 'min-w-0 text-foreground-soft',
     summaryLabel: 'hidden sm:inline',
-    summaryCount: 'font-semibold text-info',
+    summaryCount: 'font-semibold text-primary',
     clearButton: [
-      'ml-auto inline-flex items-center gap-1',
-      'px-2 py-0.5 rounded-md',
-      'text-xs font-medium',
-      'text-foreground-subtle',
-      'hover:text-danger',
-      'hover:bg-danger-wash dark:hover:bg-danger-wash/20',
-      'transition-all duration-200',
-      'disabled:opacity-50 disabled:cursor-not-allowed',
+      buttonVariants({ variant: 'ghost', size: 'sm' }),
+      'ml-auto shrink-0 whitespace-nowrap text-foreground-subtle hover:text-danger',
     ],
   },
 });

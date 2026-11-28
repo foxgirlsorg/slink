@@ -1,22 +1,45 @@
 <script lang="ts" module>
+  import { closeButtonVariants } from '@heroui/styles/components/close-button';
+  import { sheetVariants as heroSheet } from '@heroui/styles/components/sheet';
   import { type VariantProps, tv } from 'tailwind-variants';
 
+  /**
+   * Sheet panel. HeroUI `sheet__dialog` supplies surface, shadow and the
+   * radius for the open edge; the app classes place the panel and cap its size
+   * so it fits a 320px phone (full width or full height, scrollable inside).
+   */
   export const sheetVariants = tv({
-    base: 'bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500',
+    base: 'fixed z-50 flex min-h-0 max-w-full flex-col overflow-y-auto overflow-x-hidden break-words outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500 transition ease-in-out',
     variants: {
       side: {
-        top: 'data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 h-auto border-b',
+        top: 'inset-x-0 top-0 h-auto max-h-[calc(100dvh-2rem)] w-full data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top',
         bottom:
-          'data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 h-auto border-t',
-        left: 'data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm',
+          'inset-x-0 bottom-0 h-auto max-h-[85dvh] w-full data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
+        left: 'inset-y-0 left-0 h-full max-h-none w-[min(24rem,100vw)] data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left',
         right:
-          'data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
+          'inset-y-0 right-0 h-full max-h-none w-[min(24rem,100vw)] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right',
       },
     },
     defaultVariants: {
       side: 'right',
     },
   });
+
+  /** HeroUI sheet placement classes for the panel (radius on the open edge, surface). */
+  export const sheetPanelClass: Record<
+    'top' | 'bottom' | 'left' | 'right',
+    string
+  > = {
+    top: heroSheet({ placement: 'top' }).dialog(),
+    bottom: heroSheet({ placement: 'bottom' }).dialog(),
+    left: heroSheet({ placement: 'left' }).dialog(),
+    right: heroSheet({ placement: 'right' }).dialog(),
+  };
+
+  export const sheetCloseClass = [
+    closeButtonVariants({ variant: 'default' }),
+    'absolute end-3 top-3 z-10',
+  ].join(' ');
 
   export type Side = VariantProps<typeof sheetVariants>['side'];
 </script>
@@ -49,14 +72,16 @@
   <SheetPrimitive.Content
     bind:ref
     data-slot="sheet-content"
-    class={cn(sheetVariants({ side }), className)}
+    class={cn(
+      sheetVariants({ side }),
+      sheetPanelClass[side ?? 'right'],
+      className,
+    )}
     {...restProps}
   >
     {@render children?.()}
-    <SheetPrimitive.Close
-      class="ring-offset-background focus-visible:ring-ring rounded-xs focus-visible:outline-hidden absolute right-4 top-4 opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none"
-    >
-      <XIcon class="size-4" />
+    <SheetPrimitive.Close class={sheetCloseClass}>
+      <XIcon class="size-4 shrink-0" />
       <span class="sr-only">Close</span>
     </SheetPrimitive.Close>
   </SheetPrimitive.Content>

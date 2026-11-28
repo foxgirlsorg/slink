@@ -1,14 +1,19 @@
-import { cva } from 'class-variance-authority';
+import { listboxItemVariants } from '@heroui/styles/components/list-box-item';
+import { tv } from 'tailwind-variants';
 
 export type PickerVariant = 'popover' | 'panel' | 'glass';
 export type PickerColor = 'blue' | 'indigo';
 
-export const pickerContainerTheme = cva('', {
+// `color` is kept for API compatibility. HeroUI has a single brand accent, so every color uses it.
+const brandSelected = 'bg-accent-soft text-accent-soft-foreground';
+
+export const pickerContainerTheme = tv({
+  base: '',
   variants: {
     variant: {
-      popover: 'w-64 max-w-screen',
+      popover: 'w-64 max-w-full',
       panel: '',
-      glass: 'w-64 max-w-screen',
+      glass: 'w-64 max-w-full',
     },
   },
   defaultVariants: {
@@ -16,24 +21,25 @@ export const pickerContainerTheme = cva('', {
   },
 });
 
-export const pickerHeaderTheme = cva(
-  'border-border/80 flex shrink-0 items-center justify-between gap-2 border-b px-3 py-2',
-);
+export const pickerHeaderTheme = tv({
+  base: 'border-border flex shrink-0 items-center justify-between gap-2 border-b px-3 py-2',
+});
 
-export const pickerHeaderTitleTheme = cva(
-  'text-foreground truncate text-[13px] font-medium',
-);
+export const pickerHeaderTitleTheme = tv({
+  base: 'text-foreground min-w-0 truncate text-[13px] font-medium',
+});
 
-export const pickerHeaderCloseTheme = cva(
-  'text-foreground-muted hover:bg-hover hover:text-foreground focus-visible:ring-primary-solid/30 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors focus:outline-none focus-visible:ring-2',
-);
+export const pickerHeaderCloseTheme = tv({
+  base: 'text-foreground-muted hover:bg-default hover:text-foreground focus-visible:ring-focus inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors focus:outline-none focus-visible:ring-2',
+});
 
-export const pickerListTheme = cva('', {
+export const pickerListTheme = tv({
+  base: '',
   variants: {
     variant: {
-      popover: 'px-1.5 py-2 space-y-0.5',
+      popover: 'space-y-0.5 px-1.5 py-2',
       panel: 'space-y-1',
-      glass: 'px-1.5 py-1.5 space-y-0.5',
+      glass: 'space-y-0.5 px-1.5 py-1.5',
     },
   },
   defaultVariants: {
@@ -41,111 +47,69 @@ export const pickerListTheme = cva('', {
   },
 });
 
-export const pickerItemTheme = cva(
-  'flex items-center w-full text-left transition-all duration-150 outline-none group select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        popover: 'gap-2.5 px-2.5 py-2 rounded-lg',
-        panel: 'gap-3 px-3 py-2.5 rounded-lg',
-        glass: 'gap-2.5 px-2.5 py-2 rounded-lg',
-      },
-      color: {
-        blue: '',
-        indigo: '',
-      },
-      selected: {
-        true: '',
-        false: 'hover:bg-hover',
-      },
-      highlighted: {
-        true: 'bg-hover',
-        false: '',
-      },
-    },
-    compoundVariants: [
-      {
-        color: 'blue',
-        selected: true,
-        class: 'bg-primary-solid/10',
-      },
-      {
-        color: 'indigo',
-        selected: true,
-        class: 'bg-accent-wash dark:bg-accent-wash/20',
-      },
-      {
-        variant: 'glass',
-        color: 'blue',
-        selected: true,
-        class: 'bg-primary-solid/20 border border-primary-solid/30',
-      },
-      {
-        variant: 'glass',
-        color: 'indigo',
-        selected: true,
-        class: 'bg-accent/20 border border-accent/30',
-      },
-      {
-        variant: 'glass',
-        selected: false,
-        class: 'hover:bg-hover hover:border-border border border-transparent',
-      },
-    ],
-    defaultVariants: {
-      variant: 'popover',
-      color: 'blue',
-      selected: false,
-      highlighted: false,
-    },
-  },
-);
-
-export const pickerCheckboxTheme = cva(
-  'shrink-0 flex items-center justify-center transition-all duration-150',
-  {
-    variants: {
-      variant: {
-        popover: 'w-[18px] h-[18px] rounded-full border-[1.5px]',
-        panel: 'w-5 h-5 rounded-md border-[1.5px]',
-        glass: 'w-[18px] h-[18px] rounded-full border-[1.5px]',
-      },
-      color: {
-        blue: '',
-        indigo: '',
-      },
-      selected: {
-        true: '',
-        false: 'border-border-strong group-hover:border-ring',
-      },
-    },
-    compoundVariants: [
-      {
-        color: 'blue',
-        selected: true,
-        class:
-          'bg-primary-surface border-primary-surface text-on-primary-surface',
-      },
-      {
-        color: 'indigo',
-        selected: true,
-        class: 'bg-accent border-accent text-on-accent',
-      },
-    ],
-    defaultVariants: {
-      variant: 'popover',
-      color: 'blue',
-      selected: false,
-    },
-  },
-);
-
-export const pickerCheckIconTheme = cva('text-on-primary-surface', {
+export const pickerItemTheme = tv({
+  base: [
+    listboxItemVariants({ variant: 'default' }).item(),
+    'group w-full cursor-pointer text-left outline-none transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50',
+  ],
   variants: {
     variant: {
-      popover: 'w-2.5 h-2.5',
-      panel: 'w-3 h-3',
-      glass: 'w-2.5 h-2.5',
+      popover: 'gap-2.5 rounded-lg px-2.5 py-2',
+      panel: 'gap-3 rounded-lg px-3 py-2.5',
+      glass: 'gap-2.5 rounded-lg px-2.5 py-2',
+    },
+    color: {
+      blue: '',
+      indigo: '',
+    },
+    selected: {
+      true: brandSelected,
+      false: 'hover:bg-default',
+    },
+    highlighted: {
+      true: 'bg-default',
+      false: '',
+    },
+  },
+  defaultVariants: {
+    variant: 'popover',
+    color: 'blue',
+    selected: false,
+    highlighted: false,
+  },
+});
+
+export const pickerCheckboxTheme = tv({
+  base: 'flex shrink-0 items-center justify-center border transition-colors duration-150',
+  variants: {
+    variant: {
+      popover: 'size-[18px] rounded-full',
+      panel: 'size-5 rounded-md',
+      glass: 'size-[18px] rounded-full',
+    },
+    color: {
+      blue: '',
+      indigo: '',
+    },
+    selected: {
+      true: 'border-primary bg-primary text-accent-foreground',
+      false: 'border-border-strong group-hover:border-ring',
+    },
+  },
+  defaultVariants: {
+    variant: 'popover',
+    color: 'blue',
+    selected: false,
+  },
+});
+
+export const pickerCheckIconTheme = tv({
+  base: 'text-accent-foreground',
+  variants: {
+    variant: {
+      popover: 'size-2.5',
+      panel: 'size-3',
+      glass: 'size-2.5',
     },
   },
   defaultVariants: {
@@ -153,7 +117,8 @@ export const pickerCheckIconTheme = cva('text-on-primary-surface', {
   },
 });
 
-export const pickerNameTheme = cva('truncate transition-colors duration-150', {
+export const pickerNameTheme = tv({
+  base: 'min-w-0 truncate transition-colors duration-150',
   variants: {
     variant: {
       popover: 'text-sm font-medium',
@@ -165,22 +130,10 @@ export const pickerNameTheme = cva('truncate transition-colors duration-150', {
       indigo: '',
     },
     selected: {
-      true: '',
+      true: 'text-accent-soft-foreground',
       false: 'text-foreground-soft',
     },
   },
-  compoundVariants: [
-    {
-      color: 'blue',
-      selected: true,
-      class: 'text-info-text',
-    },
-    {
-      color: 'indigo',
-      selected: true,
-      class: 'text-accent-text',
-    },
-  ],
   defaultVariants: {
     variant: 'popover',
     color: 'blue',
@@ -188,95 +141,67 @@ export const pickerNameTheme = cva('truncate transition-colors duration-150', {
   },
 });
 
-export const pickerSubtextTheme = cva(
-  'truncate transition-colors duration-150',
-  {
-    variants: {
-      variant: {
-        popover: 'text-xs',
-        panel: 'text-xs',
-        glass: 'text-[11px]',
-      },
-      color: {
-        blue: '',
-        indigo: '',
-      },
-      selected: {
-        true: '',
-        false: 'text-foreground-subtle',
-      },
+export const pickerSubtextTheme = tv({
+  base: 'min-w-0 truncate transition-colors duration-150',
+  variants: {
+    variant: {
+      popover: 'text-xs',
+      panel: 'text-xs',
+      glass: 'text-[11px]',
     },
-    compoundVariants: [
-      {
-        color: 'blue',
-        selected: true,
-        class: 'text-info',
-      },
-      {
-        color: 'indigo',
-        selected: true,
-        class: 'text-accent',
-      },
-    ],
-    defaultVariants: {
-      variant: 'popover',
-      color: 'blue',
-      selected: false,
+    color: {
+      blue: '',
+      indigo: '',
+    },
+    selected: {
+      true: 'text-accent-soft-foreground/80',
+      false: 'text-foreground-subtle',
     },
   },
-);
+  defaultVariants: {
+    variant: 'popover',
+    color: 'blue',
+    selected: false,
+  },
+});
 
-export const pickerCreateFooterTheme = cva(
-  'flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm transition-colors w-full',
-  {
-    variants: {
-      color: {
-        blue: '',
-        indigo: '',
-      },
-      highlighted: {
-        true: '',
-        false:
-          'text-foreground-muted hover:text-foreground-soft hover:bg-hover',
-      },
+export const pickerCreateFooterTheme = tv({
+  base: 'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors',
+  variants: {
+    color: {
+      blue: '',
+      indigo: '',
     },
-    compoundVariants: [
-      {
-        color: 'blue',
-        highlighted: true,
-        class: 'bg-primary-solid/10 text-info hover:bg-primary-solid/15',
-      },
-      {
-        color: 'indigo',
-        highlighted: true,
-        class:
-          'bg-accent-wash dark:bg-accent-wash/20 text-accent hover:bg-accent/15',
-      },
-    ],
-    defaultVariants: {
-      color: 'blue',
-      highlighted: false,
+    highlighted: {
+      true: brandSelected,
+      false:
+        'text-foreground-muted hover:bg-default hover:text-foreground-soft',
     },
   },
-);
+  defaultVariants: {
+    color: 'blue',
+    highlighted: false,
+  },
+});
 
-export const pickerCreateRowTheme = cva(
-  'flex items-center w-full text-left transition-all duration-150 outline-none group select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-60',
-  {
-    variants: {
-      variant: {
-        popover: 'gap-2.5 px-2.5 py-2 rounded-lg',
-        panel: 'gap-3 px-3 py-2.5 rounded-lg',
-        glass: 'gap-2.5 px-2.5 py-2 rounded-lg',
-      },
-      color: {
-        blue: 'text-info hover:bg-primary-solid/10',
-        indigo: 'text-accent hover:bg-accent-wash dark:hover:bg-accent-wash/20',
-      },
+export const pickerCreateRowTheme = tv({
+  base: [
+    listboxItemVariants({ variant: 'default' }).item(),
+    'group w-full cursor-pointer text-left outline-none transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-60',
+  ],
+  variants: {
+    variant: {
+      popover: 'gap-2.5 rounded-lg px-2.5 py-2',
+      panel: 'gap-3 rounded-lg px-3 py-2.5',
+      glass: 'gap-2.5 rounded-lg px-2.5 py-2',
     },
-    defaultVariants: {
-      variant: 'popover',
-      color: 'blue',
+    color: {
+      blue: 'text-accent-soft-foreground hover:bg-accent-soft',
+      indigo: 'text-accent-soft-foreground hover:bg-accent-soft',
     },
   },
-);
+  defaultVariants: {
+    variant: 'popover',
+    color: 'blue',
+  },
+});

@@ -27,7 +27,7 @@
     {#snippet trigger(props)}
       <Button
         {...props}
-        variant="glass"
+        variant="outline"
         size="sm"
         rounded="lg"
         class="gap-2 w-full sm:w-auto"

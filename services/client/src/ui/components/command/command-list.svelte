@@ -14,7 +14,7 @@
   bind:ref
   data-slot="command-list"
   class={cn(
-    'max-h-[300px] scroll-py-1 overflow-y-auto overflow-x-hidden',
+    'max-h-[min(300px,60dvh)] min-w-0 scroll-py-1 overflow-x-hidden overflow-y-auto',
     className,
   )}
   {...restProps}

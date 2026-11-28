@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tableVariants } from '@heroui/styles/components/table';
+
   import type { HTMLAttributes } from 'svelte/elements';
 
   import { type WithElementRef, cn } from '@slink/utils/ui/index.js';
@@ -14,10 +16,7 @@
 <tfoot
   bind:this={ref}
   data-slot="table-footer"
-  class={cn(
-    'bg-muted/50 border-t font-medium [&>tr]:last:border-b-0',
-    className,
-  )}
+  class={cn(tableVariants().footer(), 'font-medium', className)}
   {...restProps}
 >
   {@render children?.()}
