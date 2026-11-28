@@ -13,7 +13,7 @@
 <div class="space-y-3">
   {#each skeletonItems as _, index}
     <div
-      class="rounded-lg border border-border p-4 bg-card"
+      class="rounded-xl border border-border bg-surface p-4"
       style="animation-delay: {index * 75}ms"
     >
       <div class="flex items-center gap-4">

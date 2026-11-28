@@ -28,7 +28,7 @@
   </Modal.Header>
 
   <div class="space-y-2">
-    <span class="text-sm font-medium text-foreground/60">Your API Key</span>
+    <span class="text-sm font-medium text-foreground-muted">Your API Key</span>
     <CopyContainer
       value={createdKey.key}
       placeholder="Your API key will appear here..."
@@ -51,11 +51,11 @@
   <Modal.Footer>
     {#snippet actions()}
       <Button
-        variant="glass"
+        variant="outline"
         size="sm"
         rounded="full"
         onclick={onClose}
-        class="flex-1"
+        class="min-w-0 flex-1"
       >
         Close
       </Button>
@@ -65,7 +65,7 @@
         rounded="full"
         onclick={onDownloadConfig}
         justify="center"
-        class="flex-1"
+        class="min-w-0 flex-1"
         loading={isDownloadingConfig}
       >
         {#snippet leftIcon()}

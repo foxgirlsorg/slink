@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { emptyStateVariants } from '@heroui/styles/components/empty-state';
   import type { Snippet } from 'svelte';
 
   import Icon from '@iconify/svelte';
@@ -39,14 +40,19 @@
   {#if isLoading && apiKeys.length === 0}
     <ApiKeyListSkeleton />
   {:else if !isLoading && apiKeys.length === 0}
-    <div class="flex flex-col items-center justify-center py-16 text-center">
+    <div
+      class={[
+        emptyStateVariants(),
+        'flex flex-col items-center justify-center py-16 text-center',
+      ]}
+    >
       <div
-        class="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-4"
+        class="mb-4 flex size-16 items-center justify-center rounded-2xl bg-default"
       >
-        <Icon icon="ph:key" class="h-8 w-8 text-foreground-subtle" />
+        <Icon icon="ph:key" class="size-8 text-foreground-subtle" />
       </div>
-      <p class="text-foreground font-medium">No API keys yet</p>
-      <p class="text-sm text-foreground-muted mt-1 max-w-xs">
+      <p class="font-medium text-foreground">No API keys yet</p>
+      <p class="mt-1 max-w-xs text-sm text-foreground-muted">
         Create an API key to integrate with ShareX and other tools
       </p>
     </div>

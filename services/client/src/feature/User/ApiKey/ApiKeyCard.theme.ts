@@ -1,13 +1,13 @@
 import { cva } from 'class-variance-authority';
 
 export const apiKeyIconContainerVariants = cva(
-  'shrink-0 w-10 h-10 rounded-lg flex items-center justify-center',
+  'flex size-10 shrink-0 items-center justify-center rounded-xl',
   {
     variants: {
       status: {
-        expired: 'bg-danger/8',
-        active: 'bg-warning/8',
-        permanent: 'bg-success/8',
+        expired: 'bg-danger-soft',
+        active: 'bg-warning-soft',
+        permanent: 'bg-success-soft',
       },
     },
     defaultVariants: {
@@ -16,12 +16,12 @@ export const apiKeyIconContainerVariants = cva(
   },
 );
 
-export const apiKeyIconVariants = cva('w-5 h-5', {
+export const apiKeyIconVariants = cva('size-5 shrink-0', {
   variants: {
     status: {
-      expired: 'text-danger',
-      active: 'text-warning',
-      permanent: 'text-success-strong',
+      expired: 'text-danger-soft-foreground',
+      active: 'text-warning-soft-foreground',
+      permanent: 'text-success-soft-foreground',
     },
   },
   defaultVariants: {

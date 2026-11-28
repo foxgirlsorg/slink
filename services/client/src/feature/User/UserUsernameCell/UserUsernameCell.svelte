@@ -8,6 +8,6 @@
   let { username }: Props = $props();
 </script>
 
-<div class="font-mono text-sm text-foreground">
+<div class="min-w-0 truncate font-mono text-sm text-foreground">
   <CopyableText text={username} />
 </div>

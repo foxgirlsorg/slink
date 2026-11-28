@@ -22,7 +22,7 @@
   >
     {#each skeletonItems as _, index}
       <div
-        class="h-full bg-card rounded-xl border border-border p-5"
+        class="h-full rounded-xl border border-border bg-surface p-4"
         style="animation-delay: {index * 75}ms"
       >
         <div class="flex items-start space-x-4">
@@ -48,12 +48,12 @@
   </div>
 {:else}
   <div
-    class="rounded-xl border border-border/60 bg-card overflow-hidden {customClass}"
+    class="overflow-hidden rounded-xl border border-border bg-surface {customClass}"
   >
     <div class="overflow-x-auto">
       <table class="w-full">
         <thead>
-          <tr class="bg-muted/50 border-b border-border">
+          <tr class="border-b border-border bg-surface-secondary">
             <th class="h-12 px-4 text-left">
               <Skeleton width="50px" height="12px" />
             </th>

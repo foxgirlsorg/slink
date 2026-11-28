@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 
-export const userAvatarVariants = cva('rounded-xl', {
+export const userAvatarVariants = cva('shrink-0 rounded-xl', {
   variants: {
     size: {
       xs: 'size-4',
@@ -17,7 +17,7 @@ export const userAvatarVariants = cva('rounded-xl', {
 });
 
 export const userAvatarFallbackVariants = cva(
-  'rounded-xl bg-gradient-to-br from-info-solid to-accent-strong dark:to-decor-violet-strong text-on-surface-inverse font-semibold flex items-center justify-center',
+  'flex items-center justify-center rounded-xl bg-accent-soft font-semibold text-accent-soft-foreground',
   {
     variants: {
       size: {

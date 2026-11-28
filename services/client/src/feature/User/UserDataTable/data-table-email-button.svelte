@@ -14,7 +14,7 @@
   variant="ghost"
   size="sm"
   {onclick}
-  class="h-8 data-[state=open]:bg-primary-solid/8 data-[state=open]:text-info-text-strong"
+  class="h-8 data-[state=open]:bg-accent-soft data-[state=open]:text-accent-soft-foreground"
 >
   Email
   <Icon icon="heroicons:chevron-up-down" class="ml-2 size-4" />

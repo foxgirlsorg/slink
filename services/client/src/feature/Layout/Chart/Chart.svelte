@@ -42,6 +42,11 @@
     },
     grid: {
       show: false,
+      padding: {
+        left: 24,
+        right: 24,
+        bottom: 4,
+      },
     },
     legend: {
       show: true,
@@ -61,7 +66,8 @@
     xaxis: {
       labels: {
         trim: true,
-        rotateAlways: true,
+        rotate: 0,
+        rotateAlways: false,
         hideOverlappingLabels: true,
       },
       axisBorder: {
@@ -159,7 +165,7 @@
     };
   }
 
-  const classes = twMerge('w-full', props.class ?? '');
+  const classes = twMerge('w-full min-w-0 max-w-full', props.class ?? '');
 
   const handleOptionsChange = (
     options: ChartOptions,

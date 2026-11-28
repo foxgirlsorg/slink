@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { cardVariants } from '@heroui/styles/components/card';
   import { ApiClient } from '@slink/api';
   import { RefreshButton } from '@slink/feature/Action';
-  import { Card } from '@slink/feature/Layout';
   import { Chart, type ChartOptions } from '@slink/feature/Layout';
   import { onMount } from 'svelte';
 
@@ -32,7 +32,11 @@
       type: 'radialBar',
       height: '95%',
     },
-    seriesClasses: ['text-info', 'text-chart-2', 'text-foreground-muted'],
+    legend: {
+      position: 'bottom',
+      horizontalAlign: 'center',
+    },
+    seriesClasses: ['text-primary', 'text-chart-2', 'text-foreground-muted'],
     series: [0],
     labels: ['No Data'],
   });
@@ -60,11 +64,15 @@
   });
 </script>
 
-<Card class="h-full" variant="enhanced" rounded="xl" shadow="lg">
-  <div class="flex items-center justify-between">
-    <p class="text-lg font-semibold text-foreground">Users</p>
+<div class={[cardVariants(), 'h-full']}>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p
+      class="min-w-0 truncate text-lg font-semibold tracking-tight text-foreground"
+    >
+      Users
+    </p>
     <RefreshButton size="sm" loading={$isLoading} onclick={run} />
   </div>
 
   <Chart {options} />
-</Card>
+</div>
