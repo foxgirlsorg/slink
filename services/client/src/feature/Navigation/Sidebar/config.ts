@@ -17,7 +17,7 @@ export const createAppSidebarItems = (options?: {
 }): AppSidebarGroup[] => {
   const {
     showAdmin = false,
-    showSystemItems = true,
+    showSystemItems = false,
     showUploadItem = false,
     showUserItems = false,
     customGroups = [],
@@ -177,7 +177,7 @@ export const createNavMainFromAppSidebar = (
 ): NavMainItem[] => {
   const {
     showAdmin = false,
-    showSystemItems = true,
+    showSystemItems = false,
     showUploadItem = false,
     showUserItems = false,
   } = config || {};

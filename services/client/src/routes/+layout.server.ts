@@ -16,7 +16,7 @@ export const load: LayoutServerLoad = async ({ depends, locals, request }) => {
 
   const sidebarGroups: AppSidebarGroup[] = createAppSidebarItems({
     showAdmin: isAdmin(user),
-    showSystemItems: true,
+    showSystemItems: false,
     showUploadItem: !user && !!globalSettings?.access?.allowGuestUploads,
     showUserItems: !!user,
   })

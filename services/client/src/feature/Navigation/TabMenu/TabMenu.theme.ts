@@ -1,15 +1,15 @@
 import { cva } from 'class-variance-authority';
 
 export const TabMenuTheme = cva(
-  'relative flex gap-1 p-1 rounded-xl bg-muted/80 backdrop-blur-sm border border-border/50',
+  'relative flex max-w-full gap-1 overflow-x-auto rounded-xl bg-surface-secondary p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
   {
     variants: {
       variant: {
         default: '',
-        minimal: 'bg-transparent border-0 gap-0 p-0',
-        pills: 'gap-2 bg-transparent border-0 p-0',
+        minimal: 'gap-0 rounded-none bg-transparent p-0',
+        pills: 'gap-2 bg-transparent p-0',
         underline:
-          'bg-transparent border-0 border-b border-border rounded-none p-0 gap-0',
+          'gap-0 rounded-none border-b border-border bg-transparent p-0',
       },
       size: {
         xs: 'text-xs min-h-8',
@@ -39,31 +39,35 @@ export const TabMenuTheme = cva(
 );
 
 export const TabMenuItemTheme = cva(
-  'relative z-10 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/20 select-none',
+  'relative z-10 flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 ease-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
   {
     variants: {
       variant: {
         default: '',
         minimal: 'rounded-none px-3',
-        pills: 'rounded-full bg-muted hover:bg-hover-strong',
+        pills: 'rounded-full',
         underline: 'rounded-none border-b-2 border-transparent px-3 pb-3',
       },
       active: {
         true: 'text-foreground font-semibold',
-        false:
-          'text-foreground-muted hover:text-foreground hover:bg-surface-raised/30',
+        false: 'text-foreground-muted hover:text-foreground',
       },
     },
     compoundVariants: [
       {
         variant: 'underline',
         active: true,
-        class: 'border-accent',
+        class: 'border-primary',
       },
       {
         variant: 'pills',
         active: true,
-        class: 'bg-accent/12 text-accent-text',
+        class: 'bg-accent-soft text-accent-soft-foreground',
+      },
+      {
+        variant: 'pills',
+        active: false,
+        class: 'bg-default hover:bg-default/80',
       },
     ],
     defaultVariants: {

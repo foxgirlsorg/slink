@@ -41,7 +41,11 @@
       >
         <Icon icon="heroicons:server" class="size-4 shrink-0" />
       </HoverCard.Trigger>
-      <HoverCard.Content side="right" align="end" class="w-80 border-0 p-0">
+      <HoverCard.Content
+        side="right"
+        align="end"
+        class="w-[min(20rem,calc(100vw-2rem))] border-0 p-0"
+      >
         <StorageUsageDisplay data={storageData} {error} />
       </HoverCard.Content>
     </HoverCard.Root>
