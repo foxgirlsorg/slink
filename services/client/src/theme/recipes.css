@@ -7,48 +7,34 @@
   }
 }
 
+/* Sidebar surface: flat HeroUI tokens, no glass blur or gradient. */
 @utility sidebar-integrated {
-  backdrop-filter: blur(var(--blur-glass));
-  -webkit-backdrop-filter: blur(var(--blur-glass));
   position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      var(--color-bg-start) 0%,
-      transparent 20%,
-      transparent 80%,
-      var(--color-bg-end) 100%
-    );
-    opacity: 0.8;
-    z-index: -1;
-  }
 }
 
+/* Floating panel (popover, menu-like): HeroUI overlay tokens and shadow. */
 @utility popover-panel {
-  @apply border-border/80 shadow-scrim/10 dark:shadow-scrim/25 z-50 rounded-xl border shadow-xl backdrop-blur-sm;
+  @apply border-border bg-overlay text-overlay-foreground shadow-overlay z-50 rounded-xl border;
   @apply data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2;
 }
 
+/* Filter trigger surface: flat card tone, no blur. */
 @utility filter-glass {
-  @apply bg-card dark:bg-card/60 backdrop-blur-sm;
+  @apply bg-card;
 }
 
 @utility filter-glass-popover {
-  @apply bg-popover rounded-xl backdrop-blur-md;
+  @apply bg-overlay text-overlay-foreground shadow-overlay rounded-xl;
 }
 
 @utility filter-clear-neutral {
-  @apply text-foreground-subtle hover:bg-hover hover:text-foreground-soft dark:text-foreground-muted;
+  @apply text-foreground-subtle hover:bg-default hover:text-foreground;
 }
 
 @utility filter-item-info {
-  @apply text-foreground-soft hover:bg-info-solid/20 hover:text-info-text aria-selected:bg-info-solid/20 aria-selected:text-info-text aria-selected:shadow-info-border/40 dark:text-foreground aria-selected:shadow-sm;
+  @apply text-foreground-soft hover:bg-accent-soft hover:text-accent-soft-foreground aria-selected:bg-accent-soft aria-selected:text-accent-soft-foreground;
 }
 
 @utility filter-item-count-info {
-  @apply border-border/50 bg-muted/80 text-foreground-muted group-hover:border-info/30 group-hover:bg-info-solid/20 group-hover:text-info-text group-aria-selected:border-info/30 group-aria-selected:bg-info-solid/20 group-aria-selected:text-info-text border;
+  @apply border-border bg-default text-foreground-muted group-hover:bg-accent-soft group-hover:text-accent-soft-foreground group-aria-selected:bg-accent-soft group-aria-selected:text-accent-soft-foreground border;
 }

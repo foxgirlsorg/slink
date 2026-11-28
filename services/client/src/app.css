@@ -2,7 +2,14 @@
 
 @import 'tw-animate-css';
 
+/*
+ * HeroUI theme names. Registered before ./theme/index.css so the app's own
+ * @theme tokens win on shared names (see theme/heroui.css).
+ */
+@import '@heroui/styles/themes/shared/theme.css';
+
 @import './theme/index.css';
+@import './theme/heroui.css';
 
 @custom-variant dark {
   &:where(.dark, .dark *) {
@@ -67,6 +74,6 @@
     word-break: break-word;
     overflow-anchor: none;
 
-    @apply from-bg-start to-bg-end text-foreground-body overflow-hidden bg-linear-to-b antialiased;
+    @apply bg-background text-foreground-body overflow-hidden antialiased;
   }
 }
