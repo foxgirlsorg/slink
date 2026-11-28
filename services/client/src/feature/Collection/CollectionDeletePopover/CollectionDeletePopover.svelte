@@ -30,7 +30,7 @@
 <div class="w-full max-w-sm p-2 space-y-4">
   <div class="flex items-center gap-3">
     <div
-      class="flex h-10 w-10 items-center justify-center rounded-full bg-danger/12 border border-danger-border/40 dark:border-danger-border/12 shadow-sm shrink-0"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-danger-soft"
     >
       <Icon icon="ph:folder-simple" class="h-5 w-5 text-danger" />
     </div>
@@ -43,7 +43,7 @@
   </div>
 
   {#if hasImages}
-    <div class="bg-muted/60 rounded-xl p-4 border border-border/50">
+    <div class="rounded-xl border border-border bg-surface-secondary p-4">
       <label class="flex items-center gap-3 justify-between cursor-pointer">
         <div class="flex items-center gap-3">
           <div>
@@ -66,7 +66,7 @@
 
   <div class="flex gap-3 pt-2">
     <Button
-      variant="glass"
+      variant="outline"
       rounded="full"
       size="sm"
       onclick={onCancel}
@@ -81,7 +81,7 @@
       size="sm"
       onclick={onConfirm}
       justify="center"
-      class="flex-1 font-medium shadow-lg hover:shadow-xl transition-all duration-200"
+      class="flex-1 font-medium"
       {loading}
     >
       {#snippet leftIcon()}

@@ -2,10 +2,13 @@ import { FormattedDate } from '@slink/feature/Text';
 import {
   type DataTableFeatures,
   renderComponent,
+  stickyActionsColumnClass,
 } from '@slink/ui/components/data-table';
 import type { ColumnDef } from '@tanstack/table-core';
 
 import type { CollectionResponse } from '@slink/api/Response';
+
+import { cn } from '@slink/utils/ui';
 
 import CollectionActionsCell from './cells/CollectionActionsCell.svelte';
 import CollectionNameCell from './cells/CollectionNameCell.svelte';
@@ -59,7 +62,7 @@ export function createCollectionColumns(): ColumnDef<
       id: 'actions',
       header: 'Actions',
       meta: {
-        className: 'text-right',
+        className: cn(stickyActionsColumnClass, 'text-right'),
       },
       enableHiding: false,
       cell: ({ row }) => {

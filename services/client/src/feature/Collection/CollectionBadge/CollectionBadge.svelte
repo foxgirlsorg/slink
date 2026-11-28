@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Badge from '@slink/feature/Text/Badge/Badge.svelte';
+  import { chipVariants } from '@heroui/styles/components/chip';
   import { Link } from '@slink/ui/components/link';
 
   import Icon from '@iconify/svelte';
@@ -11,13 +11,17 @@
   }
 
   let { collection }: Props = $props();
+
+  const chip = chipVariants({ color: 'default', variant: 'soft', size: 'sm' });
 </script>
 
-<Link href="/collection/{collection.id}" class="min-w-0">
-  <Badge variant="minimal" size="sm">
-    <div class="flex items-center gap-1.5">
-      <Icon icon="ph:folder-simple" class="h-3 w-3" />
-      <span class="max-w-[120px] truncate font-medium">{collection.name}</span>
-    </div>
-  </Badge>
+<Link href="/collection/{collection.id}" class="min-w-0 max-w-full">
+  <span class="{chip.base()} max-w-full min-w-0">
+    <span class="flex min-w-0 items-center gap-1.5">
+      <Icon icon="ph:folder-simple" class="h-3 w-3 shrink-0" />
+      <span class="min-w-0 truncate font-medium" title={collection.name}
+        >{collection.name}</span
+      >
+    </span>
+  </span>
 </Link>

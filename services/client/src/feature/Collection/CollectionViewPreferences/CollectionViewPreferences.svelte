@@ -32,14 +32,12 @@
 
 <Overlay
   bind:open
-  variant="floating"
-  rounded="xl"
   size="none"
   contentProps={{ align: 'end', side: 'bottom', sideOffset: 8 }}
 >
   {#snippet trigger()}
     <Button
-      variant="glass"
+      variant="outline"
       size="sm"
       rounded="full"
       justify="center"
@@ -78,7 +76,7 @@
             </Button>
           {:else}
             <Button
-              variant="glass"
+              variant="outline"
               size="xs"
               rounded="md"
               justify="center"
@@ -112,7 +110,7 @@
           </Button>
         {:else}
           <Button
-            variant="glass"
+            variant="outline"
             size="xs"
             rounded="md"
             justify="center"
@@ -138,7 +136,7 @@
           </Button>
         {:else}
           <Button
-            variant="glass"
+            variant="outline"
             size="xs"
             rounded="md"
             justify="center"
