@@ -11,6 +11,7 @@ import { NotificationsPage } from '../pages/NotificationsPage';
 const API_URL = process.env.E2E_API_URL ?? 'http://localhost:8180';
 const EXPLORE_PAGE_SIZE = 12;
 const FILLER_COUNT = EXPLORE_PAGE_SIZE + 2;
+const SECOND_BOUNDARY_MS = 1100;
 const UNKNOWN_IMAGE_ID = '00000000-0000-0000-0000-000000000000';
 const UNHANDLED_ERROR = /uncaught|unhandled/i;
 
@@ -54,6 +55,12 @@ async function seedOwnedNonPublicImage(
 }
 
 async function pushOffFirstExplorePage(): Promise<void> {
+  // The API stores createdAt at one-second precision and the explore feed
+  // orders by it without a tie-breaker, so images created in the same second
+  // as the target can sort above it. Wait past a second boundary so every
+  // filler is strictly newer than the images seeded before it.
+  await new Promise((resolve) => setTimeout(resolve, SECOND_BOUNDARY_MS));
+
   const fillerApi = await provisionUser(unique('notif-filler'));
 
   for (let i = 0; i < FILLER_COUNT; i++) {
